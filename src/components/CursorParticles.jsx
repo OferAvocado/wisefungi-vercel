@@ -162,7 +162,12 @@ const CursorParticles = () => {
     };
   }, [isTouchDevice]);
 
-  if (isTouchDevice) return null;
+  const isStandardCursor = typeof document !== 'undefined' && (
+    document.body?.classList.contains('acc-standard-cursor') || 
+    document.documentElement?.classList.contains('acc-standard-cursor')
+  );
+
+  if (isTouchDevice || isStandardCursor) return null;
 
   return (
     <canvas

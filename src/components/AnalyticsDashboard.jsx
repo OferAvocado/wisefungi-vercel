@@ -98,6 +98,16 @@ export default function AnalyticsDashboard({ onBack, currentLang = 'he' }) {
       });
   }, []);
 
+  // Manage standard cursor in admin analytics view
+  useEffect(() => {
+    document.documentElement.classList.add('acc-standard-cursor');
+    document.body.classList.add('acc-standard-cursor');
+    return () => {
+      document.documentElement.classList.remove('acc-standard-cursor');
+      document.body.classList.remove('acc-standard-cursor');
+    };
+  }, []);
+
   // Fetch Analytics data on timeframe/customDates changes
   const fetchAnalytics = async () => {
     setLoading(true);

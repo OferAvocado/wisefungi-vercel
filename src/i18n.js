@@ -25,7 +25,7 @@ i18n
     nonExplicitSupportedLngs: true,
     load: 'languageOnly',
     detection: {
-      order: ['navigator', 'htmlTag', 'path', 'subdomain'],
+      order: ['path', 'navigator', 'htmlTag', 'subdomain'],
       caches: ['localStorage', 'cookie']
     },
     interpolation: {

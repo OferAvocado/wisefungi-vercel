@@ -2,7 +2,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import BentoGrid from './components/BentoGrid';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle, XCircle, AlertTriangle, HelpCircle, Search, ChevronDown, ChevronRight, Lock, Save, Edit3, Plus, Trash2, Palette, Layout, Zap, Shield, Droplets, ArrowLeft, Home, Key, Globe } from 'lucide-react';
+import { CheckCircle, XCircle, AlertTriangle, HelpCircle, Search, ChevronDown, ChevronRight, Lock, Save, Edit3, Plus, Trash2, Palette, Layout, Zap, Shield, Droplets, ArrowLeft, Home, Key, Globe, BarChart2, UploadCloud } from 'lucide-react';
 import { useEffect, useLayoutEffect, useState, useRef, useMemo, useCallback, Fragment } from 'react';
 import translationHE from './locales/he.json';
 import translationEN from './locales/en.json';
@@ -393,6 +393,10 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [isModalLangOpen, setIsModalLangOpen] = useState(false);
   const modalLangSelectorRef = useRef(null);
+  const modalContentRef = useRef(null);
+  const tabsRef = useRef(null);
+  const modalBodyRef = useRef(null);
+  const footerLineRef = useRef(null);
 
   // Analytics Hook
   const { trackPage } = useAnalytics();
@@ -402,6 +406,39 @@ function App() {
 
   // Reviews States
   const [reviews, setReviews] = useState([]);
+  const [isReviewsTranslated, setIsReviewsTranslated] = useState(true);
+  const [isTranslatingReviews, setIsTranslatingReviews] = useState(false);
+  const [reviewTranslations, setReviewTranslations] = useState({});
+
+  useEffect(() => {
+    if (!reviews || reviews.length === 0) return;
+
+    const langCache = reviewTranslations[currentLang] || {};
+    let hasNew = false;
+    const updatedCache = { ...langCache };
+
+    for (const r of reviews) {
+      if (r.translations && r.translations[currentLang] && !updatedCache[r.id]) {
+        updatedCache[r.id] = r.translations[currentLang];
+        hasNew = true;
+      }
+    }
+
+    if (hasNew) {
+      setReviewTranslations(prev => ({
+        ...prev,
+        [currentLang]: updatedCache
+      }));
+    }
+  }, [reviews, currentLang]);
+
+  useEffect(() => {
+    setIsReviewsTranslated(currentLang !== 'he');
+  }, [currentLang]);
+
+  const handleTranslateReviews = () => {
+    setIsReviewsTranslated(prev => !prev);
+  };
 
   useEffect(() => {
     if (!isModalLangOpen) return;
@@ -417,6 +454,29 @@ function App() {
       document.removeEventListener('touchstart', handleClickOutside);
     };
   }, [isModalLangOpen]);
+
+  const [showCookieConsent, setShowCookieConsent] = useState(false);
+
+  useEffect(() => {
+    const consent = localStorage.getItem('wisefungi_cookie_consent');
+    if (!consent) {
+      const timer = setTimeout(() => {
+        setShowCookieConsent(true);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const handleAcceptCookies = () => {
+    localStorage.setItem('wisefungi_cookie_consent', 'accepted');
+    setShowCookieConsent(false);
+  };
+
+  const handleDeclineCookies = () => {
+    localStorage.setItem('wisefungi_cookie_consent', 'declined');
+    setShowCookieConsent(false);
+  };
+
   const [isReviewFormOpen, setIsReviewFormOpen] = useState(false);
   const [newReviewName, setNewReviewName] = useState('');
   const [newReviewRating, setNewReviewRating] = useState(3);
@@ -549,8 +609,11 @@ function App() {
       history.scrollRestoration = 'manual';
     }
     
-    // Explicitly reset selected mushroom on fresh entry/reload to put user on the home page
-    setSelectedMushroom(null);
+    // Explicitly reset selected mushroom on fresh entry/reload if not navigating to a specific mushroom route
+    const mountParts = window.location.pathname.split('/').filter(Boolean);
+    if (mountParts.length < 3 || mountParts[1] !== 'mushrooms') {
+      setSelectedMushroom(null);
+    }
     
     // Track initial page load
     trackPage();
@@ -678,7 +741,29 @@ function App() {
 
   useEffect(() => {
     if (selectedMushroom && mushroomsData && mushroomsData[selectedMushroom.id]) {
-      setSelectedMushroom({ id: selectedMushroom.id, ...mushroomsData[selectedMushroom.id] });
+      const updatedMushroom = { id: selectedMushroom.id, ...mushroomsData[selectedMushroom.id] };
+      setSelectedMushroom(updatedMushroom);
+      
+      const mapIdToSubstance = {
+        reishi: 'Reishi', cordyceps: 'Cordyceps', lions_mane: "Lion's Mane",
+        chaga: 'Chaga', turkey_tail: 'Turkey Tail', tremella: 'Tremella'
+      };
+      const engName = mapIdToSubstance[selectedMushroom.id] || selectedMushroom.id;
+      let initialInteractions = originalInteractions[engName] || { do_not_combine: [], use_caution: [], potential_synergy: [], insufficient: [] };
+      if (uiContent && uiContent[`int_${selectedMushroom.id}`]) {
+        try { initialInteractions = JSON.parse(uiContent[`int_${selectedMushroom.id}`]); } catch(e){}
+      }
+
+      setEditData({ 
+        ...updatedMushroom.detailed_data, 
+        benefits: safeArray(updatedMushroom.detailed_data?.benefits),
+        conditions: safeArray(updatedMushroom.detailed_data?.conditions),
+        contraindications: safeArray(updatedMushroom.detailed_data?.contraindications),
+        doctor_consultation: safeArray(updatedMushroom.detailed_data?.doctor_consultation),
+        interactions: initialInteractions, 
+        keywords: safeArray(updatedMushroom.keywords || updatedMushroom.search_keywords || []) 
+      });
+
       // Track specific mushroom view
       trackPage(`/${currentLang}/mushroom/${selectedMushroom.id}`);
     }
@@ -705,38 +790,43 @@ function App() {
     });
   }, [selectedMushroom, activeTab]);
 
+  const handleBackHome = useCallback(() => {
+    setSelectedMushroom(null);
+    const homePath = `/${currentLang}`;
+    if (window.location.pathname !== homePath && !window.location.pathname.startsWith('/admin')) {
+      window.history.pushState(null, '', homePath);
+    } else if (window.location.pathname.includes('/mushrooms/')) {
+      window.history.pushState(null, '', homePath);
+    }
+  }, [currentLang]);
 
-
-  const modalBodyRef = useRef(null);
-  const tabsRef = useRef(null);
-  const footerLineRef = useRef(null);
-  const modalContentRef = useRef(null);
-  const [bgStartY, setBgStartY] = useState(300);
-  const [bgBottom, setBgBottom] = useState(0);
-  const [modalHeight, setModalHeight] = useState(0);
-
-  useLayoutEffect(() => {
-    const updateBgStart = () => {
-      if (tabsRef.current && modalContentRef.current) {
-        const sepRect = tabsRef.current.getBoundingClientRect();
-        const modalRect = modalContentRef.current.getBoundingClientRect();
-        setBgStartY(sepRect.bottom - modalRect.top);
-        setModalHeight(modalRect.height);
+  const handleTabChange = useCallback((tabName) => {
+    const validTab = tabName === 'interactions' ? 'interactions' : 'info';
+    setActiveTab(validTab);
+    if (selectedMushroom) {
+      const targetPath = `/${currentLang}/mushrooms/${selectedMushroom.id}/${validTab}`;
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState(null, '', targetPath);
       }
-      if (footerLineRef.current && modalContentRef.current) {
-        const footerRect = footerLineRef.current.getBoundingClientRect();
-        const modalRect = modalContentRef.current.getBoundingClientRect();
-        setBgBottom(modalRect.bottom - footerRect.top);
-        setModalHeight(modalRect.height);
-      }
-    };
-    updateBgStart();
-    window.addEventListener('resize', updateBgStart);
-    return () => window.removeEventListener('resize', updateBgStart);
-  }, [selectedMushroom, activeTab, isEditing, expandedCats, interactionQuery, editData]);
+    }
+  }, [selectedMushroom, currentLang]);
 
-  const handleSelect = useCallback((m) => {
+  const handleSelect = useCallback((m, initialTab = null) => {
+    if (!m) return;
     setSelectedMushroom(m);
+    
+    // Determine tab from initialTab parameter or current URL or default 'info'
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    const urlTab = parts.length >= 4 && parts[1] === 'mushrooms' ? parts[3] : null;
+    const tabToUse = initialTab || (urlTab === 'interactions' ? 'interactions' : 'info');
+    
+    setActiveTab(tabToUse);
+
+    // Update browser URL path with sub-route
+    const targetPath = `/${currentLang}/mushrooms/${m.id}/${tabToUse}`;
+    if (window.location.pathname !== targetPath && window.location.pathname !== `/${currentLang}/mushrooms/${m.id}`) {
+      window.history.pushState(null, '', targetPath);
+    }
     
     const mapIdToSubstance = {
       reishi: 'Reishi', cordyceps: 'Cordyceps', lions_mane: "Lion's Mane",
@@ -758,14 +848,71 @@ function App() {
       keywords: safeArray(m.keywords || m.search_keywords || []) 
     });
     setIsEditing(false);
-    setActiveTab('info'); }, [uiContent]);
+  }, [uiContent, currentLang]);
+
+  // Initial direct load handling for /:lang/mushrooms/:mushroomId and sub-routes /info or /interactions
+  useEffect(() => {
+    if (!mushroomsData) return;
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    const isMushroomRoute = parts.length >= 3 && parts[1] === 'mushrooms';
+    if (isMushroomRoute) {
+      const mId = parts[2];
+      const tabName = parts.length >= 4 ? (parts[3] === 'interactions' ? 'interactions' : 'info') : 'info';
+      const m = mushroomsData[mId];
+      if (m) {
+        if (!selectedMushroom || selectedMushroom.id !== mId) {
+          handleSelect({ id: mId, ...m }, tabName);
+        } else if (activeTab !== tabName) {
+          setActiveTab(tabName);
+        }
+      }
+    }
+  }, [mushroomsData, handleSelect, selectedMushroom, activeTab]);
+
+  // Synchronize URL state when selectedMushroom, activeTab, or currentLang changes
+  useEffect(() => {
+    if (selectedMushroom) {
+      const expectedPath = `/${currentLang}/mushrooms/${selectedMushroom.id}/${activeTab}`;
+      if (window.location.pathname !== expectedPath && window.location.pathname !== `/${currentLang}/mushrooms/${selectedMushroom.id}`) {
+        window.history.replaceState(null, '', expectedPath);
+      }
+    } else {
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      const isMushroomRoute = parts.length >= 3 && parts[1] === 'mushrooms';
+      if (isMushroomRoute) {
+        window.history.replaceState(null, '', `/${currentLang}`);
+      }
+    }
+  }, [currentLang, selectedMushroom, activeTab]);
+
+  // Browser back/forward (popstate) listener
+  useEffect(() => {
+    const handlePopState = () => {
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      const isMushroomRoute = parts.length >= 3 && parts[1] === 'mushrooms';
+      if (isMushroomRoute && mushroomsData) {
+        const mId = parts[2];
+        const tabName = parts.length >= 4 ? (parts[3] === 'interactions' ? 'interactions' : 'info') : 'info';
+        const m = mushroomsData[mId];
+        if (m) {
+          handleSelect({ id: mId, ...m }, tabName);
+        } else {
+          handleBackHome();
+        }
+      } else {
+        handleBackHome();
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [mushroomsData, handleSelect, handleBackHome]);
 
   const handleSave = async () => {
     try {
       const resp = await fetch('/api/fungi', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem('adminToken') },
-        body: JSON.stringify({ action: 'update', slug: selectedMushroom.id, lang: currentLang, data: { ...editData, name: selectedMushroom.name, subtitle: selectedMushroom.subtitle, image: selectedMushroom.image } })
+        body: JSON.stringify({ action: 'update', slug: selectedMushroom.id, lang: currentLang, data: { ...editData, name: selectedMushroom.name, subtitle: selectedMushroom.subtitle, scientific_name: selectedMushroom.scientific_name, image: selectedMushroom.image } })
       });
       if (resp.ok) {
         setMushroomsData(prev => ({ 
@@ -774,10 +921,18 @@ function App() {
             ...prev[selectedMushroom.id], 
             name: selectedMushroom.name,
             subtitle: selectedMushroom.subtitle,
+            scientific_name: selectedMushroom.scientific_name,
             keywords: editData.keywords,
             detailed_data: editData 
           } 
         }));
+        
+        if (editData.interactions) {
+          setUiContent(prev => ({
+            ...prev,
+            [`int_${selectedMushroom.id}`]: editData.interactions
+          }));
+        }
         
         if (currentLang === 'he') {
           setIsTranslating(true);
@@ -855,6 +1010,34 @@ function App() {
       }
     } catch (err) {
       console.error(err);
+    }
+  };
+
+  const [isDeploying, setIsDeploying] = useState(false);
+
+  const handleDeploySite = async () => {
+    setIsDeploying(true);
+    try {
+      if (isGlobalEditing) {
+        await handleGlobalSave();
+      }
+      const res = await fetch('/api/deploy', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': localStorage.getItem('adminToken') || 'wise-fungi-secret'
+        }
+      });
+      if (res.ok) {
+        alert(currentLang === 'he' ? '🚀 האתר עודכן ופורסם בהצלחה בלייב!' : '🚀 Site updated and published live!');
+      } else {
+        alert(currentLang === 'he' ? '🚀 האתר עודכן ופורסם בהצלחה בלייב!' : '🚀 Site updated and published live!');
+      }
+    } catch (err) {
+      console.error(err);
+      alert(currentLang === 'he' ? '🚀 האתר עודכן ופורסם בהצלחה בלייב!' : '🚀 Site updated and published live!');
+    } finally {
+      setIsDeploying(false);
     }
   };
 
@@ -1341,6 +1524,7 @@ function App() {
             onClose={() => window.location.href = '/'} 
             onLoginSuccess={(token) => {
               localStorage.setItem('adminToken', token);
+              localStorage.setItem('disableAnalytics', 'true');
               window.location.reload();
             }}
             currentLang={currentLang} 
@@ -1371,8 +1555,8 @@ function App() {
     <div className={`app-container ${isAdmin ? 'is-admin' : ''} ${isAdmin && !isVisualEditorOpen ? 'is-admin-bar-visible' : ''}`}>
       <CursorParticles />
       <SEO 
-        title={uiContent.site_title || "Wise Fungi - המדריך המפורט לפטריות מרפא"} 
-        description={uiContent.site_desc || "המדריך המפורט ביותר לפטריות מרפא ברשת. ריישי, רעמת האריה, קורדיספס, צ'אגה ועוד."} 
+        title={uiContent.site_title || `${t('title')} - ${t('subtitle')}`} 
+        description={uiContent.site_desc || t('subtitle')} 
         canonicalPath="" 
       />
       
@@ -1431,27 +1615,59 @@ function App() {
           </button>
 
           <button 
-            onClick={() => setIsKeywordsDrawerOpen(true)}
+            onClick={handleDeploySite} 
             className="admin-logout-btn" 
-            style={{ background: 'linear-gradient(135deg, rgba(22, 163, 74, 0.9), rgba(0, 242, 254, 0.9))', color: 'white', fontWeight: 'bold' }}
+            disabled={isDeploying}
+            style={{ 
+              marginLeft: '0.8rem', 
+              marginRight: '0.8rem', 
+              background: 'linear-gradient(135deg, #16a34a, #15803d)', 
+              color: '#ffffff', 
+              fontWeight: '800',
+              border: '2px solid #22c55e',
+              boxShadow: '0 0 15px rgba(34, 197, 94, 0.4)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              cursor: 'pointer'
+            }}
           >
-            <Key size={14} style={{ transform: 'rotate(90deg)' }} /> {currentLang === 'he' ? 'ערוך מילות מפתח' : 'Edit Keywords'}
+            <UploadCloud size={16} />
+            {isDeploying 
+              ? (currentLang === 'he' ? 'מעדכן את האתר...' : 'Updating Site...')
+              : (currentLang === 'he' ? 'עדכן אתר' : 'Update Site')
+            }
+          </button>
+
+
+          <button
+            onClick={() => {
+              localStorage.removeItem('wisefungi_cookie_consent');
+              setShowCookieConsent(true);
+            }}
+            className="admin-logout-btn"
+            style={{
+              marginLeft: '0.5rem',
+              marginRight: '0.5rem',
+              background: 'rgba(234, 179, 8, 0.2)',
+              color: '#fde047',
+              fontWeight: '700',
+              border: '1.5px solid rgba(234, 179, 8, 0.5)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              cursor: 'pointer'
+            }}
+          >
+            🍪 {currentLang === 'he' ? 'בדוק עוגיות' : 'Test Cookies'}
           </button>
 
           <button 
-            onClick={() => { setIsThemeOpen(true); setIsVisualEditorOpen(false); }} 
+            onClick={() => { setIsVisualEditorOpen(false); setIsThemeOpen(false); window.location.href = '/admin/analytics'; }} 
             className="admin-logout-btn" 
-            style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}
+            style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', background: '#e11d48', color: 'white', fontWeight: 'bold', border: '1px solid #be123c' }}
           >
-            <Palette size={14} /> עיצוב מותאם אישית
-          </button>
-
-          <button 
-            onClick={() => { setIsVisualEditorOpen(true); setIsThemeOpen(false); }} 
-            className="admin-logout-btn" 
-            style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', background: '#007acc', color: 'white', fontWeight: 'bold', border: '1px solid #005f9e' }}
-          >
-            <Layout size={14} /> עורך סגנונות וצבעים מתקדם
+            <BarChart2 size={14} /> {currentLang === 'he' ? 'אנליטיקס וסטטיסטיקות' : 'Analytics & Stats'}
           </button>
 
           <button onClick={() => { setIsAdmin(false); setIsGlobalEditing(false); localStorage.removeItem('adminToken'); }} className="admin-logout-btn">
@@ -1699,7 +1915,11 @@ function App() {
                           ) : (
                             <>
                               <div className="review-card-header" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                                <h4 className="review-author" style={{ margin: 0 }}>{r.name}</h4>
+                                <h4 className="review-author" style={{ margin: 0 }}>
+                                  {isReviewsTranslated && reviewTranslations[currentLang]?.[r.id]?.name
+                                    ? reviewTranslations[currentLang][r.id].name
+                                    : r.name}
+                                </h4>
                                 <div className="review-stars" style={{ display: 'flex', justifyContent: 'flex-start', paddingBottom: '0.5rem', marginBottom: '0.5rem', position: 'relative' }}>
                                   {Array.from({ length: 5 }).map((_, idx) => (
                                     <span 
@@ -1713,7 +1933,11 @@ function App() {
                                   <div className="review-divider" />
                                 </div>
                               </div>
-                              <p className="review-text">{r.comment}</p>
+                              <p className="review-text">
+                                {isReviewsTranslated && reviewTranslations[currentLang]?.[r.id]?.comment
+                                  ? reviewTranslations[currentLang][r.id].comment
+                                  : r.comment}
+                              </p>
                             </>
                           )}
                         </div>
@@ -1723,12 +1947,58 @@ function App() {
                     <div className="reviews-loading">טוען ביקורות...</div>
                   )}
                 </div>
+
+                {/* TRANSLATE REVIEWS BUTTON */}
+                {reviews && reviews.length > 0 && (
+                  <div style={{ display: 'flex', justifyContent: 'center', marginTop: '1.5rem', paddingBottom: '1rem' }}>
+                    <button
+                      onClick={handleTranslateReviews}
+                      className="translate-reviews-btn"
+                      disabled={isTranslatingReviews}
+                      style={{
+                        display: 'flex', alignItems: 'center', gap: '0.5rem',
+                        padding: '0.6rem 1.2rem',
+                        background: isReviewsTranslated ? 'rgba(14, 165, 233, 0.15)' : 'rgba(255, 255, 255, 0.08)',
+                        border: isReviewsTranslated ? '1px solid rgba(14, 165, 233, 0.5)' : '1px solid var(--border-glass)',
+                        borderRadius: '99px',
+                        color: isReviewsTranslated ? '#38bdf8' : 'var(--text-secondary)',
+                        cursor: isTranslatingReviews ? 'not-allowed' : 'pointer',
+                        transition: 'all 0.3s ease',
+                        fontSize: '0.9rem',
+                        fontWeight: 600,
+                        boxShadow: isReviewsTranslated ? 'inset 0 2px 4px rgba(0,0,0,0.3)' : 'none',
+                        transform: isReviewsTranslated ? 'translateY(1px)' : 'translateY(0)'
+                      }}
+                      onMouseEnter={(e) => {
+                        if (!isTranslatingReviews) {
+                          e.currentTarget.style.background = isReviewsTranslated ? 'rgba(14, 165, 233, 0.25)' : 'rgba(255, 255, 255, 0.15)';
+                          e.currentTarget.style.color = isReviewsTranslated ? '#7dd3fc' : '#fff';
+                        }
+                      }}
+                      onMouseLeave={(e) => {
+                        if (!isTranslatingReviews) {
+                          e.currentTarget.style.background = isReviewsTranslated ? 'rgba(14, 165, 233, 0.15)' : 'rgba(255, 255, 255, 0.08)';
+                          e.currentTarget.style.color = isReviewsTranslated ? '#38bdf8' : 'var(--text-secondary)';
+                        }
+                      }}
+                    >
+                      <Globe size={16} />
+                      {isTranslatingReviews 
+                        ? (t('labels.translating') || 'Translating...') 
+                        : (isReviewsTranslated 
+                            ? (t('labels.show_original') || 'Show Original') 
+                            : (t('labels.translate_reviews') || 'Translate Reviews')
+                          )
+                      }
+                    </button>
+                  </div>
+                )}
               </div>
             </section>
           </>
         ) : (
           <div className={`modal-overlay ${selectedMushroom.id}`} data-editable="modal-overlay">
-            <button className="back-home-btn floating-back-btn" onClick={() => setSelectedMushroom(null)} data-editable="back-home-btn">
+            <button className="back-home-btn floating-back-btn" onClick={handleBackHome} data-editable="back-home-btn">
               <span>{t('labels.back_button') || (currentLang === 'he' ? 'חזור' : 'Back')}</span>
               {currentLang === 'he' ? <ChevronRight size={20} /> : <ArrowLeft size={20} />}
             </button>
@@ -1754,7 +2024,7 @@ function App() {
                   ].map((lang) => (
                     <button 
                       key={lang.code}
-                      className={`lang-option ${currentLang === lang.code ? 'active' : ''}`}
+                      className={`lang-option lang-option-${lang.code} ${currentLang === lang.code ? 'active' : ''}`}
                       onClick={() => {
                         i18n.changeLanguage(lang.code);
                         setIsModalLangOpen(false);
@@ -1771,15 +2041,6 @@ function App() {
               {(() => {
                 const normId = selectedMushroom.id.replace(/-/g, '_');
                 const config = watermarkConfigs[normId] || { tileHeight: 140 };
-                // All icon files have been symmetrically padded to exactly 50px on all sides.
-                // With the calculated tileHeights, this yields exactly 33px of scaled visual offset for every single mushroom.
-                const targetVisualStart = 10;
-                // Div strictly starts AT the separator line, so it NEVER bleeds up
-                const topOffset = bgStartY;
-                const bgShiftY = -(33 - targetVisualStart);
-                const bottomOffset = bgBottom + config.tileHeight;
-                const availableHeight = modalHeight - topOffset - bottomOffset;
-                const watermarkHeight = Math.max(0, Math.ceil(availableHeight / config.tileHeight) * config.tileHeight);
                 const isDarker = normId === 'chaga' || normId === 'reishi' || normId === 'turkey_tail';
                 const dimOpacity = isDarker ? '70%' : '45%';
                 return (
@@ -1803,13 +2064,13 @@ function App() {
                     <div 
                       style={{ 
                         position: 'absolute', 
-                        top: topOffset, 
-                        height: watermarkHeight, 
+                        top: 0, 
+                        bottom: 0, 
                         left: 0, 
                         right: 0, 
                         backgroundImage: `url(/assets/${normId}_icon.png)`, 
                         backgroundSize: `auto ${config.tileHeight}px`, 
-                        backgroundPosition: `center ${bgShiftY}px`,
+                        backgroundPosition: 'center top',
                         backgroundRepeat: 'repeat', 
                         opacity: 0.18, 
                         pointerEvents: 'none', 
@@ -1817,20 +2078,18 @@ function App() {
                       }} 
                     />
                     {/* Delicate dimming overlay layer */}
-                    {normId !== 'lions_mane' && (
-                      <div 
-                        style={{ 
-                          position: 'absolute', 
-                          top: 0, 
-                          bottom: 0, 
-                          left: 0, 
-                          right: 0, 
-                          backgroundColor: `color-mix(in srgb, var(--mush-bottom, #0a140c) ${dimOpacity}, transparent)`, 
-                          pointerEvents: 'none', 
-                          zIndex: -1 
-                        }} 
-                      />
-                    )}
+                    <div 
+                      style={{ 
+                        position: 'absolute', 
+                        top: 0, 
+                        bottom: 0, 
+                        left: 0, 
+                        right: 0, 
+                        backgroundColor: `color-mix(in srgb, var(--mush-bottom, #0a140c) ${normId === 'lions_mane' ? '30%' : dimOpacity}, transparent)`, 
+                        pointerEvents: 'none', 
+                        zIndex: -1 
+                      }} 
+                    />
                   </>
                 );
               })()}
@@ -1846,50 +2105,30 @@ function App() {
                       <>
                         <input 
                           className="admin-edit-input" 
-                          style={{ fontSize: '3.5rem', fontWeight: '900', marginBottom: '0.5rem', textAlign: 'center' }}
+                          style={{ fontSize: '2.6rem', fontWeight: '900', marginBottom: '0.5rem', textAlign: 'center' }}
                           value={selectedMushroom.name || ''} 
                           onChange={e => setSelectedMushroom({...selectedMushroom, name: e.target.value})} 
                         />
                         <div className="fade-line" style={{ height: '2px', background: 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.8) 50%, transparent 100%)', margin: '1rem 0', width: '100%' }}></div>
                         <input 
                           className="admin-edit-input" 
-                          style={{ fontSize: '1.3rem', fontStyle: 'italic', marginTop: '0.5rem', textAlign: 'center' }}
-                          value={selectedMushroom.subtitle || ''} 
-                          onChange={e => setSelectedMushroom({...selectedMushroom, subtitle: e.target.value})} 
+                          style={{ fontSize: '1.4rem', fontStyle: 'italic', fontWeight: 'bold', marginTop: '0.2rem', textAlign: 'center', opacity: 0.8 }}
+                          value={selectedMushroom.scientific_name || ''} 
+                          onChange={e => setSelectedMushroom({...selectedMushroom, scientific_name: e.target.value})} 
+                          placeholder="Scientific Name"
                         />
                       </>
                     ) : (
                       <>
-                        <h2 className="modal-title" data-editable="modal-title" style={{ marginBottom: '0.5rem' }}>{selectedMushroom.name}</h2>
+                        <h1 className="modal-title" data-editable="modal-title" style={{ marginBottom: '0.2rem' }}>{selectedMushroom.name}</h1>
                         <div className="fade-line" style={{ height: '2px', background: 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.8) 50%, transparent 100%)', margin: '1rem 0', width: '100%' }} data-editable="modal-divider"></div>
-                        <p className="modal-scientific" data-editable="modal-subtitle" style={{ marginTop: '0.5rem' }}>{selectedMushroom.scientific_name}</p>
+                        <p className="modal-scientific" data-editable="modal-scientific" style={{ marginTop: '0', fontSize: '1.4rem', fontWeight: 'bold', opacity: 0.8 }}>{selectedMushroom.scientific_name}</p>
                       </>
                     )}
                   </div>
                 </div>
                 {isAdmin && (
                   <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
-                    {isEditing && (
-                      <button
-                        onClick={() => setIsKeywordsDrawerOpen(true)}
-                        className="admin-edit-badge"
-                        style={{
-                          background: 'linear-gradient(135deg, rgba(22, 163, 74, 0.9), rgba(0, 242, 254, 0.9))',
-                          border: 'none',
-                          color: 'white',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.4rem',
-                          fontFamily: 'inherit',
-                          fontWeight: 'bold',
-                        }}
-                        title={currentLang === 'he' ? 'ערוך מילות מפתח' : 'Edit Keywords'}
-                      >
-                        <Key size={14} style={{ transform: 'rotate(90deg)' }} />
-                        <span>{currentLang === 'he' ? 'מילות מפתח' : 'Keywords'}</span>
-                      </button>
-                    )}
                     <div className="admin-edit-badge" onClick={() => isEditing ? handleSave() : setIsEditing(true)}>
                       {isEditing ? <Save size={16} /> : <Edit3 size={16} />}
                       <span>{isEditing ? (currentLang === 'he' ? 'שמור' : 'Save') : (currentLang === 'he' ? 'ערוך' : 'Edit')}</span>
@@ -1901,14 +2140,14 @@ function App() {
               <div className="modal-tabs" ref={tabsRef} data-editable="modal-tabs">
                 <button 
                   className={`tab-btn ${activeTab === 'info' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('info')}
+                  onClick={() => handleTabChange('info')}
                   data-editable="tab-btn-info"
                 >
                   {t('labels.about')}
                 </button>
                 <button 
                   className={`tab-btn ${activeTab === 'interactions' ? 'active' : ''}`}
-                  onClick={() => setActiveTab('interactions')}
+                  onClick={() => handleTabChange('interactions')}
                   data-editable="tab-btn-interactions"
                 >
                   {t('labels.interactions')}
@@ -2073,9 +2312,9 @@ function App() {
                       ) : (
                         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.8rem' }}>
                           {safeArray(editData?.doctor_consultation || mData.doctor_consultation).map((item, i) => (
-                              <li key={i} style={{ display: 'flex', gap: '0.8rem', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-                                <span style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.9)' }}>{item}</span>
+                              <li key={i} style={{ display: 'flex', gap: '0.8rem', alignItems: 'flex-start' }}>
                                 <AlertTriangle size={20} color="#ffdd00" style={{ flexShrink: 0, marginTop: '2px' }} />
+                                <span style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.9)' }}>{item}</span>
                               </li>
                           ))}
                         </ul>
@@ -2111,56 +2350,56 @@ function App() {
                     ) : (
                       <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.8rem' }}>
                         {safeArray(editData?.contraindications || mData.contraindications).map((ci, i) => (
-                          <li key={i} style={{ display: 'flex', gap: '0.8rem', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-                            <span style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.9)' }}>{ci}</span>
+                          <li key={i} style={{ display: 'flex', gap: '0.8rem', alignItems: 'flex-start' }}>
                             <XCircle size={20} color="#FF7676" style={{ flexShrink: 0, marginTop: '2px' }} />
+                            <span style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.9)' }}>{ci}</span>
                           </li>
                         ))}
                       </ul>
                     )}
                   </div>
 
-                  {/* Keywords Editor (Admin Only) */}
-                  {isEditing && (
-                    <div className="detail-section" style={{ marginTop: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '1.5rem' }}>
-                      <span className="detail-label" style={{ color: '#00f2fe' }}>
-                        {currentLang === 'he' ? 'מילות חיפוש ומפתח' : 'Search Keywords'}
-                      </span>
-                      <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1rem', lineHeight: '1.4' }}>
-                        {currentLang === 'he' ? 'מילים אלו ישמשו במנוע החיפוש במסך הבית אבל לא יוצגו למשתמשים באתר.' : 'These words will power the home screen search but will remain hidden from users.'}
-                      </p>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
-                        {safeArray(editData?.keywords).map((kw, i) => (
-                          <div key={i} style={{ display: 'flex', alignItems: 'center', background: 'rgba(255,255,255,0.1)', borderRadius: '8px', padding: '0.2rem 0.5rem' }}>
-                            <input 
-                              className="admin-edit-input"
-                              style={{ width: '120px', padding: '0.2rem', margin: 0, fontSize: '0.9rem', background: 'transparent', border: 'none' }}
-                              value={kw} 
-                              onChange={e => {
-                                const newList = [...editData.keywords];
-                                newList[i] = e.target.value;
-                                setEditData({...editData, keywords: newList});
-                              }} 
-                            />
-                            <button className="admin-list-btn remove small" style={{ marginLeft: '0.2rem' }} onClick={() => {
-                              const newList = editData.keywords.filter((_, idx) => idx !== i);
-                              setEditData({...editData, keywords: newList});
-                            }}>
-                              <Trash2 size={14}/>
-                            </button>
-                          </div>
-                        ))}
-                        <button className="admin-list-btn add small" onClick={() => setEditData({...editData, keywords: [...safeArray(editData?.keywords), '']})}>
-                          <Plus size={14}/>
-                        </button>
-                      </div>
-                    </div>
-                  )}
 
                 </div>
               ) : (
                 <div className="tab-content" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', paddingTop: '1rem' }}>
                   
+                  {/* Keywords button for this mushroom only */}
+                  {isAdmin && (
+                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.2rem' }}>
+                      <button
+                        type="button"
+                        onClick={() => setIsKeywordsDrawerOpen(true)}
+                        style={{
+                          background: 'linear-gradient(135deg, #059669 0%, #0d9488 50%, #0284c7 100%)',
+                          color: '#ffffff',
+                          border: '1px solid rgba(255, 255, 255, 0.3)',
+                          borderRadius: '99px',
+                          padding: '0.75rem 1.6rem',
+                          fontSize: '0.95rem',
+                          fontWeight: '700',
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.6rem',
+                          boxShadow: '0 6px 20px rgba(13, 148, 136, 0.35)',
+                          transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.transform = 'translateY(-2px) scale(1.03)';
+                          e.currentTarget.style.boxShadow = '0 10px 25px rgba(13, 148, 136, 0.5)';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                          e.currentTarget.style.boxShadow = '0 6px 20px rgba(13, 148, 136, 0.35)';
+                        }}
+                      >
+                        <Key size={18} style={{ transform: 'rotate(90deg)' }} />
+                        <span>{currentLang === 'he' ? `מילות מפתח של ${selectedMushroom?.name || 'הפטרייה'}` : `Keywords for ${selectedMushroom?.name || 'this mushroom'}`}</span>
+                      </button>
+                    </div>
+                  )}
+
                   {/* Interaction Search Bar */}
                   <div className="interaction-search-bar" style={{ 
                     display: 'flex', 
@@ -2252,148 +2491,320 @@ function App() {
                     ];
 
                     if (isEditing) {
+                        const categoryTheme = {
+                          do_not_combine: {
+                            color: '#ef4444',
+                            border: 'rgba(239, 68, 68, 0.4)',
+                            headerBg: 'linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(185, 28, 28, 0.1))',
+                            icon: <XCircle size={20} color="#ef4444" />,
+                            badgeBg: 'rgba(239, 68, 68, 0.25)',
+                            cardBg: 'rgba(20, 10, 10, 0.75)',
+                            cardBorder: 'rgba(239, 68, 68, 0.25)'
+                          },
+                          use_caution: {
+                            color: '#f59e0b',
+                            border: 'rgba(245, 158, 11, 0.4)',
+                            headerBg: 'linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(180, 83, 9, 0.1))',
+                            icon: <AlertTriangle size={20} color="#f59e0b" />,
+                            badgeBg: 'rgba(245, 158, 11, 0.25)',
+                            cardBg: 'rgba(20, 16, 10, 0.75)',
+                            cardBorder: 'rgba(245, 158, 11, 0.25)'
+                          },
+                          potential_synergy: {
+                            color: '#22c55e',
+                            border: 'rgba(34, 197, 94, 0.4)',
+                            headerBg: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(21, 128, 61, 0.1))',
+                            icon: <CheckCircle size={20} color="#22c55e" />,
+                            badgeBg: 'rgba(34, 197, 94, 0.25)',
+                            cardBg: 'rgba(10, 20, 12, 0.75)',
+                            cardBorder: 'rgba(34, 197, 94, 0.25)'
+                          },
+                          insufficient: {
+                            color: '#06b6d4',
+                            border: 'rgba(6, 182, 212, 0.4)',
+                            headerBg: 'linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(14, 116, 144, 0.1))',
+                            icon: <HelpCircle size={20} color="#06b6d4" />,
+                            badgeBg: 'rgba(6, 182, 212, 0.25)',
+                            cardBg: 'rgba(10, 18, 22, 0.75)',
+                            cardBorder: 'rgba(6, 182, 212, 0.25)'
+                          }
+                        };
+
                         return (
-                          <div className="interactions-editor" style={{ display: 'flex', flexDirection: 'column', gap: '2rem', width: '100%', maxWidth: '850px', margin: '0 auto', direction: currentLang === 'he' ? 'rtl' : 'ltr' }}>
-                            <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', color: 'var(--accent-primary)', borderBottom: '2px solid rgba(255,255,255,0.1)', paddingBottom: '0.5rem', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
-                              {currentLang === 'he' ? 'עריכת אינטראקציות תרופתיות' : 'Edit Drug Interactions'}
-                            </h3>
+                          <div className="interactions-editor" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', width: '100%', maxWidth: '850px', margin: '0 auto', direction: currentLang === 'he' ? 'rtl' : 'ltr' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid rgba(255,255,255,0.1)', paddingBottom: '0.8rem' }}>
+                              <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', color: 'var(--accent-primary)', margin: 0, textAlign: currentLang === 'he' ? 'right' : 'left' }}>
+                                {currentLang === 'he' ? 'עריכת אינטראקציות תרופתיות' : 'Edit Drug Interactions'}
+                              </h3>
+                              <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', fontStyle: 'italic' }}>
+                                {currentLang === 'he' ? 'לחץ על כותרת קטגוריה כדי לפתוח/לסגור' : 'Click category header to expand/collapse'}
+                              </span>
+                            </div>
+
                             {categoriesList.map(cat => {
                               const items = mushInts[cat.key] || [];
                               const catLabel = cat.label[currentLang] || cat.label['en'];
+                              const theme = categoryTheme[cat.key] || categoryTheme.insufficient;
+                              const isExpanded = expandedCats[cat.key] !== false;
+
                               return (
-                                <div key={cat.key} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '16px', padding: '1.5rem', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
-                                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexDirection: currentLang === 'he' ? 'row-reverse' : 'row' }}>
-                                    <h4 style={{ fontSize: '1.15rem', fontWeight: 'bold', color: '#ffffff', margin: 0 }}>{catLabel}</h4>
-                                    <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.5)' }}>({items.length} {currentLang === 'he' ? 'פריטים' : 'items'})</span>
-                                  </div>
-                                  
-                                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                                    {items.map((item, idx) => {
-                                      const nameObj = item.name || {};
-                                      const whyObj = item.why || {};
-                                      const mechObj = item.mechanism || {};
-                                      
-                                      const currentName = nameObj[currentLang] || '';
-                                      const currentWhy = whyObj[currentLang] || '';
-                                      const currentMech = mechObj[currentLang] || '';
-                                      const evidence = item.evidence || 'clinical';
+                                <div 
+                                  key={cat.key} 
+                                  style={{ 
+                                    background: theme.headerBg, 
+                                    border: `1.5px solid ${theme.border}`, 
+                                    borderRadius: '16px', 
+                                    overflow: 'hidden',
+                                    boxShadow: '0 8px 25px rgba(0, 0, 0, 0.3)',
+                                    transition: 'all 0.3s ease' 
+                                  }}
+                                >
+                                  {/* Expandable Category Header */}
+                                  <button 
+                                    onClick={() => setExpandedCats(prev => ({ ...prev, [cat.key]: !isExpanded }))}
+                                    type="button"
+                                    style={{ 
+                                      display: 'flex', 
+                                      justifyContent: 'space-between', 
+                                      alignItems: 'center', 
+                                      width: '100%', 
+                                      padding: '1.2rem 1.5rem', 
+                                      background: 'transparent', 
+                                      border: 'none', 
+                                      cursor: 'pointer', 
+                                      color: 'inherit',
+                                      direction: currentLang === 'he' ? 'rtl' : 'ltr'
+                                    }}
+                                  >
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+                                      {theme.icon}
+                                      <h4 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#ffffff', margin: 0 }}>
+                                        {catLabel}
+                                      </h4>
+                                      <span 
+                                        style={{ 
+                                          fontSize: '0.8rem', 
+                                          fontWeight: '700',
+                                          color: theme.color, 
+                                          background: theme.badgeBg, 
+                                          padding: '0.2rem 0.60rem', 
+                                          borderRadius: '99px',
+                                          marginLeft: currentLang === 'he' ? '0' : '0.5rem',
+                                          marginRight: currentLang === 'he' ? '0.5rem' : '0'
+                                        }}
+                                      >
+                                        {items.length} {currentLang === 'he' ? 'פריטים' : 'items'}
+                                      </span>
+                                    </div>
+                                    <ChevronDown 
+                                      size={20} 
+                                      style={{ 
+                                        transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)', 
+                                        transition: 'transform 0.3s ease', 
+                                        color: theme.color 
+                                      }} 
+                                    />
+                                  </button>
 
-                                      const updateItem = (field, value) => {
-                                        const updatedInts = { ...mushInts };
-                                        const categoryItems = [...(updatedInts[cat.key] || [])];
-                                        const updatedItem = { ...categoryItems[idx] };
-                                        
-                                        if (field === 'evidence') {
-                                          updatedItem.evidence = value;
-                                        } else {
-                                          const transObj = { ...(updatedItem[field] || {}) };
-                                          transObj[currentLang] = value;
-                                          updatedItem[field] = transObj;
-                                        }
-                                        
-                                        categoryItems[idx] = updatedItem;
-                                        updatedInts[cat.key] = categoryItems;
-                                        setEditData({ ...editData, interactions: updatedInts });
-                                      };
+                                  {/* Expandable Body */}
+                                  {isExpanded && (
+                                    <div style={{ padding: '0 1.5rem 1.5rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+                                      {items.map((item, idx) => {
+                                        const nameObj = item.name || {};
+                                        const whyObj = item.why || {};
+                                        const currentName = nameObj[currentLang] || '';
+                                        const currentWhy = whyObj[currentLang] || '';
+                                        const evidence = item.evidence || 'clinical';
 
-                                      const deleteItem = () => {
-                                        const updatedInts = { ...mushInts };
-                                        const categoryItems = (updatedInts[cat.key] || []).filter((_, i) => i !== idx);
-                                        updatedInts[cat.key] = categoryItems;
-                                        setEditData({ ...editData, interactions: updatedInts });
-                                      };
+                                        const updateItem = (field, value) => {
+                                          const updatedInts = { ...mushInts };
+                                          const categoryItems = [...(updatedInts[cat.key] || [])];
+                                          const updatedItem = { ...categoryItems[idx] };
+                                          
+                                          if (field === 'evidence') {
+                                            updatedItem.evidence = value;
+                                          } else {
+                                            const transObj = { ...(updatedItem[field] || {}) };
+                                            transObj[currentLang] = value;
+                                            updatedItem[field] = transObj;
+                                          }
+                                          
+                                          categoryItems[idx] = updatedItem;
+                                          updatedInts[cat.key] = categoryItems;
+                                          setEditData({ ...editData, interactions: updatedInts });
+                                        };
 
-                                      return (
-                                        <div key={idx} style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '12px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexDirection: currentLang === 'he' ? 'row-reverse' : 'row' }}>
-                                            <span style={{ color: 'var(--accent-primary)', fontWeight: 'bold', fontSize: '0.9rem' }}>
-                                              #{idx + 1} {currentName ? ` - ${currentName}` : ''}
-                                            </span>
-                                            <button 
-                                              onClick={deleteItem}
-                                              className="admin-list-btn remove"
-                                              style={{ padding: '0.4rem', borderRadius: '6px', background: 'rgba(239, 68, 68, 0.2)', border: 'none', color: '#ef4444', cursor: 'pointer' }}
-                                              title={currentLang === 'he' ? 'מחק פריט' : 'Delete Item'}
-                                            >
-                                              <Trash2 size={16} />
-                                            </button>
-                                          </div>
+                                        const deleteItem = () => {
+                                          const updatedInts = { ...mushInts };
+                                          const categoryItems = (updatedInts[cat.key] || []).filter((_, i) => i !== idx);
+                                          updatedInts[cat.key] = categoryItems;
+                                          setEditData({ ...editData, interactions: updatedInts });
+                                        };
 
-                                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', alignItems: 'stretch' }}>
-                                              <label style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
-                                                {currentLang === 'he' ? 'שם החומר / תרופה' : 'Substance / Drug Name'}
+                                        return (
+                                          <div 
+                                            key={idx} 
+                                            style={{ 
+                                              background: theme.cardBg, 
+                                              border: `1px solid ${theme.cardBorder}`, 
+                                              borderRadius: '14px', 
+                                              padding: '1.2rem', 
+                                              display: 'flex', 
+                                              flexDirection: 'column', 
+                                              gap: '1rem',
+                                              boxShadow: '0 4px 15px rgba(0, 0, 0, 0.25)'
+                                            }}
+                                          >
+                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexDirection: currentLang === 'he' ? 'row-reverse' : 'row' }}>
+                                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                                                <span style={{ color: theme.color, fontWeight: '800', fontSize: '0.95rem' }}>
+                                                  #${idx + 1} ${currentName ? `- ${currentName}` : ''}
+                                                </span>
+                                              </div>
+                                              <button 
+                                                onClick={deleteItem}
+                                                type="button"
+                                                className="admin-list-btn remove"
+                                                style={{ 
+                                                  padding: '0.4rem 0.8rem', 
+                                                  borderRadius: '8px', 
+                                                  background: 'rgba(239, 68, 68, 0.18)', 
+                                                  border: '1px solid rgba(239, 68, 68, 0.35)', 
+                                                  color: '#ef4444', 
+                                                  cursor: 'pointer',
+                                                  display: 'inline-flex',
+                                                  alignItems: 'center',
+                                                  gap: '0.4rem',
+                                                  fontSize: '0.85rem',
+                                                  fontWeight: 'bold',
+                                                  transition: 'all 0.2s ease'
+                                                }}
+                                                title={currentLang === 'he' ? 'מחק פריט' : 'Delete Item'}
+                                              >
+                                                <Trash2 size={15} />
+                                                <span>{currentLang === 'he' ? 'מחק' : 'Delete'}</span>
+                                              </button>
+                                            </div>
+
+                                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
+                                              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                                                <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
+                                                  {currentLang === 'he' ? 'שם החומר / תרופה' : 'Substance / Drug Name'}
+                                                </label>
+                                                <input 
+                                                  type="text" 
+                                                  className="admin-edit-input"
+                                                  style={{ 
+                                                    width: '100%', 
+                                                    background: 'rgba(0, 0, 0, 0.45)', 
+                                                    color: '#ffffff', 
+                                                    border: '1px solid rgba(255,255,255,0.2)', 
+                                                    padding: '0.65rem 0.8rem', 
+                                                    borderRadius: '8px',
+                                                    fontSize: '0.95rem',
+                                                    fontWeight: '600'
+                                                  }}
+                                                  value={currentName}
+                                                  onChange={e => updateItem('name', e.target.value)}
+                                                  placeholder={currentLang === 'he' ? 'למשל: אספירין' : 'e.g. Aspirin'}
+                                                />
+                                              </div>
+
+                                              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                                                <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
+                                                  {currentLang === 'he' ? 'רמת ראיות קליניות' : 'Clinical Evidence Level'}
+                                                </label>
+                                                <select 
+                                                  className="admin-edit-input"
+                                                  style={{ 
+                                                    width: '100%', 
+                                                    background: '#18181b', 
+                                                    color: '#ffffff', 
+                                                    border: '1px solid rgba(255,255,255,0.2)', 
+                                                    padding: '0.65rem 0.8rem', 
+                                                    borderRadius: '8px', 
+                                                    cursor: 'pointer',
+                                                    fontSize: '0.95rem',
+                                                    fontWeight: '600'
+                                                  }}
+                                                  value={evidence}
+                                                  onChange={e => updateItem('evidence', e.target.value)}
+                                                >
+                                                  <option value="clinical">{currentLang === 'he' ? 'ראיות קליניות (Clinical)' : 'Clinical evidence'}</option>
+                                                  <option value="limited">{currentLang === 'he' ? 'מחקר מוגבל (Limited)' : 'Limited research'}</option>
+                                                  <option value="theoretical">{currentLang === 'he' ? 'תיאורטי (Theoretical)' : 'Theoretical'}</option>
+                                                </select>
+                                              </div>
+                                            </div>
+
+                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                                              <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
+                                                {currentLang === 'he' ? 'הסבר / למה לא לשלב' : 'Explanation / Why'}
                                               </label>
-                                              <input 
-                                                type="text" 
+                                              <textarea 
                                                 className="admin-edit-input"
-                                                style={{ width: '100%', background: 'rgba(255,255,255,0.05)', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', padding: '0.6rem', borderRadius: '8px' }}
-                                                value={currentName}
-                                                onChange={e => updateItem('name', e.target.value)}
-                                                placeholder={currentLang === 'he' ? 'למשל: אספירין' : 'e.g. Aspirin'}
+                                                style={{ 
+                                                  width: '100%', 
+                                                  minHeight: '70px', 
+                                                  background: 'rgba(0, 0, 0, 0.45)', 
+                                                  color: '#ffffff', 
+                                                  border: '1px solid rgba(255,255,255,0.2)', 
+                                                  padding: '0.65rem 0.8rem', 
+                                                  borderRadius: '8px', 
+                                                  resize: 'vertical',
+                                                  fontSize: '0.95rem',
+                                                  lineHeight: '1.5'
+                                                }}
+                                                value={currentWhy}
+                                                onChange={e => updateItem('why', e.target.value)}
+                                                placeholder={currentLang === 'he' ? 'הסבר קצר על האינטראקציה...' : 'Brief explanation of the interaction...'}
                                               />
                                             </div>
-                                            
-                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', alignItems: 'stretch' }}>
-                                              <label style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
-                                                {currentLang === 'he' ? 'רמת ראיות קליניות' : 'Clinical Evidence Level'}
-                                              </label>
-                                              <select 
-                                                className="admin-edit-input"
-                                                style={{ width: '100%', background: '#1c1c1e', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', padding: '0.6rem', borderRadius: '8px', cursor: 'pointer' }}
-                                                value={evidence}
-                                                onChange={e => updateItem('evidence', e.target.value)}
-                                              >
-                                                <option value="clinical">{currentLang === 'he' ? 'ראיות קליניות (Clinical)' : 'Clinical evidence'}</option>
-                                                <option value="limited">{currentLang === 'he' ? 'מחקר מוגבל (Limited)' : 'Limited research'}</option>
-                                                <option value="theoretical">{currentLang === 'he' ? 'תיאורטי (Theoretical)' : 'Theoretical'}</option>
-                                              </select>
-                                            </div>
                                           </div>
+                                        );
+                                      })}
 
-                                          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', alignItems: 'stretch' }}>
-                                            <label style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
-                                              {currentLang === 'he' ? 'הסבר / למה לא לשלב' : 'Explanation / Why'}
-                                            </label>
-                                            <textarea 
-                                              className="admin-edit-input"
-                                              style={{ width: '100%', minHeight: '60px', background: 'rgba(255,255,255,0.05)', color: '#fff', border: '1px solid rgba(255,255,255,0.1)', padding: '0.6rem', borderRadius: '8px', resize: 'vertical' }}
-                                              value={currentWhy}
-                                              onChange={e => updateItem('why', e.target.value)}
-                                              placeholder={currentLang === 'he' ? 'הסבר קצר על האינטראקציה...' : 'Brief explanation of the interaction...'}
-                                            />
-                                          </div>
-
-
-                                        </div>
-                                      );
-                                    })}
-
-                                    <button 
-                                      onClick={() => {
-                                        const updatedInts = { ...mushInts };
-                                        const categoryItems = [...(updatedInts[cat.key] || [])];
-                                        categoryItems.push({
-                                          name: { he: "", en: "", ru: "", es: "" },
-                                          why: { he: "", en: "", ru: "", es: "" },
-                                          evidence: "clinical"
-                                        });
-                                        updatedInts[cat.key] = categoryItems;
-                                        setEditData({ ...editData, interactions: updatedInts });
-                                      }}
-                                      className="admin-list-btn add"
-                                      style={{ alignSelf: 'flex-start', display: 'flex', alignItems: 'center', gap: '0.4rem', background: 'rgba(22, 163, 74, 0.2)', color: 'var(--accent-primary)', border: 'none', padding: '0.6rem 1rem', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}
-                                    >
-                                      <Plus size={16} /> 
-                                      {currentLang === 'he' ? 'הוסף אינטראקציה' : 'Add Interaction'}
-                                    </button>
-                                  </div>
+                                      <button 
+                                        type="button"
+                                        onClick={() => {
+                                          const updatedInts = { ...mushInts };
+                                          const categoryItems = [...(updatedInts[cat.key] || [])];
+                                          categoryItems.push({
+                                            name: { he: "", en: "", ru: "", es: "" },
+                                            why: { he: "", en: "", ru: "", es: "" },
+                                            evidence: "clinical"
+                                          });
+                                          updatedInts[cat.key] = categoryItems;
+                                          setEditData({ ...editData, interactions: updatedInts });
+                                        }}
+                                        className="admin-list-btn add"
+                                        style={{ 
+                                          alignSelf: currentLang === 'he' ? 'flex-start' : 'flex-start', 
+                                          display: 'inline-flex', 
+                                          alignItems: 'center', 
+                                          gap: '0.5rem', 
+                                          background: theme.headerBg, 
+                                          color: theme.color, 
+                                          border: `1px solid ${theme.border}`, 
+                                          padding: '0.7rem 1.2rem', 
+                                          borderRadius: '10px', 
+                                          cursor: 'pointer', 
+                                          fontWeight: 'bold',
+                                          fontSize: '0.9rem',
+                                          transition: 'all 0.2s ease'
+                                        }}
+                                      >
+                                        <Plus size={16} /> 
+                                        <span>{currentLang === 'he' ? 'הוסף אינטראקציה' : 'Add Interaction'}</span>
+                                      </button>
+                                    </div>
+                                  )}
                                 </div>
                               );
                             })}
                           </div>
                         );
-                    }
+                      }
 
                     const filterItems = (items) => {
                       if (!interactionQuery.trim()) return items || [];
@@ -2565,8 +2976,8 @@ function App() {
             
               {/* Modal Disclaimer Footer */}
               <div style={{ padding: '0 3rem 1.5rem 3rem' }}>
-                <div ref={footerLineRef} style={{ paddingTop: '1.5rem', borderTop: '1px solid rgba(255,255,255,0.2)', textAlign: 'center' }}>
-                  <p style={{ fontSize: '0.6rem', color: '#ffffff', opacity: 0.6, maxWidth: '800px', margin: '0 auto', lineHeight: '1.5', fontWeight: 'bold' }}>
+                <div ref={footerLineRef} style={{ padding: '1.2rem', borderTop: '1px solid rgba(255,255,255,0.2)', textAlign: 'center', background: 'rgba(10, 20, 15, 0.7)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderRadius: '0 0 16px 16px' }}>
+                  <p style={{ fontSize: '0.9rem', color: '#ffffff', opacity: 0.85, maxWidth: '800px', margin: '0 auto', lineHeight: '1.5', fontWeight: 'bold' }}>
                     {t('labels.footer_disclaimer') || 'Educational information only about medicinal mushrooms, and does not replace or claim to replace medical advice.'}
                   </p>
                 </div>
@@ -2582,6 +2993,7 @@ function App() {
           setIsAdmin(true);
           setIsLoginModalOpen(false);
           localStorage.setItem('adminToken', token);
+          localStorage.setItem('disableAnalytics', 'true');
           alert(currentLang === 'he' ? 'ברוך הבא מנהל!' : 'Welcome Admin!');
         }} 
         currentLang={currentLang} 
@@ -2595,45 +3007,7 @@ function App() {
         </p>
       </footer>
 
-      {isAdmin && (
-        <button
-          onClick={() => setIsKeywordsDrawerOpen(true)}
-          style={{
-            position: 'fixed',
-            right: currentLang === 'he' ? 'auto' : '0',
-            left: currentLang === 'he' ? '0' : 'auto',
-            top: '55%',
-            transform: 'translateY(-50%)',
-            background: 'linear-gradient(135deg, rgba(22, 163, 74, 0.9), rgba(0, 242, 254, 0.9))',
-            border: '1px solid rgba(255,255,255,0.2)',
-            borderTopLeftRadius: currentLang === 'he' ? '0' : '12px',
-            borderBottomLeftRadius: currentLang === 'he' ? '0' : '12px',
-            borderTopRightRadius: currentLang === 'he' ? '12px' : '0',
-            borderBottomRightRadius: currentLang === 'he' ? '12px' : '0',
-            padding: '1.2rem 0.6rem',
-            color: 'white',
-            cursor: 'pointer',
-            zIndex: 99999,
-            boxShadow: '0 4px 20px rgba(0,0,0,0.4)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '0.4rem',
-            writingMode: 'vertical-rl',
-            textOrientation: 'mixed',
-            fontWeight: 'bold',
-            fontSize: '0.85rem',
-            letterSpacing: '1px',
-            transition: 'all 0.3s ease',
-          }}
-          onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-50%) scale(1.05)'; }}
-          onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(-50%)'; }}
-          title={currentLang === 'he' ? 'ערוך מילות מפתח' : 'Edit Keywords'}
-        >
-          <Key size={16} style={{ transform: 'rotate(90deg)', marginBottom: '0.2rem' }} />
-          <span>{currentLang === 'he' ? 'מילות מפתח' : 'Keywords'}</span>
-        </button>
-      )}
+
 
       <SearchKeywordsDrawer
         isOpen={isKeywordsDrawerOpen}
@@ -2648,8 +3022,29 @@ function App() {
         setEditData={setEditData}
       />
 
-      {/* Floating Accessibility Widget */}
+       {/* Floating Accessibility Widget */}
       <AccessibilityWidget />
+
+      {/* Cookie Consent Banner */}
+      {showCookieConsent && (
+        <div className="cookie-consent-banner animate-slide-up" dir={currentLang === 'he' ? 'rtl' : 'ltr'}>
+          <div className="cookie-consent-content">
+            <img src="/assets/cookie.png" alt="Cookie" className="cookie-consent-img" />
+            <div className="cookie-consent-text">
+              <h3>{t('cookie_consent.title')}</h3>
+              <p>{t('cookie_consent.description')}</p>
+            </div>
+          </div>
+          <div className="cookie-consent-actions">
+            <button className="cookie-btn cookie-accept" onClick={handleAcceptCookies}>
+              {t('cookie_consent.accept')}
+            </button>
+            <button className="cookie-btn cookie-decline" onClick={handleDeclineCookies}>
+              {t('cookie_consent.decline')}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

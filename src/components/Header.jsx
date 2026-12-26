@@ -58,9 +58,9 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
     >
       <div className="header-content" style={selectedMushroom ? { flexDirection: currentLang === 'he' ? 'row' : 'row-reverse' } : {}}>
         <div className="header-left">
-          <h1 className="logo title-glow" onClick={() => { onLogoClick?.(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+          <div className="logo title-glow" style={{ cursor: 'pointer' }} onClick={() => { onLogoClick?.(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
             {t('title')}
-          </h1>
+          </div>
         </div>
 
         {!selectedMushroom && (
@@ -111,7 +111,7 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
                 {languages.map((lang) => (
                   <button 
                     key={lang.code}
-                    className={`lang-option ${currentLang === lang.code ? 'active' : ''}`}
+                    className={`lang-option lang-option-${lang.code} ${currentLang === lang.code ? 'active' : ''}`}
                     onClick={() => changeLanguage(lang.code)}
                   >
                     {lang.label}
@@ -167,18 +167,28 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
                 top: '50%',
                 left: '50%',
                 transform: 'translate(-50%, -50%)',
-                width: '44px',
-                height: '44px',
-                background: '#15803d',
-                border: '3px solid white',
-                borderRadius: '50%',
+                width: '120px',
+                height: '120px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.3)'
+                pointerEvents: 'none'
               }}>
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="white">
-                  <path d="M12,2A8,8 0 0,0 4,10A1,1 0 0,0 5,11H19A1,1 0 0,0 20,10A8,8 0 0,0 12,2M10,12V20A2,2 0 0,0 12,22A2,2 0 0,0 14,20V12H10Z" />
+                <svg 
+                  viewBox="0 7.5 80 80" 
+                  width="120" 
+                  height="120" 
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path 
+                    d="M40 25c-15 0-25 15-25 25 0 5 10 8 25 8s25-3 25-8c0-10-10-25-25-25zM32 58h16v12c0 3-16 3-16 0V58z" 
+                    fill="#ffffff" 
+                    stroke="#000000"
+                    strokeWidth="1"
+                    strokeLinejoin="round"
+                    style={{ filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4))' }}
+                  />
                 </svg>
               </div>
             </div>

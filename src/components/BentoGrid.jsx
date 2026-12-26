@@ -133,14 +133,7 @@ const BentoGrid = React.memo(function BentoGrid({ mushrooms, onSelect, isGlobalE
                     dangerouslySetInnerHTML={{ __html: m.subtitle || '' }}
                     style={{ background: 'rgba(0,0,0,0.3)', minHeight: '2rem', fontSize: '0.85rem', outline: '1px solid #16a34a', borderRadius: '4px', padding: '4px' }}
                   />
-                  <textarea 
-                    className="admin-edit-input"
-                    placeholder="Search keywords (comma separated)"
-                    value={Array.isArray(m.keywords) ? m.keywords.join(', ') : ''}
-                    onChange={(e) => handleUpdate(m.id, 'keywords', e.target.value.split(',').map(s => s.trim()).filter(Boolean))}
-                    style={{ background: 'rgba(0,0,0,0.3)', minHeight: '3rem', fontSize: '0.75rem', outline: '1px solid #16a34a', borderRadius: '4px', padding: '4px', color: '#00f2fe', width: '100%', border: 'none', resize: 'vertical', marginTop: '2px' }}
-                    title={i18n.language === 'he' ? 'מילות חיפוש (מופרדות בפסיקים)' : 'Search keywords (comma separated)'}
-                  />
+
                   <div style={{ display: 'flex', gap: '5px', marginTop: '2px' }}>
                     <button 
                       type="button" 
@@ -163,7 +156,7 @@ const BentoGrid = React.memo(function BentoGrid({ mushrooms, onSelect, isGlobalE
               ) : (
                 <>
                   <h3 className="card-title" dangerouslySetInnerHTML={{ __html: m.name || '' }} />
-                  <p className="card-subtitle" dangerouslySetInnerHTML={{ __html: m.subtitle || '' }} />
+                  <div className="card-subtitle" dangerouslySetInnerHTML={{ __html: m.subtitle ? m.subtitle.replace(/^(.*?)(<br\s*\/?>)(.*)$/si, '<b style="font-weight: 800; color: var(--mush-text, inherit);">$1</b><div class="fade-line"></div><span style="font-size: 0.95em; font-weight: 700; opacity: 1;">$3</span>') : '' }} />
                 </>
               )}
             </div>

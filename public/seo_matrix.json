@@ -1553,21 +1553,21 @@
       }
     }
   },
-  "fr": {
+  "ru": {
     "lions-mane": {
       "cbd": {
-        "title": "Hydne Hérisson avec CBD: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Hydne Hérisson et CBD. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Ежовик гребенчатый с CBD: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Ежовик гребенчатый и CBD. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Hydne Hérisson avec CBD",
-          "description": "Analyse scientifique de l'interaction entre Hydne Hérisson et CBD pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Ежовик гребенчатый с CBD",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Ежовик гребенчатый и CBD для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Hydne Hérisson"
+              "name": "Ежовик гребенчатый"
             },
             {
               "@type": "MedicalEntity",
@@ -1577,18 +1577,18 @@
         }
       },
       "thc": {
-        "title": "Hydne Hérisson avec THC: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Hydne Hérisson et THC. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Ежовик гребенчатый с THC: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Ежовик гребенчатый и THC. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Hydne Hérisson avec THC",
-          "description": "Analyse scientifique de l'interaction entre Hydne Hérisson et THC pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Ежовик гребенчатый с THC",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Ежовик гребенчатый и THC для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Hydne Hérisson"
+              "name": "Ежовик гребенчатый"
             },
             {
               "@type": "MedicalEntity",
@@ -1598,43 +1598,43 @@
         }
       },
       "ashwagandha": {
-        "title": "Hydne Hérisson avec Ashwagandha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Hydne Hérisson et Ashwagandha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Ежовик гребенчатый с Ашваганда: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Ежовик гребенчатый и Ашваганда. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Hydne Hérisson avec Ashwagandha",
-          "description": "Analyse scientifique de l'interaction entre Hydne Hérisson et Ashwagandha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Ежовик гребенчатый с Ашваганда",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Ежовик гребенчатый и Ашваганда для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Hydne Hérisson"
+              "name": "Ежовик гребенчатый"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Ashwagandha"
+              "name": "Ашваганда"
             }
           ]
         }
       },
       "matcha": {
-        "title": "Hydne Hérisson avec Matcha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Hydne Hérisson et Matcha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Ежовик гребенчатый с Матча: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Ежовик гребенчатый и Матча. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Hydne Hérisson avec Matcha",
-          "description": "Analyse scientifique de l'interaction entre Hydne Hérisson et Matcha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Ежовик гребенчатый с Матча",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Ежовик гребенчатый и Матча для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Hydne Hérisson"
+              "name": "Ежовик гребенчатый"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Matcha"
+              "name": "Матча"
             }
           ]
         }
@@ -1642,18 +1642,18 @@
     },
     "reishi": {
       "cbd": {
-        "title": "Reishi avec CBD: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Reishi et CBD. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Рейши с CBD: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Рейши и CBD. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Reishi avec CBD",
-          "description": "Analyse scientifique de l'interaction entre Reishi et CBD pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Рейши с CBD",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Рейши и CBD для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Reishi"
+              "name": "Рейши"
             },
             {
               "@type": "MedicalEntity",
@@ -1663,18 +1663,18 @@
         }
       },
       "thc": {
-        "title": "Reishi avec THC: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Reishi et THC. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Рейши с THC: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Рейши и THC. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Reishi avec THC",
-          "description": "Analyse scientifique de l'interaction entre Reishi et THC pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Рейши с THC",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Рейши и THC для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Reishi"
+              "name": "Рейши"
             },
             {
               "@type": "MedicalEntity",
@@ -1684,43 +1684,43 @@
         }
       },
       "ashwagandha": {
-        "title": "Reishi avec Ashwagandha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Reishi et Ashwagandha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Рейши с Ашваганда: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Рейши и Ашваганда. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Reishi avec Ashwagandha",
-          "description": "Analyse scientifique de l'interaction entre Reishi et Ashwagandha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Рейши с Ашваганда",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Рейши и Ашваганда для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Reishi"
+              "name": "Рейши"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Ashwagandha"
+              "name": "Ашваганда"
             }
           ]
         }
       },
       "matcha": {
-        "title": "Reishi avec Matcha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Reishi et Matcha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Рейши с Матча: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Рейши и Матча. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Reishi avec Matcha",
-          "description": "Analyse scientifique de l'interaction entre Reishi et Matcha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Рейши с Матча",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Рейши и Матча для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Reishi"
+              "name": "Рейши"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Matcha"
+              "name": "Матча"
             }
           ]
         }
@@ -1728,18 +1728,18 @@
     },
     "cordyceps": {
       "cbd": {
-        "title": "Cordyceps avec CBD: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Cordyceps et CBD. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Кордицепс с CBD: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Кордицепс и CBD. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Cordyceps avec CBD",
-          "description": "Analyse scientifique de l'interaction entre Cordyceps et CBD pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Кордицепс с CBD",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Кордицепс и CBD для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Cordyceps"
+              "name": "Кордицепс"
             },
             {
               "@type": "MedicalEntity",
@@ -1749,18 +1749,18 @@
         }
       },
       "thc": {
-        "title": "Cordyceps avec THC: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Cordyceps et THC. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Кордицепс с THC: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Кордицепс и THC. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Cordyceps avec THC",
-          "description": "Analyse scientifique de l'interaction entre Cordyceps et THC pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Кордицепс с THC",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Кордицепс и THC для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Cordyceps"
+              "name": "Кордицепс"
             },
             {
               "@type": "MedicalEntity",
@@ -1770,43 +1770,43 @@
         }
       },
       "ashwagandha": {
-        "title": "Cordyceps avec Ashwagandha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Cordyceps et Ashwagandha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Кордицепс с Ашваганда: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Кордицепс и Ашваганда. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Cordyceps avec Ashwagandha",
-          "description": "Analyse scientifique de l'interaction entre Cordyceps et Ashwagandha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Кордицепс с Ашваганда",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Кордицепс и Ашваганда для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Cordyceps"
+              "name": "Кордицепс"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Ashwagandha"
+              "name": "Ашваганда"
             }
           ]
         }
       },
       "matcha": {
-        "title": "Cordyceps avec Matcha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Cordyceps et Matcha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Кордицепс с Матча: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Кордицепс и Матча. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Cordyceps avec Matcha",
-          "description": "Analyse scientifique de l'interaction entre Cordyceps et Matcha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Кордицепс с Матча",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Кордицепс и Матча для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Cordyceps"
+              "name": "Кордицепс"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Matcha"
+              "name": "Матча"
             }
           ]
         }
@@ -1814,18 +1814,18 @@
     },
     "chaga": {
       "cbd": {
-        "title": "Chaga avec CBD: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Chaga et CBD. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Чага с CBD: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Чага и CBD. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Chaga avec CBD",
-          "description": "Analyse scientifique de l'interaction entre Chaga et CBD pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Чага с CBD",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Чага и CBD для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Chaga"
+              "name": "Чага"
             },
             {
               "@type": "MedicalEntity",
@@ -1835,18 +1835,18 @@
         }
       },
       "thc": {
-        "title": "Chaga avec THC: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Chaga et THC. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Чага с THC: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Чага и THC. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Chaga avec THC",
-          "description": "Analyse scientifique de l'interaction entre Chaga et THC pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Чага с THC",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Чага и THC для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Chaga"
+              "name": "Чага"
             },
             {
               "@type": "MedicalEntity",
@@ -1856,43 +1856,43 @@
         }
       },
       "ashwagandha": {
-        "title": "Chaga avec Ashwagandha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Chaga et Ashwagandha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Чага с Ашваганда: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Чага и Ашваганда. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Chaga avec Ashwagandha",
-          "description": "Analyse scientifique de l'interaction entre Chaga et Ashwagandha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Чага с Ашваганда",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Чага и Ашваганда для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Chaga"
+              "name": "Чага"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Ashwagandha"
+              "name": "Ашваганда"
             }
           ]
         }
       },
       "matcha": {
-        "title": "Chaga avec Matcha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Chaga et Matcha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Чага с Матча: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Чага и Матча. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Chaga avec Matcha",
-          "description": "Analyse scientifique de l'interaction entre Chaga et Matcha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Чага с Матча",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Чага и Матча для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Chaga"
+              "name": "Чага"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Matcha"
+              "name": "Матча"
             }
           ]
         }
@@ -1900,18 +1900,18 @@
     },
     "turkey-tail": {
       "cbd": {
-        "title": "Queue de Dinde avec CBD: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Queue de Dinde et CBD. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Траметес разноцветный с CBD: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Траметес разноцветный и CBD. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Queue de Dinde avec CBD",
-          "description": "Analyse scientifique de l'interaction entre Queue de Dinde et CBD pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Траметес разноцветный с CBD",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Траметес разноцветный и CBD для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Queue de Dinde"
+              "name": "Траметес разноцветный"
             },
             {
               "@type": "MedicalEntity",
@@ -1921,18 +1921,18 @@
         }
       },
       "thc": {
-        "title": "Queue de Dinde avec THC: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Queue de Dinde et THC. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Траметес разноцветный с THC: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Траметес разноцветный и THC. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Queue de Dinde avec THC",
-          "description": "Analyse scientifique de l'interaction entre Queue de Dinde et THC pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Траметес разноцветный с THC",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Траметес разноцветный и THC для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Queue de Dinde"
+              "name": "Траметес разноцветный"
             },
             {
               "@type": "MedicalEntity",
@@ -1942,43 +1942,43 @@
         }
       },
       "ashwagandha": {
-        "title": "Queue de Dinde avec Ashwagandha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Queue de Dinde et Ashwagandha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Траметес разноцветный с Ашваганда: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Траметес разноцветный и Ашваганда. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Queue de Dinde avec Ashwagandha",
-          "description": "Analyse scientifique de l'interaction entre Queue de Dinde et Ashwagandha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Траметес разноцветный с Ашваганда",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Траметес разноцветный и Ашваганда для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Queue de Dinde"
+              "name": "Траметес разноцветный"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Ashwagandha"
+              "name": "Ашваганда"
             }
           ]
         }
       },
       "matcha": {
-        "title": "Queue de Dinde avec Matcha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Queue de Dinde et Matcha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Траметес разноцветный с Матча: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Траметес разноцветный и Матча. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Queue de Dinde avec Matcha",
-          "description": "Analyse scientifique de l'interaction entre Queue de Dinde et Matcha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Траметес разноцветный с Матча",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Траметес разноцветный и Матча для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Queue de Dinde"
+              "name": "Траметес разноцветный"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Matcha"
+              "name": "Матча"
             }
           ]
         }
@@ -1986,18 +1986,18 @@
     },
     "tremella": {
       "cbd": {
-        "title": "Trémelle avec CBD: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Trémelle et CBD. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Тремелла с CBD: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Тремелла и CBD. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Trémelle avec CBD",
-          "description": "Analyse scientifique de l'interaction entre Trémelle et CBD pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Тремелла с CBD",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Тремелла и CBD для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Trémelle"
+              "name": "Тремелла"
             },
             {
               "@type": "MedicalEntity",
@@ -2007,18 +2007,18 @@
         }
       },
       "thc": {
-        "title": "Trémelle avec THC: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Trémelle et THC. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Тремелла с THC: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Тремелла и THC. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Trémelle avec THC",
-          "description": "Analyse scientifique de l'interaction entre Trémelle et THC pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Тремелла с THC",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Тремелла и THC для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Trémelle"
+              "name": "Тремелла"
             },
             {
               "@type": "MedicalEntity",
@@ -2028,43 +2028,43 @@
         }
       },
       "ashwagandha": {
-        "title": "Trémelle avec Ashwagandha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Trémelle et Ashwagandha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Тремелла с Ашваганда: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Тремелла и Ашваганда. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Trémelle avec Ashwagandha",
-          "description": "Analyse scientifique de l'interaction entre Trémelle et Ashwagandha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Тремелла с Ашваганда",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Тремелла и Ашваганда для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Trémelle"
+              "name": "Тремелла"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Ashwagandha"
+              "name": "Ашваганда"
             }
           ]
         }
       },
       "matcha": {
-        "title": "Trémelle avec Matcha: Effets Synergiques pour la Santé",
-        "description": "Découvrez la puissante synergie de Trémelle et Matcha. Apprenez comment cette combinaison stimule la santé et fournit une énergie naturelle.",
+        "title": "Тремелла с Матча: синергетический эффект для здоровья",
+        "description": "Откройте для себя мощную синергию сочетания Тремелла и Матча. Узнайте, как это сочетание поддерживает здоровье, улучшает сон и дает естественную энергию.",
         "schema": {
           "@context": "https://schema.org",
           "@type": "MedicalWebPage",
-          "name": "Effets de Synergie de Trémelle avec Matcha",
-          "description": "Analyse scientifique de l'interaction entre Trémelle et Matcha pour la santé cognitive et physique.",
-          "inLanguage": "fr",
+          "name": "Эффект синергии Тремелла с Матча",
+          "description": "Научный анализ взаимодействия между лекарственным грибом Тремелла и Матча для улучшения когнитивного и физического здоровья.",
+          "inLanguage": "ru",
           "about": [
             {
               "@type": "MedicalEntity",
-              "name": "Trémelle"
+              "name": "Тремелла"
             },
             {
               "@type": "MedicalEntity",
-              "name": "Matcha"
+              "name": "Матча"
             }
           ]
         }

@@ -42,7 +42,16 @@
     "admin_reviews_manage": "ניהול ועריכת ביקורות",
     "admin_reviews_done": "סיום ניהול ביקורות",
     "copy_link": "העתק קישור",
-    "link_copied": "הקישור הועתק בהצלחה!"
+    "link_copied": "הקישור הועתק בהצלחה!",
+    "translate_reviews": "תרגם ביקורות",
+    "show_original": "הצג מקור",
+    "translating": "מתרגם..."
+  },
+  "cookie_consent": {
+    "title": "אנחנו משתמשים בעוגיות",
+    "description": "אתר זה משתמש בעוגיות כדי להבטיח את החוויה הטובה ביותר עבורך, לנתח נתונים ולשפר את התוכן.",
+    "accept": "קבל הכל",
+    "decline": "דחה"
   },
   "mushrooms": {
     "reishi": {

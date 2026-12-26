@@ -37,7 +37,7 @@ export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestion
           </>
         ) : (
           <>
-            <h2 className="hero-title title-glow" data-editable="hero-title">{getT('hero_title')}</h2>
+            <h1 className="hero-title title-glow" data-editable="hero-title">{getT('hero_title')}</h1>
             <p className="hero-subtitle" data-editable="hero-subtitle">{getT('hero_subtitle') === getT('hero_subtitle') /* wait wait, fallback is subtitle */ ? (uiContent?.hero_subtitle || t('subtitle')) : ''}</p>
           </>
         )}

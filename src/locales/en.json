@@ -41,7 +41,16 @@
     "admin_reviews_manage": "Manage & Edit Reviews",
     "admin_reviews_done": "Done Managing Reviews",
     "copy_link": "Copy Link",
-    "link_copied": "Link copied successfully!"
+    "link_copied": "Link copied successfully!",
+    "translate_reviews": "Translate Reviews",
+    "show_original": "Show Original",
+    "translating": "Translating..."
+  },
+  "cookie_consent": {
+    "title": "We use cookies",
+    "description": "This website uses cookies to ensure you get the best experience, analyze traffic, and personalize content.",
+    "accept": "Accept All",
+    "decline": "Decline"
   },
   "mushrooms": {
     "reishi": {

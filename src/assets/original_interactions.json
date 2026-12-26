@@ -299,6 +299,51 @@
           "es": "El 5-HTP actúa en las vías de serotonina — precaución adicional al combinar con antidepresivos u otras sustancias serotoninérgicas."
         },
         "evidence": "limited"
+      },
+      {
+        "name": {
+          "he": "מעכבי אנזימי CYP450 (כמו CYP3A4, CYP1A2, CYP2E1)",
+          "en": "CYP450 Enzyme Inhibitors (e.g., CYP3A4, CYP1A2, CYP2E1)",
+          "es": "Inhibidores de enzimas CYP450 (p. ej., CYP3A4, CYP1A2, CYP2E1)",
+          "ru": "Ингибиторы ферментов CYP450 (например, CYP3A4, CYP1A2, CYP2E1)"
+        },
+        "why": {
+          "he": "ריישי מעכבת אנזימים אלו באופן משמעותי, מה שעלול להאריך את משך הפעילות של תרופות המפורקות על ידם ולעלות את רמתן בדם.",
+          "en": "Reishi significantly inhibits these enzymes, which may prolong the activity and increase blood levels of medications metabolized by them.",
+          "es": "El Reishi inhibe significativamente estas enzimas, lo que puede prolongar la actividad e incrementar los niveles en sangre de los medicamentos metabolizados por ellas.",
+          "ru": "Рейши значительно ингибирует эти ферменты, что может продлить действие и повысить уровень в крови препаратов, метаболизирующихся с их участием."
+        },
+        "evidence": "clinical"
+      },
+      {
+        "name": {
+          "he": "מצעי P-glycoprotein (כמו דיגוקסין)",
+          "en": "P-glycoprotein (P-gp) Substrates (e.g., Digoxin)",
+          "es": "Sustratos de P-glicoproteína (P-gp) (p. ej., Digoxina)",
+          "ru": "Субстраты P-гликопротеина (P-gp) (например, Дигоксин)"
+        },
+        "why": {
+          "he": "ריישי מעכבת את חלבון הנשא P-gp, מה שעלול להוביל לספיגה מוגברת ואגרסיבית של תרופות כמו דיגוקסין.",
+          "en": "Reishi inhibits the P-gp transporter protein, potentially leading to increased and more aggressive absorption of drugs like digoxin.",
+          "es": "El Reishi inhibe la proteína transportadora P-gp, lo que podría provocar una absorción más elevada y agresiva de fármacos como la digoxina.",
+          "ru": "Рейши ингибирует транспортный белок P-gp, что может привести к повышенному и более агрессивному всасыванию таких препаратов, как дигоксин."
+        },
+        "evidence": "clinical"
+      },
+      {
+        "name": {
+          "he": "מינרלים (נחושת וברזל)",
+          "en": "Minerals (Copper and Iron)",
+          "es": "Minerales (Cobre e Hierro)",
+          "ru": "Минералы (Медь и Железо)"
+        },
+        "why": {
+          "he": "ריישי פועלת כצ'לטור מתון של מתכות אלו, מה שעשוי להפחית את ספיגתן בגוף במקרה של צריכה מוגזמת.",
+          "en": "Reishi acts as a mild chelator of these metals, which may reduce their absorption in the body during excessive consumption.",
+          "es": "El Reishi actúa como un quelante suave de estos metales, lo que podría reducir su absorción en el cuerpo en caso de consumo excesivo.",
+          "ru": "Рейши действует как умеренный хелатор этих металлов, что может снизить их всасывание в организме при чрезмерном потреблении."
+        },
+        "evidence": "limited"
       }
     ],
     "potential_synergy": [
@@ -406,6 +451,21 @@
           "es": "Adaptógeno relevante para stacks de estrés — puede complementar al Reishi (no sinergia clínica probada)."
         },
         "evidence": "theoretical"
+      },
+      {
+        "name": {
+          "he": "תרופות אנטי-ויראליות (אציקלוביר / Acyclovir)",
+          "en": "Antiviral Medications (Acyclovir)",
+          "es": "Medicamentos antivirales (Aciclovir)",
+          "ru": "Противовирусные препараты (Ацикловир)"
+        },
+        "why": {
+          "he": "פוטנציאל לסינרגיה טיפולית עם אציקלוביר תוך עיכוב משלים של פרוטאזות נגיפיות.",
+          "en": "Potential for therapeutic synergy with acyclovir through complementary inhibition of viral proteases.",
+          "es": "Potencial de sinergia terapéutica con aciclovir a través de la inhibición complementaria de proteasas virales.",
+          "ru": "Потенциал терагетического синергизма с ацикловиром за счет дополнительного ингибирования вирусных протеаз."
+        },
+        "evidence": "clinical"
       }
     ],
     "insufficient": [
@@ -774,6 +834,51 @@
           "es": "Común en stacks de memoria/enfoque — a veces combinado con Melena de León (no sinergia clínica probada)."
         },
         "evidence": "theoretical"
+      },
+      {
+        "name": {
+          "he": "מעכבי אצטילכולין אסטראז (תרופות לאלצהיימר כמו דונפזיל)",
+          "en": "Acetylcholinesterase Inhibitors (Alzheimer's drugs like Donepezil)",
+          "es": "Inhibidores de la acetilcolinesterasa (fármacos para el Alzheimer como el Donepezilo)",
+          "ru": "Ингибиторы ацетилхолинэстеразы (препараты от Альцгеймера, такие как Донепезил)"
+        },
+        "why": {
+          "he": "רעמת האריה מציגה עיכוב מתון של האנזים אצטילכולין אסטראז, מה שעלול ליצור סינרגיה חיובית ולשפר את יעילותן של תרופות לאלצהיימר.",
+          "en": "Lion's Mane exhibits mild inhibition of the acetylcholinesterase enzyme, potentially creating positive synergy and enhancing the efficacy of Alzheimer's medications.",
+          "es": "La Melena de León exhibe una inhibición suave de la enzima acetilcolinesterasa, lo que podría crear una sinergia positiva y mejorar la eficacia de los medicamentos para el Alzheimer.",
+          "ru": "Ежовик гребенчатый проявляет умеренное ингибирование фермента ацетилхолинэстеразы, что может создать положительный синергизм и повысить эффективность препаратов от болезни Альцгеймера."
+        },
+        "evidence": "limited"
+      },
+      {
+        "name": {
+          "he": "נוגדי דיכאון מסוג SSRIs (כמו ציפרלקס / פרוזאק)",
+          "en": "SSRI Antidepressants (e.g., Cipralex / Prozac)",
+          "es": "Antidepresivos ISRS (p. ej., Cipralex / Prozac)",
+          "ru": "Антидепрессанты группы СИОЗС (например, Ципралекс / Прозак)"
+        },
+        "why": {
+          "he": "פוטנציאל לסינרגיה חיובית; רעמת האריה עשויה להאיץ את השפעת התרופות על ידי גירוי שחרור גורמי הגדילה העצביים NGF ו-BDNF בהיפוקמפוס.",
+          "en": "Potential for positive synergy; Lion's Mane may accelerate the effects of antidepressants by stimulating the release of nerve growth factors NGF and BDNF in the hippocampus.",
+          "es": "Potencial de sinergia positiva; la Melena de León puede acelerar los efectos de los antidepresivos al estimular la liberación de los factores de crecimiento nervioso NGF y BDNF en el hipocampo.",
+          "ru": "Потенциал для положительного синергизма; ежовик гребенчатый может ускорять действие антидепрессантов, стимулируя высвобождение факторов роста нервов NGF и BDNF в гиппокампе."
+        },
+        "evidence": "limited"
+      },
+      {
+        "name": {
+          "he": "סותרי חומצה ומעכבי משאבות פרוטונים (PPIs)",
+          "en": "Antacids and Proton Pump Inhibitors (PPIs)",
+          "es": "Antiácidos e inhibidores de la bomba de protones (IBP)",
+          "ru": "Антациды и ингибиторы протонной помпы (ИПП)"
+        },
+        "why": {
+          "he": "רעמת האריה משמשת כאדג'ובנט משקם התומך בריפוי כיבים ומסייע בעיכוב הליקובקטר פילורי לצד טיפולים להפחתת חומציות.",
+          "en": "Lion's Mane acts as a restorative adjuvant supporting ulcer healing and helping inhibit Helicobacter pylori alongside acid-reduction therapies.",
+          "es": "La Melena de León actúa como un adyuvante restaurador que apoya la curación de úlceras y ayuda a inhibir Helicobacter pylori junto con las terapias de reducción de acidez.",
+          "ru": "Ежовик гребенчатый действует как восстанавливающий адъювант, поддерживающий заживление язв и помогающий подавлять Helicobacter pylori наряду с терапией, снижающей кислотность."
+        },
+        "evidence": "clinical"
       }
     ],
     "insufficient": [
@@ -934,6 +1039,21 @@
           "es": "Estimulación de precursores de células sanguíneas"
         },
         "evidence": "clinical"
+      },
+      {
+        "name": {
+          "he": "מעכבי מונואמין אוקסידאז (MAOIs)",
+          "en": "Monoamine Oxidase Inhibitors (MAOIs)",
+          "es": "Inhibidores de la monoaminooxidasa (IMAO)",
+          "ru": "Ингибиторы моноаминоксидазы (ИМАО)"
+        },
+        "why": {
+          "he": "קורדיספס פועל כמעכב מתון של MAO-B; שילובו עם תרופות MAOI עלול לגרום לעלייה חריפה בלחץ הדם (משבר יתר לחץ דם).",
+          "en": "Cordyceps acts as a mild MAO-B inhibitor; combining it with MAOI drugs may lead to a dangerous spike in blood pressure (hypertensive crisis).",
+          "es": "El Cordyceps actúa como un inhibidor suave de la MAO-B; combinarlo con fármacos IMAO puede provocar un aumento peligroso de la presión arterial (crisis hipertensiva).",
+          "ru": "Кордицепс действует как умеренный ингибитор МАО-В; его совместное применение с препаратами ИМАО может привести к опасному повышению артериального давления (гипертоническому кризу)."
+        },
+        "evidence": "limited"
       }
     ],
     "use_caution": [
@@ -1041,6 +1161,36 @@
           "es": "El Omega-3 en dosis altas puede interactuar con anticoagulantes — solapándose con las preocupaciones hemorrágicas del Cordyceps."
         },
         "evidence": "clinical"
+      },
+      {
+        "name": {
+          "he": "תרופות להרחבת סמפונות (תיאופילין / Theophylline)",
+          "en": "Bronchodilators (Theophylline)",
+          "es": "Broncodilatadores (Teofilina)",
+          "ru": "Бронходилататоры (Теофиллин)"
+        },
+        "why": {
+          "he": "קורדיספס בעל זיקה לקולטני אדנוזין, מה שעלול לשנות את זמן מחצית החיים של תיאופילין ולהשפיע על יעילותה או בטיחותה.",
+          "en": "Cordyceps has affinity for adenosine receptors, which may alter the half-life of theophylline and affect its efficacy or safety.",
+          "es": "El Cordyceps tiene afinidad por los receptores de adenosina, lo que puede alterar la vida media de la teofilina y afectar su eficacia o seguridad.",
+          "ru": "Кордицепс имеет сродство к аденозиновым рецепторам, что может изменить период полувыведения теофиллина и повлиять на его эффективность или безопасность."
+        },
+        "evidence": "limited"
+      },
+      {
+        "name": {
+          "he": "ליתיום (Lithium)",
+          "en": "Lithium",
+          "es": "Litio",
+          "ru": "Литий"
+        },
+        "why": {
+          "he": "קורדיספס עלול להגביר את פינוי הליתיום מהגוף דרך הכליות, ובכך להפחית את רמותיו בדם ואת יעילות הטיפול.",
+          "en": "Cordyceps may increase the renal clearance of lithium, thereby reducing its blood levels and therapeutic efficacy.",
+          "es": "El Cordyceps puede aumentar la depuración renal de litio, reduciendo así sus niveles en sangre y su eficacia terapéutica.",
+          "ru": "Кордицепс может увеличивать почечный клиренс лития, тем самым снижая его уровень в крови и терапевтическую эффективность."
+        },
+        "evidence": "limited"
       }
     ],
     "potential_synergy": [
@@ -1118,6 +1268,21 @@
           "es": "A veces combinado con Cordyceps en productos energéticos — no sinergia probada, pero común en fórmulas pre-entreno."
         },
         "evidence": "theoretical"
+      },
+      {
+        "name": {
+          "he": "ציקלוספורין (Cyclosporine)",
+          "en": "Cyclosporine",
+          "es": "Ciclosporina",
+          "ru": "Циклоспорин"
+        },
+        "why": {
+          "he": "קורדיספס מסייע להפחת את הרעילות הכלייתית (Nephrotoxicity) הנגרמת מציקלוספורין, ללא פגיעה בפעילותה הטיפולית לדיכוי החיסון.",
+          "en": "Cordyceps helps reduce the kidney toxicity (nephrotoxicity) caused by cyclosporine without compromising its therapeutic immunosuppressive activity.",
+          "es": "El Cordyceps ayuda a reducir la toxicidad renal (nefrotoxicidad) causada por la ciclosporina sin comprometer su actividad inmunosupresora terapéutica.",
+          "ru": "Кордицепс помогает снизить почечную токсичность (нефротоксичность), вызываемую циклоспорином, не нарушая его терапевтическую иммуносупрессивную активность."
+        },
+        "evidence": "clinical"
       }
     ],
     "insufficient": [
@@ -1245,10 +1410,10 @@
           "es": "Antidiabéticos (insulina / metformina / sulfonilureas)"
         },
         "why": {
-          "he": "צ'אגה יכול להוריד סוכר בדם ועלול להיות מסוכן עם אינסולין או תרופות אחרות להורדת גלוקוז.",
-          "en": "Chaga can lower blood sugar and may be dangerous with insulin or other glucose-lowering drugs.",
-          "ru": "Чага может снижать уровень сахара в крови и может быть опасна с инсулином или другими сахароснижающими препаратами.",
-          "es": "El Chaga puede bajar el azúcar en sangre y puede ser peligroso con insulina u otros medicamentos hipoglucemiantes."
+          "he": "צ'אגה יכול להוריד סוכר בדם ופועל כמעכב אלפא-גלוקוזידאז; שילוב עם אינסולין או תרופות אחרות להורדת גלוקוז עלול להוביל להיפוגליקמיה מהירה ומסוכנת.",
+          "en": "Chaga can lower blood sugar and acts as an alpha-glucosidase inhibitor; combining it with insulin or other glucose-lowering drugs may lead to rapid, dangerous hypoglycemia.",
+          "es": "El Chaga puede bajar el azúcar en sangre y actúa como inhibidor de la alfa-glucosidasa; combinarlo con insulina u otros medicamentos hipoglucemiantes puede provocar una hipoglucemia rápida y peligrosa.",
+          "ru": "Чага может снижать уровень сахара в крови и действует как ингибитор альфа-глюкозидазы; ее сочетание с инсулином или другими сахароснижающими препаратами может привести к быстрой и опасной гипогликемии."
         },
         "mechanism": {
           "he": "הורדת גלוקוז בדם מצטברת",
@@ -1276,6 +1441,36 @@
           "en": "High oxalate content",
           "ru": "Высокое содержание оксалатов",
           "es": "Alto contenido de oxalato"
+        },
+        "evidence": "clinical"
+      },
+      {
+        "name": {
+          "he": "סידן וויטמין C במינון גבוה",
+          "en": "Calcium and High-Dose Vitamin C",
+          "es": "Calcio y vitamina C en dosis altas",
+          "ru": "Кальций и витамин C в высоких дозах"
+        },
+        "why": {
+          "he": "צ'אגה עשירה מאוד בחומצה אוקסלית. שילוב עם סידן או ויטמין C במינון גבוה עלול להוביל ליצירת קומפלקסים (קריסטלים של סידן אוקסלאט) בכליות, המגבירים את הסיכון לכשל כלייתי אקוטי.",
+          "en": "Chaga is very rich in oxalic acid. Combining it with calcium or high-dose Vitamin C can lead to the formation of complexes (calcium oxalate crystals) in the kidneys, increasing the risk of acute kidney failure.",
+          "es": "El Chaga es muy rico en ácido oxálico. Combinarlo con calcio o vitamina C en dosis altas puede provocar la formación de complejos (cristales de oxalato de calcio) en los riñones, lo que incrementa el riesgo de insuficiencia renal aguda.",
+          "ru": "Чага очень богата щавелевой кислотой. Ее сочетание с кальцием или высокими дозами витамина С может привести к образованию комплексов (кристаллов оксалата кальция) в почках, повышая риск острой почечной недостаточности."
+        },
+        "evidence": "clinical"
+      },
+      {
+        "name": {
+          "he": "קומדין / וורפרין (Coumadin / Warfarin)",
+          "en": "Coumadin / Warfarin",
+          "es": "Cumadina / Warfarina",
+          "ru": "Кумадин / Варфарин"
+        },
+        "why": {
+          "he": "צ'אגה מעכבת טסיות דם ללא תלות בוויטמין K. שילוב עם קומדין עלול להעלות באופן חד את מדד ה-INR ולהגביר משמעותית את הסיכון לדימום פנימי.",
+          "en": "Chaga inhibits platelets independently of Vitamin K. Combining it with Coumadin (Warfarin) can cause a sharp spike in INR, significantly increasing the risk of internal bleeding.",
+          "es": "El Chaga inhibe las plaquetas independientemente de la vitamina K. Combinarlo con Cumadina (Warfarina) puede causar un pico agudo en el INR, aumentando significativamente el riesgo de hemorragia interna.",
+          "ru": "Чага ингибирует тромбоциты независимо от витамина К. Ее сочетание с Кумадином (Варфарином) может вызвать резкий скачок МНО (INR), значительно увеличивая риск внутренних кровотечений."
         },
         "evidence": "clinical"
       }
@@ -1550,7 +1745,23 @@
     ]
   },
   "Turkey Tail": {
-    "do_not_combine": [],
+    "do_not_combine": [
+      {
+        "name": {
+          "he": "תרופות ביולוגיות מדכאות חיסון",
+          "en": "Immunosuppressive Biologics",
+          "es": "Biológicos inmunosupresores",
+          "ru": "Иммуносупрессивные биологические препараты"
+        },
+        "why": {
+          "he": "התוויית נגד מוחלטת לשילוב; זנב תרנגול הודו ממריץ את המערכת החיסונית ועלול לנטרל לחלוטין את פעילותן של תרופות ביולוגיות המיועדות לדכא את המערכת החיסונית.",
+          "en": "Absolute contraindication for combination; Turkey Tail stimulates the immune system and can completely neutralize the activity of biological drugs designed to suppress the immune system.",
+          "es": "Contraindicación absoluta para la combinación; el Turkey Tail estimula el sistema inmunológico y puede neutralizar por completo la actividad de los fármacos biológicos diseñados para suprimir el sistema inmunológico.",
+          "ru": "Абсолютное противопоказание для совместного применения; трамета разноцветная стимулирует иммунную систему и может полностью нейтрализовать действие биологических препаратов, предназначенных для подавления иммунной системы."
+        },
+        "evidence": "clinical"
+      }
+    ],
     "use_caution": [
       {
         "name": {
@@ -1673,6 +1884,36 @@
           "es": "Concepto de stack intestinal/inmune — PSK/PSP de Cola de Pavo puede actuar como prebiótico junto a cepas probióticas."
         },
         "evidence": "theoretical"
+      },
+      {
+        "name": {
+          "he": "כימותרפיה (נגזרות Fluorouracil / 5-FU)",
+          "en": "Chemotherapy (Fluorouracil / 5-FU derivatives)",
+          "es": "Quimioterapia (derivados de fluorouracilo / 5-FU)",
+          "ru": "Химиотерапия (производные Фторурацила / 5-ФУ)"
+        },
+        "why": {
+          "he": "סינרגיה משמעותית בשילוב עם תרופות אלו; מסייע בשיקום ייצור תאי דם לבנים וממריץ ייצור ציטוקינים תומכי חיסון.",
+          "en": "Significant synergy when combined with these drugs; helps restore white blood cell production and stimulates immune-supporting cytokines.",
+          "es": "Sinergia significativa cuando se combina con estos fármacos; ayuda a restaurar la producción de glóbulos blancos y estimula las citocinas de apoyo inmunológico.",
+          "ru": "Значительный синергизм при сочетании с этими препаратами; помогает восстановить выработку лейкоцитов и стимулирует цитокины, поддерживающие иммунитет."
+        },
+        "evidence": "clinical"
+      },
+      {
+        "name": {
+          "he": "אנטיביוטיקה",
+          "en": "Antibiotics",
+          "es": "Antibióticos",
+          "ru": "Antibiotics"
+        },
+        "why": {
+          "he": "זנב תרנגול הודו מעצים את פעילות המערכת החיסונית ומאיץ את קצב פינוי החיידקים מהגוף בשילוב עם טיפול אנטיביוטי.",
+          "en": "Turkey Tail enhances immune system activity and accelerates the clearance rate of bacteria from the body when combined with antibiotic therapy.",
+          "es": "El Turkey Tail mejora la actividad del sistema inmunológico y acorta el tiempo de depuración de bacterias cuando se combina con terapia antibiótica.",
+          "ru": "Трамета разноцветная усиливает активность иммунной системы и ускоряет очищение организма от бактерий при сочетании с антибиотикотерапией."
+        },
+        "evidence": "limited"
       }
     ],
     "insufficient": [
@@ -1852,6 +2093,36 @@
           "es": "A menudo incluido en stacks de apoyo para la piel porque la vitamina C apoya la biología del colágeno."
         },
         "evidence": "theoretical"
+      },
+      {
+        "name": {
+          "he": "סטטינים ותרופות להורדת כולסטרול (Statins)",
+          "en": "Statins (Cholesterol-lowering medications)",
+          "es": "Estatinas (medicamentos para bajar el colesterol)",
+          "ru": "Статины (препараты для снижения холестерина)"
+        },
+        "why": {
+          "he": "שילוב בטוח; טרמלה מסייעת להורדת כולסטרול על ידי עיכוב ספיגתו במעי, ללא השפעה שלילית על אנזימי הכבד.",
+          "en": "Safe combination; Tremella supports cholesterol reduction by inhibiting its absorption in the gut without adversely affecting liver enzymes.",
+          "es": "Combinación segura; la Tremella apoya la reducción del colesterol al inhibir su absorción en el intestino sin afectar negativamente las enzimas hepáticas.",
+          "ru": "Безопасное сочетание; тремелла способствует снижению холестерина путем ингибирования его всасывания в кишечнике, не оказывая неблагоприятного воздействия на ферменты печени."
+        },
+        "evidence": "clinical"
+      },
+      {
+        "name": {
+          "he": "טיפול בסרטן / טיפולי הקרנות",
+          "en": "Radiation Therapy / Radiotherapy",
+          "es": "Radioterapia / Terapia de radiación",
+          "ru": "Лучевая терапия / Радиотерапия"
+        },
+        "why": {
+          "he": "מסייעת בהגנה על מח העצם מנזקי קרינה מייננת ומשקמת ייצור כדוריות דם, ללא פגיעה או הפרעה ליעילות הטיפול הקרינתי.",
+          "en": "Helps protect the bone marrow from ionizing radiation damage and restores blood cell production, without compromising or interfering with the efficacy of radiotherapy.",
+          "es": "Ayuda a proteger la médula ósea del daño por radiación ionizante y restaura la producción de células sanguíneas, sin comprometer ni interferir con la eficacia de la radioterapia.",
+          "ru": "Помогает защитить костный мозг от повреждения ионизирующим излучением и восстанавливает выработку клеток крови, не снижая эффективность и не мешая проведению лучевой терапии."
+        },
+        "evidence": "clinical"
       }
     ],
     "insufficient": [

@@ -27,13 +27,25 @@ export default async function handler(req, res) {
         if (data.image) {
           await sql`UPDATE fungi SET featured_image = ${data.image} WHERE slug = ${slug}`;
         }
+        if (data.scientific_name) {
+          await sql`UPDATE fungi SET scientific_name = ${data.scientific_name} WHERE slug = ${slug}`;
+        }
 
         if (data.interactions) {
           const intStr = JSON.stringify(data.interactions);
           await sql`
+            UPDATE ui_translations SET value = ${intStr} WHERE key = ${'int_' + slug};
+          `;
+          await sql`
             INSERT INTO ui_translations (key, lang, value) VALUES (${'int_' + slug}, 'all', ${intStr})
             ON CONFLICT (key, lang) DO UPDATE SET value = EXCLUDED.value;
           `;
+          if (lang && lang !== 'all') {
+            await sql`
+              INSERT INTO ui_translations (key, lang, value) VALUES (${'int_' + slug}, ${lang}, ${intStr})
+              ON CONFLICT (key, lang) DO UPDATE SET value = EXCLUDED.value;
+            `;
+          }
         }
         return res.status(200).json({ success: true, message: 'Updated successfully' });
       } catch (err) { return res.status(500).json({ error: err.message }); }
@@ -43,10 +55,26 @@ export default async function handler(req, res) {
         const { lang, data } = req.body;
         for (const [key, value] of Object.entries(data)) {
           let strVal = typeof value === 'object' ? JSON.stringify(value) : String(value);
-          await sql`
-            INSERT INTO ui_translations (key, lang, value) VALUES (${key}, ${lang}, ${strVal})
-            ON CONFLICT (key, lang) DO UPDATE SET value = EXCLUDED.value;
-          `;
+          if (key.startsWith('int_')) {
+            await sql`
+              UPDATE ui_translations SET value = ${strVal} WHERE key = ${key};
+            `;
+            await sql`
+              INSERT INTO ui_translations (key, lang, value) VALUES (${key}, 'all', ${strVal})
+              ON CONFLICT (key, lang) DO UPDATE SET value = EXCLUDED.value;
+            `;
+            if (lang && lang !== 'all') {
+              await sql`
+                INSERT INTO ui_translations (key, lang, value) VALUES (${key}, ${lang}, ${strVal})
+                ON CONFLICT (key, lang) DO UPDATE SET value = EXCLUDED.value;
+              `;
+            }
+          } else {
+            await sql`
+              INSERT INTO ui_translations (key, lang, value) VALUES (${key}, ${lang}, ${strVal})
+              ON CONFLICT (key, lang) DO UPDATE SET value = EXCLUDED.value;
+            `;
+          }
         }
         return res.status(200).json({ success: true });
       } catch (err) { return res.status(500).json({ error: err.message }); }

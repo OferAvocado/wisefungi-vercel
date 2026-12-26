@@ -43,6 +43,7 @@ export default function AdminAuthModal({ isOpen, onClose, onLoginSuccess, curren
       const data = await response.json();
 
       if (response.ok && data.token) {
+        localStorage.setItem('disableAnalytics', 'true');
         onLoginSuccess(data.token);
       } else {
         setError(data.error || (currentLang === 'he' ? 'קוד אימות שגוי או פג תוקף' : 'Invalid or expired code'));

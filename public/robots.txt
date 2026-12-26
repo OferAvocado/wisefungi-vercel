@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wise-fungi.com/sitemap.xml

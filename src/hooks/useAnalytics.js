@@ -25,19 +25,31 @@ export function useAnalytics() {
   }, []);
 
   const trackPage = useCallback((customPath) => {
+    // 1. Strict Exclusion: DO NOT TRACK if user is admin, if analytics is disabled for device, or if path is admin
+    if (typeof window !== 'undefined') {
+      const isAdminToken = !!localStorage.getItem('adminToken');
+      const isAnalyticsDisabled = localStorage.getItem('disableAnalytics') === 'true';
+      const isPathAdmin = window.location.pathname.includes('/admin');
+      
+      if (isAdminToken || isAnalyticsDisabled || isPathAdmin) {
+        return; // Silent abort for admin / personal devices
+      }
+    }
+
     const currentPath = customPath || window.location.pathname;
+    if (currentPath.includes('/admin')) return;
     
     // If we are already tracking this exact path, don't restart tracking
     if (currentPathRef.current === currentPath) return;
     currentPathRef.current = currentPath;
 
-    // 1. Clear any existing heartbeat interval
+    // Clear any existing heartbeat interval
     if (activeIntervalRef.current) {
       clearInterval(activeIntervalRef.current);
       activeIntervalRef.current = null;
     }
 
-    // 2. Generate a new unique ID for this page view
+    // Generate a new unique ID for this page view
     const pageViewId = generateUUID();
     let elapsedSeconds = 0;
 
@@ -45,7 +57,10 @@ export function useAnalytics() {
       try {
         fetch('/api/analytics_track', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 
+            'Content-Type': 'application/json',
+            'X-Admin-Ignore': localStorage.getItem('adminToken') ? 'true' : 'false'
+          },
           body: JSON.stringify({
             id: pageViewId,
             path: currentPath,
@@ -58,10 +73,10 @@ export function useAnalytics() {
       }
     };
 
-    // 3. Send initial page view pulse
+    // Send initial page view pulse
     sendTrack(0);
 
-    // 4. Setup heartbeat interval to update duration every 10 seconds
+    // Setup heartbeat interval to update duration every 10 seconds
     activeIntervalRef.current = setInterval(() => {
       elapsedSeconds += 10;
       sendTrack(elapsedSeconds);
