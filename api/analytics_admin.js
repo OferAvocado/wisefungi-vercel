@@ -1,4 +1,5 @@
 import { sql } from '@vercel/postgres';
+import { isAdminToken } from './_lib/auth.js';
 
 export default async function handler(req, res) {
   // CORS Headers
@@ -15,9 +16,8 @@ export default async function handler(req, res) {
 
   // Security check: Only allow admin
   const token = req.headers.authorization || '';
-  const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'wise-fungi-secret';
 
-  if (token !== ADMIN_TOKEN) {
+  if (!isAdminToken(token)) {
     return res.status(401).json({ error: 'Unauthorized admin access' });
   }
 

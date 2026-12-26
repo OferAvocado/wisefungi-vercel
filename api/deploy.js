@@ -1,7 +1,9 @@
+import { isAdminToken } from './_lib/auth.js';
+
 export default async function handler(req, res) {
   const secret = req.headers.authorization || (req.body ? req.body.secret : null);
   
-  if (secret !== 'wise-fungi-secret') {
+  if (!isAdminToken(secret)) {
     return res.status(401).json({ error: 'Unauthorized: Admin authentication required.' });
   }
 

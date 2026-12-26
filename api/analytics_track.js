@@ -1,5 +1,6 @@
 import { sql } from '@vercel/postgres';
 import crypto from 'crypto';
+import { isAdminToken } from './_lib/auth.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -12,15 +13,13 @@ export default async function handler(req, res) {
       return res.status(400).end();
     }
 
-    const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'wise-fungi-secret';
-
     // 1. Server-side Exclusion: Immediately ignore tracking for any admin requests
     const authHeader = req.headers.authorization || '';
     const adminIgnoreHeader = req.headers['x-admin-ignore'];
 
     if (
       path.includes('/admin') ||
-      authHeader === ADMIN_TOKEN ||
+      isAdminToken(authHeader) ||
       adminIgnoreHeader === 'true'
     ) {
       return res.status(204).end(); // Silent ignore for admin activity

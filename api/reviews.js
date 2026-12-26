@@ -1,4 +1,5 @@
 import { sql } from '@vercel/postgres';
+import { isAdminToken } from './_lib/auth.js';
 
 const fetchApi = fetch;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -203,7 +204,11 @@ export default async function handler(req, res) {
     if (req.method === 'POST') {
       const { action, id, name, rating, comment, secret } = req.body || {};
 
-      if (action && (secret === 'wise-fungi-secret' || req.headers.authorization === 'wise-fungi-secret')) {
+      if (action) {
+        if (!isAdminToken(secret) && !isAdminToken(req.headers.authorization)) {
+          return res.status(401).json({ error: 'Unauthorized: Admin authentication required.' });
+        }
+
         if (action === 'delete') {
           if (!id) return res.status(400).json({ error: 'Missing review ID' });
           await sql`DELETE FROM reviews WHERE id = ${id};`;

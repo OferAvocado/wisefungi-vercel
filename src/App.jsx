@@ -561,7 +561,7 @@ function App() {
         body: JSON.stringify({
           action: 'delete',
           id,
-          secret: 'wise-fungi-secret'
+          secret: localStorage.getItem('adminToken')
         })
       });
       if (res.ok) {
@@ -585,7 +585,7 @@ function App() {
           name: updatedData.name,
           rating: updatedData.rating,
           comment: updatedData.comment,
-          secret: 'wise-fungi-secret'
+          secret: localStorage.getItem('adminToken')
         })
       });
       if (res.ok) {
@@ -1025,7 +1025,7 @@ function App() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': localStorage.getItem('adminToken') || 'wise-fungi-secret'
+          'Authorization': localStorage.getItem('adminToken') || ''
         }
       });
       if (res.ok) {

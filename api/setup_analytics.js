@@ -1,9 +1,10 @@
 import { sql } from '@vercel/postgres';
+import { isAdminToken } from './_lib/auth.js';
 
 export default async function handler(req, res) {
   // Security check: Only allow admin to run setup
   const token = req.headers.authorization || '';
-  if (token !== 'wise-fungi-secret') {
+  if (!isAdminToken(token)) {
     return res.status(401).json({ error: 'Unauthorized setup attempt' });
   }
 

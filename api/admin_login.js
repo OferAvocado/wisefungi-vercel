@@ -21,8 +21,13 @@ export default async function handler(req, res) {
 
   const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'eldar.ofer@gmail.com';
   const GOOGLE_CLIENT_ID = process.env.VITE_GOOGLE_CLIENT_ID || '804914853701-0tvqff3iuu5g4jtqictun1b6m9ijd7is.apps.googleusercontent.com';
-  const TOTP_SECRET = process.env.VITE_TOTP_SECRET || 'WRGA25FIVKCVGYN3U4LR';
-  const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'wise-fungi-secret';
+  const TOTP_SECRET = process.env.ADMIN_TOTP_SECRET;
+  const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
+
+  if (!TOTP_SECRET || !ADMIN_TOKEN) {
+    console.error('Admin login is disabled: ADMIN_TOKEN and ADMIN_TOTP_SECRET must both be set.');
+    return res.status(503).json({ error: 'Admin login is not configured' });
+  }
 
   try {
     // 1. Google OAuth Verification

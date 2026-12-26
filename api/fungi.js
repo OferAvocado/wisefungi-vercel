@@ -1,4 +1,5 @@
 import { sql } from '@vercel/postgres';
+import { isAdminToken } from './_lib/auth.js';
 
 export default async function handler(req, res) {
   // Use manual URL parsing for maximum compatibility across environments
@@ -7,7 +8,10 @@ export default async function handler(req, res) {
   const slug = fullUrl.searchParams.get('slug') || (req.body ? req.body.slug : null);
   const secret = fullUrl.searchParams.get('secret') || req.headers.authorization;
 
-  if (action && secret === 'wise-fungi-secret') {
+  if (action && req.method !== 'OPTIONS') {
+    if (!isAdminToken(secret)) {
+      return res.status(401).json({ error: 'Unauthorized: Admin authentication required.' });
+    }
     if (action === 'update' && slug) {
       try {
         const { lang, data } = req.body;
@@ -126,7 +130,7 @@ export default async function handler(req, res) {
   const lang = req.query.lang || 'he';
   const restoreSecret = req.query.restoreSecret;
 
-  if (req.query.restore === 'true' && restoreSecret === 'wise-fungi-secret') {
+  if (req.query.restore === 'true' && isAdminToken(restoreSecret)) {
     try {
       // 1. Reset Global UI (Design/Theme)
       await sql`DELETE FROM ui_translations WHERE lang = 'all' OR key IN ('globalTheme', 'customStyles');`;

@@ -1,4 +1,5 @@
 import { sql } from '@vercel/postgres';
+import { isAdminToken } from './_lib/auth.js';
 
 // Use standard global fetch (available in Node 18+)
 const fetchApi = fetch;
@@ -52,7 +53,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
   
   const secret = req.headers.authorization;
-  if (secret !== 'wise-fungi-secret') return res.status(401).json({ error: 'Unauthorized' });
+  if (!isAdminToken(secret)) return res.status(401).json({ error: 'Unauthorized' });
 
   const { type, slug, key } = req.body;
 
