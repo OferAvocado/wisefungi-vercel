@@ -33,7 +33,7 @@ const CursorParticles = () => {
 
     // Load the pre-processed transparent mushroom PNG directly
     const img = new Image();
-    img.src = '/custom-mushroom-2.png?v=3';
+    img.src = '/custom-mushroom-2.webp';
     img.crossOrigin = 'Anonymous';
     img.onload = () => {
       processedCursor = img;

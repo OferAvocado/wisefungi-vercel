@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:0;background:#09140c;color:#e5e7eb;font:400 1.125rem/1.7 'Assistant',system-ui,sans-serif;color-scheme:dark}
+a{color:#4ade80;text-underline-offset:3px}
+a:focus-visible{outline:2px solid #4ade80;outline-offset:3px;border-radius:4px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding:1rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.15);background:#0a140c}
+.logo{color:#fff;font-weight:800;font-size:1.5rem;text-decoration:none;text-shadow:0 0 30px rgba(34,197,94,.5)}
+.langs{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:1rem}
+.langs a,.crumbs a{display:inline-block;padding:.35rem 0;text-decoration:none}
+main{max-width:52rem;margin:0 auto;padding:1.5rem 1.25rem 2rem}
+h1{color:#fff;font-size:clamp(1.8rem,5.5vw,2.6rem);line-height:1.2;margin:.25rem 0 1rem;text-wrap:balance}
+h2{color:#fff;font-size:1.5rem;line-height:1.3;margin:2.25rem 0 .6rem}
+h3{color:#fff;font-size:1.15rem;margin:1.25rem 0 .2rem}
+p{margin:0 0 .9rem}
+.intro{font-size:1.25rem;color:#fff}
+ul{padding-inline-start:1.3rem;margin:0 0 1rem}
+li{margin:.3rem 0}
+.scroll{overflow-x:auto;margin:0 0 1rem;border:1px solid rgba(255,255,255,.15);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.5}
+th,td{padding:.7rem .85rem;text-align:start;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.1)}
+thead th{color:#fff;background:#122318}
+tbody tr:last-child>*{border-bottom:0}
+.b{display:inline-block;white-space:nowrap;font-weight:700;font-size:.92rem}
+.do_not_combine{color:#fca5a5}.use_caution{color:#fcd34d}.ask{color:#7dd3fc}.insufficient,.none{color:#cbd5e1;font-weight:400}
+.note{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.15);color:#cbd5e1}
+footer{background:#0a140c;border-top:1px solid rgba(255,255,255,.15);padding:.5rem 1.25rem 2rem}
+footer nav{max-width:52rem;margin:0 auto}
+footer h2{font-size:1.15rem;margin:1.25rem 0 .3rem}
+footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:1rem}
+td:has(>.b),tbody th{width:1%}
+@media(max-width:36rem){th,td{padding:.6rem .55rem}}

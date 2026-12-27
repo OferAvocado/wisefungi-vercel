@@ -16,8 +16,9 @@ import ThemeEditor from './components/ThemeEditor';
 import AdminAuthModal from './components/AdminAuthModal';
 import AnalyticsDashboard from './components/AnalyticsDashboard';
 import { useAnalytics } from './hooks/useAnalytics';
-import InteractionPage from './pages/InteractionPage';
 import SEO from './components/SEO';
+import SiteLinks from './components/SiteLinks';
+import { homeMeta, homePath, mushroomMeta, mushroomPath } from './seo/site';
 import CursorParticles from './components/CursorParticles';
 import './App.css';
 import SearchKeywordsDrawer from './components/SearchKeywordsDrawer';
@@ -401,6 +402,11 @@ function App() {
   // Analytics Hook
   const { trackPage } = useAnalytics();
 
+  const pageMeta = useMemo(
+    () => (selectedMushroom ? mushroomMeta(currentLang, selectedMushroom.id, activeTab, selectedMushroom) : homeMeta(currentLang)),
+    [currentLang, selectedMushroom?.id, activeTab]
+  );
+
   // Logo click counter for secret admin access
   const [logoClicks, setLogoClicks] = useState(0);
 
@@ -641,6 +647,7 @@ function App() {
     if (adminToken) setIsAdmin(true);
 
     const fetchData = async () => {
+      let hasPreload = false;
       try {
         if (apiCache.fungi[currentLang]) {
           setMushroomsData(apiCache.fungi[currentLang]);
@@ -650,10 +657,23 @@ function App() {
           return;
         }
 
-        setIsLoading(true);
+        // The prerendered page carries its own data: show it at once and let the
+        // request below replace it with the current content.
+        const preload = window.__WF_PRELOAD__;
+        if (preload && preload.lang === currentLang) {
+          hasPreload = true;
+          window.__WF_PRELOAD__ = null;
+          setUiContent(preload.ui);
+          setMushroomsData(preload.fungi);
+          setInteractionsData(originalInteractions);
+          setIsLoading(false);
+        } else {
+          setIsLoading(true);
+        }
         
         // Fetch from API with cache busting
         const response = await fetch(`/api/fungi?lang=${currentLang}&t=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const dbData = await response.json();
         
         // Fetch UI content
@@ -679,6 +699,7 @@ function App() {
         
       } catch (err) {
         console.error("Fetch error, falling back to local JSON:", err);
+        if (hasPreload) return;
         const dataMap = { 'he': translationHE, 'en': translationEN, 'es': translationES, 'ru': translationRU };
         const localData = dataMap[currentLang] || translationHE;
         setMushroomsData(localData.mushrooms);
@@ -804,7 +825,7 @@ function App() {
     const validTab = tabName === 'interactions' ? 'interactions' : 'info';
     setActiveTab(validTab);
     if (selectedMushroom) {
-      const targetPath = `/${currentLang}/mushrooms/${selectedMushroom.id}/${validTab}`;
+      const targetPath = mushroomPath(currentLang, selectedMushroom.id, validTab);
       if (window.location.pathname !== targetPath) {
         window.history.pushState(null, '', targetPath);
       }
@@ -823,8 +844,8 @@ function App() {
     setActiveTab(tabToUse);
 
     // Update browser URL path with sub-route
-    const targetPath = `/${currentLang}/mushrooms/${m.id}/${tabToUse}`;
-    if (window.location.pathname !== targetPath && window.location.pathname !== `/${currentLang}/mushrooms/${m.id}`) {
+    const targetPath = mushroomPath(currentLang, m.id, tabToUse);
+    if (window.location.pathname !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }
     
@@ -872,18 +893,24 @@ function App() {
   // Synchronize URL state when selectedMushroom, activeTab, or currentLang changes
   useEffect(() => {
     if (selectedMushroom) {
-      const expectedPath = `/${currentLang}/mushrooms/${selectedMushroom.id}/${activeTab}`;
-      if (window.location.pathname !== expectedPath && window.location.pathname !== `/${currentLang}/mushrooms/${selectedMushroom.id}`) {
+      const expectedPath = mushroomPath(currentLang, selectedMushroom.id, activeTab);
+      if (window.location.pathname !== expectedPath) {
         window.history.replaceState(null, '', expectedPath);
       }
     } else {
       const parts = window.location.pathname.split('/').filter(Boolean);
       const isMushroomRoute = parts.length >= 3 && parts[1] === 'mushrooms';
       if (isMushroomRoute) {
-        window.history.replaceState(null, '', `/${currentLang}`);
+        // The address of a mushroom page has to survive until its data arrives,
+        // otherwise every direct visit ends up on the home page.
+        if (mushroomsData && !mushroomsData[parts[2]]) {
+          window.history.replaceState(null, '', homePath(currentLang));
+        }
+      } else if (parts[0] !== 'admin' && parts[0] !== currentLang) {
+        window.history.replaceState(null, '', homePath(currentLang));
       }
     }
-  }, [currentLang, selectedMushroom, activeTab]);
+  }, [currentLang, selectedMushroom, activeTab, mushroomsData]);
 
   // Browser back/forward (popstate) listener
   useEffect(() => {
@@ -1510,7 +1537,6 @@ function App() {
     };
   }, [isVisualEditorOpen]);
 
-  const pathParts = window.location.pathname.split('/').filter(Boolean);
   
   // Analytics Admin Route Interception
   if (window.location.pathname === '/admin/analytics') {
@@ -1540,25 +1566,10 @@ function App() {
     );
   }
 
-  // e.g. /he/interactions/lions-mane/cbd
-  const isInteractionRoute = pathParts.length >= 3 && pathParts[1] === 'interactions';
-  if (isInteractionRoute) {
-    return (
-      <>
-        <CursorParticles />
-        <InteractionPage lang={pathParts[0]} mushroomId={pathParts[2]} vectorId={pathParts[3]} />
-      </>
-    );
-  }
-
   return (
     <div className={`app-container ${isAdmin ? 'is-admin' : ''} ${isAdmin && !isVisualEditorOpen ? 'is-admin-bar-visible' : ''}`}>
       <CursorParticles />
-      <SEO 
-        title={uiContent.site_title || `${t('title')} - ${t('subtitle')}`} 
-        description={uiContent.site_desc || t('subtitle')} 
-        canonicalPath="" 
-      />
+      <SEO meta={pageMeta} />
       
       <style dangerouslySetInnerHTML={{__html: `
         ${generateCustomCSS()}
@@ -3002,6 +3013,7 @@ function App() {
 
       {/* Footer */}
       <footer className="footer shadow-xl" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'center' }}>
+        <SiteLinks lang={currentLang} />
         <p style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: '#ffffff', opacity: 0.6, maxWidth: '800px', textAlign: 'center', lineHeight: '1.5', fontWeight: 'bold' }}>
           {t('labels.footer_disclaimer') || 'Educational information only about medicinal mushrooms, and does not replace or claim to replace medical advice.'}
         </p>
@@ -3029,7 +3041,7 @@ function App() {
       {showCookieConsent && (
         <div className="cookie-consent-banner animate-slide-up" dir={currentLang === 'he' ? 'rtl' : 'ltr'}>
           <div className="cookie-consent-content">
-            <img src="/assets/cookie.png" alt="Cookie" className="cookie-consent-img" />
+            <img src="/assets/cookie.webp" alt="Cookie" className="cookie-consent-img" />
             <div className="cookie-consent-text">
               <h3>{t('cookie_consent.title')}</h3>
               <p>{t('cookie_consent.description')}</p>
