@@ -15,25 +15,29 @@ const nameOverrides = {
     en: 'Vlada',
     es: 'Vlada',
     ru: 'Влада',
-    he: 'ולדה'
+    he: 'ולדה',
+    ar: 'فلادا'
   },
   'דרור': {
     en: 'Dror',
     es: 'Dror',
     ru: 'Дрор',
-    he: 'דרור'
+    he: 'דרור',
+    ar: 'درور'
   },
   'ניקולטה': {
     en: 'Nicoletta',
     es: 'Nicoletta',
     ru: 'Николетта',
-    he: 'ניקולטה'
+    he: 'ניקולטה',
+    ar: 'نيكوليتا'
   },
   'eyli': {
     en: 'Eyli',
     es: 'Eyli',
     ru: 'Eyli',
-    he: 'עיילי'
+    he: 'עיילי',
+    ar: 'إيلي'
   }
 };
 
@@ -116,6 +120,12 @@ async function translateName(name, targetLang) {
     return cleanName(translated, targetLang);
   }
 
+  // A Hebrew name is often also a word, so the other languages start from its English spelling
+  if (hasHebrew(name)) {
+    const english = await translateName(name, 'en');
+    return targetLang === 'ar' ? await translateString(english, 'ar') : english;
+  }
+
   // Otherwise translate directly
   return await translateString(name, targetLang);
 }
@@ -195,6 +205,14 @@ export default async function handler(req, res) {
               console.warn(`Review ${r.id} (${lang}): ${err.message}`); // tried again on the next request
             }
           }));
+        }
+        // A name fixed in nameOverrides replaces the one that was saved
+        for (const lang of Object.keys(trans)) {
+          const fixed = getOverrideName(r.name, lang);
+          if (fixed && trans[lang].name !== fixed) {
+            trans[lang].name = fixed;
+            rowUpdated = true;
+          }
         }
         if (rowUpdated) {
           await sql`UPDATE reviews SET translations = ${JSON.stringify(trans)}::jsonb WHERE id = ${r.id}`;
