@@ -2388,12 +2388,6 @@ html.acc-stop-animations,html.acc-stop-animations *,html.acc-stop-animations *:b
   transform:translateY(-3px)!important;
   box-shadow:0 10px 20px #5c3d6e66!important}
 
-/* Mushroom page text is bold, like the Lion's Mane page */
-:is(.reishi, .cordyceps, .chaga, .turkey_tail, .tremella).modal-overlay,
-:is(.reishi, .cordyceps, .chaga, .turkey_tail, .tremella).modal-overlay * {
-  font-weight: 900 !important;
-}
-
 .cordyceps .floating-back-btn,.cordyceps .floating-lang-btn {
   border-color:#feba7499!important;
   color:#ffedd5!important;
