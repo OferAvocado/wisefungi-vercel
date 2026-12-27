@@ -326,3 +326,19 @@ out('llms-full.txt', `# Wise Fungi\n\n${['he', 'en'].map((lang) => [LABELS[lang]
 out('404.html', `<!doctype html><html lang="he" dir="rtl"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>404 | Wise Fungi</title><style>${guideCss}</style></head><body><header><a class="logo" href="/he">Wise Fungi</a></header><main><article><h1>הדף לא נמצא</h1><p>Page not found</p>${siteNav('he')}</article></main></body></html>`);
 
 console.log(`Prerendered ${pages.length} pages`);
+
+// Tell Bing and the other IndexNow engines that
+// the pages changed. A failure here must never fail the deployment.
+if (process.env.VERCEL_ENV === 'production') {
+  try {
+    const res = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({ host: new URL(BASE_URL).host, key: INDEXNOW_KEY, keyLocation: `${BASE_URL}/${INDEXNOW_KEY}.txt`, urlList: pages.map((p) => p.url) }),
+      signal: AbortSignal.timeout(10000)
+    });
+    console.log(`IndexNow: HTTP ${res.status}`);
+  } catch (err) {
+    console.warn(`IndexNow failed: ${err.message}`);
+  }
+}
