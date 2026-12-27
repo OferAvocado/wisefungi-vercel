@@ -2672,9 +2672,7 @@ html.acc-stop-animations,html.acc-stop-animations *,html.acc-stop-animations *:b
   background:#8b5c1a33!important;
   color:#5c3a10!important}
 
-/* Lion's Mane Card & Modal Bold Overrides */
-.lions_mane,
-.lions_mane *,
+/* Lion's Mane Card Bold Overrides */
 .bento-card.lions_mane,
 .bento-card.lions_mane * {
   font-weight: 900 !important;
@@ -2901,9 +2899,7 @@ to {
   background:#8b5c1a33!important;
   color:#5c3a10!important}
 
-/* Lion's Mane Card & Modal Bold Overrides */
-.lions_mane,
-.lions_mane *,
+/* Lion's Mane Card Bold Overrides */
 .bento-card.lions_mane,
 .bento-card.lions_mane * {
   font-weight: 900 !important;
