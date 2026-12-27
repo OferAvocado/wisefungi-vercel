@@ -3140,6 +3140,10 @@ to {
     flex-direction: column;
     gap: 1rem;
   }
+  .modal-image-container {
+    width: 180px !important;
+    height: 180px !important;
+  }
   .modal-text-container {
     flex: none;
     width: 100%;
