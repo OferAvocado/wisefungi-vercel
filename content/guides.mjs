@@ -1,5 +1,7 @@
 // Text of the guide pages. Facts come from the mushroom pages of the site;
 // tables marked { table: ... } are filled from the site's own data at build time.
+import { MORE_GUIDES } from './guides-more.mjs';
+
 export const KNOWN_FOR = {
   he: { reishi: 'שינה, רוגע ואיזון', lions_mane: 'זיכרון, ריכוז ומערכת העצבים', cordyceps: 'אנרגיה, סיבולת ונשימה', chaga: 'נוגדי חמצון ותמיכה בעור', turkey_tail: 'מערכת החיסון והמעיים', tremella: 'לחות העור והמפרקים' },
   en: { reishi: 'Sleep, calm and balance', lions_mane: 'Memory, focus and nerves', cordyceps: 'Energy, endurance and breathing', chaga: 'Antioxidants and skin support', turkey_tail: 'Immune system and gut', tremella: 'Skin hydration and joints' },
@@ -29,6 +31,7 @@ export const MEDS = {
 };
 
 export const GUIDE_CONTENT = {
+  ...MORE_GUIDES,
   'medicinal-mushrooms': {
     he: {
       title: 'פטריות מרפא: המדריך המלא למתחילים',
@@ -318,6 +321,7 @@ export const GUIDE_CONTENT = {
     }
   },
   'reishi-vs-lions-mane': {
+    image: 'reishi',
     he: {
       title: 'ריישי או רעמת האריה: מה ההבדל ומה לבחור?',
       description: 'השוואה בין ריישי לרעמת האריה: למה כל אחת משמשת, מתי לוקחים, מינון ובטיחות, ואיך מחליטים ביניהן.',

@@ -3,7 +3,7 @@ import Hero from './components/Hero';
 import BentoGrid from './components/BentoGrid';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle, XCircle, AlertTriangle, HelpCircle, Search, ChevronDown, ChevronRight, Lock, Save, Edit3, Plus, Trash2, Palette, Layout, Zap, Shield, Droplets, ArrowLeft, Home, Key, Globe, BarChart2, UploadCloud } from 'lucide-react';
-import { useEffect, useLayoutEffect, useState, useRef, useMemo, useCallback, Fragment } from 'react';
+import { useEffect, useLayoutEffect, useState, useRef, useMemo, useCallback, Fragment, lazy, Suspense } from 'react';
 import translationHE from './locales/he.json';
 import translationEN from './locales/en.json';
 import translationES from './locales/es.json';
@@ -11,17 +11,26 @@ import translationRU from './locales/ru.json';
 import searchDataJson from './assets/searchData.json';
 import originalInteractions from './assets/original_interactions.json';
 import termsData from './locales/terms.json';
-import RichTextEditor from './components/RichTextEditor';
-import ThemeEditor from './components/ThemeEditor';
-import AdminAuthModal from './components/AdminAuthModal';
-import AnalyticsDashboard from './components/AnalyticsDashboard';
 import { useAnalytics } from './hooks/useAnalytics';
 import SEO from './components/SEO';
 import SiteLinks from './components/SiteLinks';
 import { homeMeta, homePath, mushroomMeta, mushroomPath } from './seo/site';
 import CursorParticles from './components/CursorParticles';
 import './App.css';
-import SearchKeywordsDrawer from './components/SearchKeywordsDrawer';
+
+// Admin tools: visitors never download them.
+const adminOnly = (load) => {
+  const Tool = lazy(load);
+  return function AdminTool(props) {
+    return <Suspense fallback={null}><Tool {...props} /></Suspense>;
+  };
+};
+const RichTextEditor = adminOnly(() => import('./components/RichTextEditor'));
+const ThemeEditor = adminOnly(() => import('./components/ThemeEditor'));
+const AdminAuthModal = adminOnly(() => import('./components/AdminAuthModal'));
+const AnalyticsDashboard = adminOnly(() => import('./components/AnalyticsDashboard'));
+const SearchKeywordsDrawer = adminOnly(() => import('./components/SearchKeywordsDrawer'));
+
 const watermarkConfigs = {
   reishi: { tileHeight: 147, minHeight: 1572 },
   lions_mane: { tileHeight: 157, minHeight: 1572 },
@@ -2108,7 +2117,7 @@ function App() {
             <div className="modal-header" data-editable="modal-header">
               <div className="modal-header-top" data-editable="modal-header-top">
                 <div className="modal-image-container" data-editable="modal-image-container">
-                  <img src={selectedMushroom.detailed_data?.detail_image || selectedMushroom.image} alt={selectedMushroom.name} className="modal-image" data-editable="modal-image" />
+                  <img src={selectedMushroom.detailed_data?.detail_image || selectedMushroom.image} alt={`${selectedMushroom.name} (${selectedMushroom.scientific_name})`} className="modal-image" data-editable="modal-image" />
                 </div>
                 <div className="modal-text-container">
                   <div className="modal-title-wrapper">
@@ -2997,7 +3006,7 @@ function App() {
         </div>
       )}
       {/* Admin Auth Modal */}
-      <AdminAuthModal 
+      {isLoginModalOpen && <AdminAuthModal 
         isOpen={isLoginModalOpen} 
         onClose={() => setIsLoginModalOpen(false)} 
         onLoginSuccess={(token) => {
@@ -3008,7 +3017,7 @@ function App() {
           alert(currentLang === 'he' ? 'ברוך הבא מנהל!' : 'Welcome Admin!');
         }} 
         currentLang={currentLang} 
-      />
+      />}
       </main>
 
       {/* Footer */}
@@ -3021,7 +3030,7 @@ function App() {
 
 
 
-      <SearchKeywordsDrawer
+      {isKeywordsDrawerOpen && <SearchKeywordsDrawer
         isOpen={isKeywordsDrawerOpen}
         onClose={() => setIsKeywordsDrawerOpen(false)}
         mushrooms={allMushrooms}
@@ -3032,7 +3041,7 @@ function App() {
         isAdmin={isAdmin}
         editData={editData}
         setEditData={setEditData}
-      />
+      />}
 
        {/* Floating Accessibility Widget */}
       <AccessibilityWidget />

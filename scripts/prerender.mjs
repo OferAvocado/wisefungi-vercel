@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASE_URL, GUIDES, LANGS, LANG_LABELS, MUSHROOM_IDS, guideMeta, guidePath, homeMeta, homePath, mushroomMeta, mushroomPath, nameOf, ui } from '../src/seo/site.js';
+import { BASE_URL, GUIDES, LANGS, LANG_LABELS, MUSHROOM_IDS, guideMeta, guidePath, homeMeta, homePath, imageAlt, mushroomMeta, mushroomPath, nameOf, ui } from '../src/seo/site.js';
 import { GUIDE_CONTENT, KNOWN_FOR, LABELS, MEDS, WHEN } from '../content/guides.mjs';
 import { correctAbout, correctBenefits, correctConditions, correctDosage, correctName, correctSubtitle, correctUi } from '../api/_lib/corrections.js';
 
@@ -63,6 +63,17 @@ const webp = (src) => {
   return small.startsWith('/') && fs.existsSync(path.join(root, 'public', small)) ? small : src;
 };
 
+function webpSize(src) {
+  const file = path.join(root, 'public', String(src));
+  if (!/^\/.*\.webp$/.test(src) || !fs.existsSync(file)) return [];
+  const b = fs.readFileSync(file);
+  const type = b.toString('latin1', 12, 16);
+  if (type === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  if (type === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (type === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+  return [];
+}
+
 const content = await loadContent();
 for (const lang of LANGS) {
   content.ui[lang] = correctUi(content.ui[lang]);
@@ -106,6 +117,13 @@ function headTags(meta) {
 }
 
 const a = (href, label, attrs = '') => `<a href="${href}"${attrs}>${esc(label)}</a>`;
+// Width and height keep the page from jumping while the image loads.
+function img(lang, id, kind, eager) {
+  const m = content.fungi[lang][id];
+  const src = kind === 'detail' ? m.detailed_data.detail_image : m.image;
+  const [w, h] = webpSize(src);
+  return `<img src="${esc(src)}" alt="${esc(imageAlt(lang, id, m.scientific_name))}"${w ? ` width="${w}" height="${h}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} />`;
+}
 const ul = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const siteNav = (lang, current) => `<nav aria-label="${esc(ui(lang).guides)}">
 <h2>${esc(LABELS[lang].mushrooms)}</h2>${ul(MUSHROOM_IDS.map((id) => a(mushroomPath(lang, id), nameOf(lang, id))))}
@@ -118,7 +136,7 @@ function homeBody(lang) {
   const u = content.ui[lang];
   const cards = MUSHROOM_IDS.map((id) => {
     const m = content.fungi[lang][id];
-    return `<section><h2>${a(mushroomPath(lang, id), m.name)}</h2><p><i>${esc(m.scientific_name)}</i>. ${esc(KNOWN_FOR[lang][id])}.</p><p>${esc(lines(m.detailed_data.about).slice(0, 2).join(' '))}</p></section>`;
+    return `<section>${img(lang, id)}<h2>${a(mushroomPath(lang, id), m.name)}</h2><p><i>${esc(m.scientific_name)}</i>. ${esc(KNOWN_FOR[lang][id])}.</p><p>${esc(lines(m.detailed_data.about).slice(0, 2).join(' '))}</p></section>`;
   });
   return `<main><h1>${esc(u.hero_title || loc.hero_title)}</h1><p>${esc(u.hero_subtitle || loc.subtitle)}</p>
 ${cards.join('\n')}
@@ -131,7 +149,7 @@ function infoBody(lang, id) {
   const d = m.detailed_data;
   const block = (label, items) => (items.length ? `<h2>${esc(label)}</h2>${ul([...new Set(items)].map(esc))}` : '');
   const para = (label, v) => (lines(v).length ? `<h2>${esc(label)}</h2>${lines(v).map((x) => `<p>${esc(x)}</p>`).join('')}` : '');
-  return `<main>${langNav((l) => mushroomPath(l, id))}<p>${a(homePath(lang), ui(lang).home)}</p><article><h1>${esc(m.name)}</h1><p><i>${esc(m.scientific_name)}</i></p>
+  return `<main>${langNav((l) => mushroomPath(l, id))}<p>${a(homePath(lang), ui(lang).home)}</p><article><h1>${esc(m.name)}</h1><p><i>${esc(m.scientific_name)}</i></p>${img(lang, id, 'detail', true)}
 ${para(L.about, d.about)}${block(L.benefits, list(d.benefits))}${block(L.conditions, list(d.conditions))}${para(L.how_to_use, d.usage)}${para(L.dosage, d.dosage)}
 ${block(L.contraindications, list(d.contraindications))}${block(L.doctor_consultation, list(d.doctor_consultation))}
 <p>${a(mushroomPath(lang, id, 'interactions'), ui(lang).intTitle(nameOf(lang, id)))}</p></article>${siteNav(lang)}<p>${esc(L.footer_disclaimer)}</p></main>`;
@@ -173,6 +191,15 @@ function guideTable(lang, spec) {
   }
   if (kind === 'dosage') {
     return table([L.mushroom, L.caps, L.extract, L.when], MUSHROOM_IDS.map((id) => [link(lang, id), esc(dose(lang, id).caps), esc(dose(lang, id).extract), esc(when[id])]));
+  }
+  if (kind === 'contra') {
+    const cell = (v) => ul([...new Set(list(v))].map((x) => esc(lines(x).join(' '))));
+    const X = locales[lang].labels;
+    return table([L.mushroom, X.contraindications, X.doctor_consultation], MUSHROOM_IDS.map((id) => {
+      const d = content.fungi[lang][id].detailed_data;
+      const never = (interactions[id].do_not_combine || []).map((x) => text(x.name, lang)).join('; ');
+      return [link(lang, id), cell([...list(d.contraindications), never && `${L.do_not_combine}: ${never}`]), cell(d.doctor_consultation)];
+    }));
   }
   if (kind === 'matrix') {
     const worst = (id, re) => { const e = medEntries(id, re); return CATS.find((c) => e.some((x) => x.cat === c)) || 'none'; };
@@ -223,7 +250,7 @@ function guidePage(lang, slug, meta) {
     <main><article>
       <p class="crumbs">${a(homePath(lang), ui(lang).home)}</p>
       <h1>${esc(g.title)}</h1>
-      <p class="intro">${esc(g.intro)}</p>
+      <p class="intro">${esc(g.intro)}</p>${GUIDE_CONTENT[slug].image ? `\n      <p class="photo">${img(lang, GUIDE_CONTENT[slug].image, 'detail', true)}</p>` : ''}
       ${g.sections.map((s) => section(lang, s)).join('\n      ')}
       <section><h2>${esc(L.faq)}</h2>${g.faq.map(([q, ans]) => `<h3>${esc(q)}</h3><p>${esc(ans)}</p>`).join('')}</section>
       <p class="note">${esc(L.disclaimer)}</p>
@@ -236,12 +263,12 @@ function guidePage(lang, slug, meta) {
 }
 
 // ---------- pages of the app ----------
-function appPage(meta, body, id) {
+function appPage(meta, body, id, preloadImage) {
   const uiData = Object.fromEntries(Object.entries(content.ui[meta.lang]).filter(([k]) => !k.startsWith('int_') || k === `int_${id}`));
   const preload = JSON.stringify({ lang: meta.lang, fungi: content.fungi[meta.lang], ui: uiData }).replace(/</g, '\\u003c');
   return shell
     .replace(/<html[^>]*>/, `<html lang="${meta.lang}" dir="${dirOf(meta.lang)}">`)
-    .replace('<!--seo-->', () => headTags(meta))
+    .replace('<!--seo-->', () => headTags(meta) + (preloadImage ? `\n    <link rel="preload" as="image" href="${esc(preloadImage)}" fetchpriority="high" />` : ''))
     // The app replaces this content as soon as it starts. Browsers that run
     // scripts keep it hidden until then, so visitors only see the real design.
     .replace('<div id="root"></div>', () => `<script>document.documentElement.classList.add('js')</script>
@@ -250,26 +277,26 @@ function appPage(meta, body, id) {
 }
 
 const pages = [];
-function write(meta, html, priority) {
+function write(meta, html, priority, images = []) {
   const file = path.join(dist, meta.path, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
-  pages.push({ url: BASE_URL + meta.path, alternates: meta.alternates, priority });
+  pages.push({ url: BASE_URL + meta.path, alternates: meta.alternates, priority, images });
 }
 
 for (const lang of LANGS) {
   const home = homeMeta(lang);
-  write(home, appPage(home, homeBody(lang)), '1.0');
+  write(home, appPage(home, homeBody(lang)), '1.0', MUSHROOM_IDS.map((id) => content.fungi[lang][id].image));
   for (const id of MUSHROOM_IDS) {
     const m = content.fungi[lang][id];
     const info = mushroomMeta(lang, id, 'info', m);
-    write(info, appPage(info, infoBody(lang, id), id), '0.9');
+    write(info, appPage(info, infoBody(lang, id), id, m.detailed_data.detail_image), '0.9', [m.detailed_data.detail_image, m.image]);
     const int = mushroomMeta(lang, id, 'interactions', m);
     write(int, appPage(int, interactionsBody(lang, id), id), '0.8');
   }
   for (const slug of Object.keys(GUIDES)) {
-    const meta = guideMeta(lang, slug, GUIDE_CONTENT[slug][lang]);
-    write(meta, guidePage(lang, slug, meta), '0.8');
+    const meta = guideMeta(lang, slug, GUIDE_CONTENT[slug][lang], GUIDE_CONTENT[slug].image);
+    write(meta, guidePage(lang, slug, meta), '0.8', GUIDE_CONTENT[slug].image ? [content.fungi[lang][GUIDE_CONTENT[slug].image].detailed_data.detail_image] : []);
   }
 }
 
@@ -280,8 +307,8 @@ fs.writeFileSync(path.join(dist, 'index.html'), shell.replace('<!--seo-->', '<ti
 const out = (name, body) => fs.writeFileSync(path.join(dist, name), body);
 const xmlLinks = (p) => Object.entries(p.alternates).map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`).join('');
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${pages.map((p) => `  <url><loc>${p.url}</loc><priority>${p.priority}</priority>${xmlLinks(p)}</url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${pages.map((p) => `  <url><loc>${p.url}</loc><priority>${p.priority}</priority>${xmlLinks(p)}${p.images.map((i) => `<image:image><image:loc>${esc(new URL(i, BASE_URL).href)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `);
 

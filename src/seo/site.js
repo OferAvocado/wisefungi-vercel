@@ -36,7 +36,7 @@ const T = {
   },
   en: {
     homeTitle: "Medicinal Mushrooms Guide: Reishi, Lion's Mane, Cordyceps, Chaga",
-    homeDesc: "A practical guide to medicinal mushrooms: benefits, dosage, how to take them, contraindications and drug interactions for Reishi, Lion's Mane, Cordyceps, Chaga, Turkey Tail and Tremella.",
+    homeDesc: "Medicinal mushrooms explained: benefits, dosage, contraindications and drug interactions for Reishi, Lion's Mane, Cordyceps, Chaga, Turkey Tail and Tremella.",
     infoTitle: (n, l) => `${n} (${l}): Benefits, Dosage, Side Effects`,
     infoDesc: (n, l) => `${n} (${l}) explained: what it is used for, capsule and extract dosage, when to take it, who should avoid it and when to ask a doctor.`,
     intTitle: (n) => `${n} Interactions with Drugs and Supplements`,
@@ -45,7 +45,7 @@ const T = {
   },
   es: {
     homeTitle: 'Hongos medicinales: guía de Reishi, Melena de León y Cordyceps',
-    homeDesc: 'Guía práctica de hongos medicinales: beneficios, dosis, cómo tomarlos, contraindicaciones e interacciones con medicamentos de Reishi, Melena de León, Cordyceps, Chaga, Cola de Pavo y Tremella.',
+    homeDesc: 'Hongos medicinales: beneficios, dosis, contraindicaciones e interacciones de Reishi, Melena de León, Cordyceps, Chaga, Cola de Pavo y Tremella.',
     infoTitle: (n, l) => `${n} (${l}): beneficios, dosis y contraindicaciones`,
     infoDesc: (n, l) => `Todo sobre ${n} (${l}): para qué se usa, dosis en cápsulas y extracto, cuándo tomarlo, quién debe evitarlo y cuándo consultar al médico.`,
     intTitle: (n) => `${n}: interacciones con medicamentos y suplementos`,
@@ -54,7 +54,7 @@ const T = {
   },
   ru: {
     homeTitle: 'Лечебные грибы: рейши, ежовик, кордицепс, чага — справочник',
-    homeDesc: 'Практический справочник по лечебным грибам: польза, дозировка, как принимать, противопоказания и взаимодействие с лекарствами. Рейши, ежовик, кордицепс, чага, траметес и тремелла.',
+    homeDesc: 'Лечебные грибы: польза, дозировка, противопоказания и взаимодействие с лекарствами. Рейши, ежовик, кордицепс, чага, траметес и тремелла.',
     infoTitle: (n, l) => `${n} (${l}): польза, дозировка, противопоказания`,
     infoDesc: (n, l) => `${n} (${l}): для чего применяют, дозировка в капсулах и экстракте, когда принимать, кому нельзя и когда нужна консультация врача.`,
     intTitle: (n) => `${n}: взаимодействие с лекарствами и добавками`,
@@ -72,7 +72,12 @@ export const GUIDES = {
   'drug-interactions': { he: 'פטריות מרפא ותרופות', en: 'Mushrooms and medications', es: 'Hongos y medicamentos', ru: 'Грибы и лекарства' },
   'blood-thinners': { he: 'פטריות מרפא ומדללי דם', en: 'Mushrooms and blood thinners', es: 'Hongos y anticoagulantes', ru: 'Грибы и антикоагулянты' },
   'diabetes-medication': { he: 'פטריות מרפא ותרופות לסוכרת', en: 'Mushrooms and diabetes drugs', es: 'Hongos y fármacos para la diabetes', ru: 'Грибы и препараты от диабета' },
-  'reishi-vs-lions-mane': { he: 'ריישי או רעמת האריה?', en: "Reishi or Lion's Mane?", es: '¿Reishi o Melena de León?', ru: 'Рейши или ежовик?' }
+  'reishi-vs-lions-mane': { he: 'ריישי או רעמת האריה?', en: "Reishi or Lion's Mane?", es: '¿Reishi o Melena de León?', ru: 'Рейши или ежовик?' },
+  'mushrooms-for-sleep': { he: 'פטריות לשינה', en: 'Mushrooms for sleep', es: 'Hongos para dormir', ru: 'Грибы для сна' },
+  'mushrooms-for-focus': { he: 'פטריות לריכוז ולזיכרון', en: 'Mushrooms for focus and memory', es: 'Hongos para la concentración', ru: 'Грибы для концентрации' },
+  'mushrooms-for-energy': { he: 'פטריות לאנרגיה ולספורט', en: 'Mushrooms for energy', es: 'Hongos para la energía', ru: 'Грибы для энергии' },
+  'antidepressants': { he: 'פטריות מרפא ונוגדי דיכאון', en: 'Mushrooms and antidepressants', es: 'Hongos y antidepresivos', ru: 'Грибы и антидепрессанты' },
+  'who-should-avoid': { he: 'מי לא צריך לקחת?', en: 'Who should not take them?', es: '¿Quién no debe tomarlos?', ru: 'Кому нельзя?' }
 };
 
 export const homePath = (lang) => `/${lang}`;
@@ -80,6 +85,10 @@ export const mushroomPath = (lang, id, tab) => `/${lang}/mushrooms/${id}${tab ==
 export const guidePath = (lang, slug) => `/${lang}/guides/${slug}`;
 
 export const nameOf = (lang, id, fallback) => (NAMES[lang] && NAMES[lang][id]) || fallback || id;
+
+// Google cuts long titles, so the site name is added only where it fits.
+const pageTitle = (title) => (title.length <= 52 ? `${title} | Wise Fungi` : title);
+export const imageAlt = (lang, id, latin) => `${nameOf(lang, id)} (${latin || ALIASES[id][0]})`;
 
 const ORG_ID = `${BASE_URL}/#organization`;
 export const organization = (lang) => ({
@@ -97,7 +106,7 @@ const alternates = (pathFor) => Object.fromEntries(LANGS.map((l) => [l, BASE_URL
 export function homeMeta(lang) {
   const t = ui(lang);
   return {
-    lang, title: `${t.homeTitle} | Wise Fungi`, description: t.homeDesc, path: homePath(lang),
+    lang, title: pageTitle(t.homeTitle), description: t.homeDesc, path: homePath(lang),
     alternates: alternates(homePath), locale: LOCALES[lang], image: `${BASE_URL}/og/home.jpg`,
     schema: {
       '@context': 'https://schema.org',
@@ -128,7 +137,7 @@ export function mushroomMeta(lang, id, tab, mushroom = {}) {
   const trail = [[t.home, homePath(lang)], [name, mushroomPath(lang, id)]];
   if (isInt) trail.push([t.interactions, path]);
   return {
-    lang, title: `${title} | Wise Fungi`, description, path, locale: LOCALES[lang], image,
+    lang, title: pageTitle(title), description, path, locale: LOCALES[lang], image,
     alternates: alternates((l) => mushroomPath(l, id, tab)),
     schema: {
       '@context': 'https://schema.org',
@@ -145,10 +154,10 @@ export function mushroomMeta(lang, id, tab, mushroom = {}) {
   };
 }
 
-export function guideMeta(lang, slug, { title, description, faq = [], updated }) {
+export function guideMeta(lang, slug, { title, description, faq = [], updated }, mushroom) {
   const t = ui(lang);
   const path = guidePath(lang, slug);
-  const image = `${BASE_URL}/og/home.jpg`;
+  const image = `${BASE_URL}/og/${mushroom || 'home'}.jpg`;
   const graph = [
     organization(lang),
     {
@@ -161,7 +170,7 @@ export function guideMeta(lang, slug, { title, description, faq = [], updated })
     graph.push({ '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
   }
   return {
-    lang, title: `${title} | Wise Fungi`, description, path, locale: LOCALES[lang], image,
+    lang, title: pageTitle(title), description, path, locale: LOCALES[lang], image,
     alternates: alternates((l) => guidePath(l, slug)), schema: { '@context': 'https://schema.org', '@graph': graph }
   };
 }

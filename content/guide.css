@@ -28,3 +28,6 @@ footer h2{font-size:1.15rem;margin:1.25rem 0 .3rem}
 footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:0 1.4rem;font-size:1rem}
 td:has(>.b),tbody th{width:1%}
 @media(max-width:36rem){th,td{padding:.6rem .55rem}}
+.photo{margin:0 0 1rem;text-align:center}
+.photo img{max-width:min(100%,22rem);height:auto;max-height:13rem;object-fit:contain}
+td ul{margin:0;padding-inline-start:1.1rem}

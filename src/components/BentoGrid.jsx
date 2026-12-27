@@ -102,7 +102,7 @@ const BentoGrid = React.memo(function BentoGrid({ mushrooms, onSelect, isGlobalE
             )}
 
             <div className="card-thumb-wrapper" data-editable={`card-img-${m.id}`}>
-              <img src={m.image} alt={m.name} className="card-thumb" />
+              <img src={m.image} alt={m.scientific_name ? `${m.name} (${m.scientific_name})` : m.name} className="card-thumb" />
               {isGlobalEditing && (
                 <div style={{ position: 'absolute', bottom: '0', left: '0', right: '0', background: 'rgba(0,0,0,0.85)', padding: '6px', backdropFilter: 'blur(4px)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
