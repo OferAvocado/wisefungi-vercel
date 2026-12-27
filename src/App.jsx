@@ -825,6 +825,27 @@ function App() {
     });
   }, [selectedMushroom, activeTab]);
 
+  // Returning from a mushroom page (site button or browser back) always lands at the top of the home page
+  const wasMushroomOpen = useRef(false);
+  useLayoutEffect(() => {
+    const isOpen = Boolean(selectedMushroom);
+    if (wasMushroomOpen.current && !isOpen) {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+    wasMushroomOpen.current = isOpen;
+  }, [selectedMushroom]);
+
+  // Browsers can restore the home page from memory (e.g. going back from a guide) at its old scroll position
+  useEffect(() => {
+    const handlePageShow = (event) => {
+      if (event.persisted && !selectedMushroom) window.scrollTo(0, 0);
+    };
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, [selectedMushroom]);
+
   const handleBackHome = useCallback(() => {
     setSelectedMushroom(null);
     const homePath = `/${currentLang}`;
