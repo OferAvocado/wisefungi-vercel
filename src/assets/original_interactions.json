@@ -605,6 +605,21 @@
           "es": "Posible actividad antiplaquetaria"
         },
         "evidence": "limited"
+      },
+      {
+        "name": {
+          "he": "נוגדי דיכאון מסוג SSRIs (כמו ציפרלקס / פרוזאק)",
+          "en": "SSRI Antidepressants (e.g., Cipralex / Prozac)",
+          "es": "Antidepresivos ISRS (p. ej., Cipralex / Prozac)",
+          "ru": "Антидепрессанты группы СИОЗС (например, Ципралекс / Прозак)"
+        },
+        "why": {
+          "he": "שילוב מסוכן. המחקר על השילוב מוגבל, ולכן אין לשלב רעמת האריה עם תרופות אלו. אין להפסיק תרופה בלי הרופא המטפל.",
+          "en": "Dangerous combination. Research on it is limited, so do not combine Lion's Mane with these drugs. Do not stop a medication without your doctor.",
+          "es": "Combinación peligrosa. La investigación es limitada, por lo que no se debe combinar la Melena de León con estos fármacos. No dejes ningún medicamento sin tu médico.",
+          "ru": "Опасное сочетание. Исследований мало, поэтому не сочетайте ежовик гребенчатый с этими препаратами. Не прекращайте приём лекарств без врача."
+        },
+        "evidence": "limited"
       }
     ],
     "use_caution": [
@@ -852,21 +867,6 @@
       },
       {
         "name": {
-          "he": "נוגדי דיכאון מסוג SSRIs (כמו ציפרלקס / פרוזאק)",
-          "en": "SSRI Antidepressants (e.g., Cipralex / Prozac)",
-          "es": "Antidepresivos ISRS (p. ej., Cipralex / Prozac)",
-          "ru": "Антидепрессанты группы СИОЗС (например, Ципралекс / Прозак)"
-        },
-        "why": {
-          "he": "פוטנציאל לסינרגיה חיובית; רעמת האריה עשויה להאיץ את השפעת התרופות על ידי גירוי שחרור גורמי הגדילה העצביים NGF ו-BDNF בהיפוקמפוס.",
-          "en": "Potential for positive synergy; Lion's Mane may accelerate the effects of antidepressants by stimulating the release of nerve growth factors NGF and BDNF in the hippocampus.",
-          "es": "Potencial de sinergia positiva; la Melena de León puede acelerar los efectos de los antidepresivos al estimular la liberación de los factores de crecimiento nervioso NGF y BDNF en el hipocampo.",
-          "ru": "Потенциал для положительного синергизма; ежовик гребенчатый может ускорять действие антидепрессантов, стимулируя высвобождение факторов роста нервов NGF и BDNF в гиппокампе."
-        },
-        "evidence": "limited"
-      },
-      {
-        "name": {
           "he": "סותרי חומצה ומעכבי משאבות פרוטונים (PPIs)",
           "en": "Antacids and Proton Pump Inhibitors (PPIs)",
           "es": "Antiácidos e inhibidores de la bomba de protones (IBP)",
@@ -954,10 +954,10 @@
       },
       {
         "name": {
-          "he": "SSRIs / SNRIs / TCAs / MAOIs / בנזודיאזפינים / תרופות אנטיפסיכוטיות / תרופות לADHD",
-          "en": "SSRIs / SNRIs / TCAs / MAOIs / Benzodiazepines / Antipsychotics / ADHD stimulants",
-          "ru": "СИОЗС / СИОЗСН / ТЦА / ИМАО / бензодиазепины / антипсихотики / стимуляторы СДВГ",
-          "es": "ISRS / IRSN / ATC / IMAO / Benzodiacepinas / Antipsicóticos / Estimulantes TDAH"
+          "he": "SNRIs / TCAs / MAOIs / בנזודיאזפינים / תרופות אנטיפסיכוטיות / תרופות לADHD",
+          "en": "SNRIs / TCAs / MAOIs / Benzodiazepines / Antipsychotics / ADHD stimulants",
+          "ru": "СИОЗСН / ТЦА / ИМАО / бензодиазепины / антипсихотики / стимуляторы СДВГ",
+          "es": "IRSN / ATC / IMAO / Benzodiacepinas / Antipsicóticos / Estimulantes TDAH"
         },
         "why": {
           "he": "לא אושרו נתוני אינטראקציה ספציפיים חזקים.",

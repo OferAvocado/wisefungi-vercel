@@ -1,4 +1,5 @@
 import { sql } from '@vercel/postgres';
+import { correctUi } from './_lib/corrections.js';
 
 export default async function handler(req, res) {
   // Allow cross-origin requests for testing
@@ -23,7 +24,7 @@ export default async function handler(req, res) {
       dict[r.key] = r.value;
     });
 
-    res.status(200).json(dict);
+    res.status(200).json(correctUi(dict));
   } catch (err) {
     console.error('API Error:', err);
     res.status(500).json({ error: 'Internal Database Error' });

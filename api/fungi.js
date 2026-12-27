@@ -1,6 +1,6 @@
 import { sql } from '@vercel/postgres';
 import { isAdminToken } from './_lib/auth.js';
-import { correctName, correctSubtitle, correctConditions, correctAbout } from './_lib/corrections.js';
+import { correctName, correctSubtitle, correctConditions, correctAbout, correctBenefits, correctDosage } from './_lib/corrections.js';
 import { withFallbackDetails } from './_lib/fallback_content.js';
 
 export default async function handler(req, res) {
@@ -264,10 +264,10 @@ export default async function handler(req, res) {
         keywords: row.search_keywords || [],
         detailed_data: withFallbackDetails(lang, row.slug, {
           about: correctAbout(lang, row.about),
-          benefits: row.benefits || [],
+          benefits: correctBenefits(row.slug, row.benefits) || [],
           conditions: correctConditions(lang, row.conditions) || [],
           usage: row.usage,
-          dosage: row.dosage,
+          dosage: correctDosage(row.dosage),
           contraindications: row.contraindications || [],
           doctor_consultation: docCons,
           detail_image: detailImageMap[row.slug] || row.featured_image

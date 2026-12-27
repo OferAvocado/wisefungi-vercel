@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BASE_URL, GUIDES, LANGS, LANG_LABELS, MUSHROOM_IDS, guideMeta, guidePath, homeMeta, homePath, mushroomMeta, mushroomPath, nameOf, ui } from '../src/seo/site.js';
 import { GUIDE_CONTENT, KNOWN_FOR, LABELS, MEDS, WHEN } from '../content/guides.mjs';
-import { correctAbout, correctConditions, correctName, correctSubtitle } from '../api/_lib/corrections.js';
+import { correctAbout, correctBenefits, correctConditions, correctDosage, correctName, correctSubtitle, correctUi } from '../api/_lib/corrections.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -65,12 +65,15 @@ const webp = (src) => {
 
 const content = await loadContent();
 for (const lang of LANGS) {
+  content.ui[lang] = correctUi(content.ui[lang]);
   for (const m of Object.values(content.fungi[lang])) {
     m.name = correctName(lang, m.name);
     m.image = webp(m.image);
     m.detailed_data.detail_image = webp(m.detailed_data.detail_image);
     m.subtitle = correctSubtitle(lang, m.subtitle);
     m.detailed_data.about = correctAbout(lang, m.detailed_data.about);
+    m.detailed_data.benefits = correctBenefits(m.id, m.detailed_data.benefits);
+    m.detailed_data.dosage = correctDosage(m.detailed_data.dosage);
     m.detailed_data.conditions = correctConditions(lang, m.detailed_data.conditions);
   }
 }
@@ -82,9 +85,6 @@ const interactions = Object.fromEntries(MUSHROOM_IDS.map((id) => {
   const bundled = read('src/assets/original_interactions.json');
   return [id, bundled[{ reishi: 'Reishi', lions_mane: "Lion's Mane", cordyceps: 'Cordyceps', chaga: 'Chaga', turkey_tail: 'Turkey Tail', tremella: 'Tremella' }[id]]];
 }));
-// PSK and PSP belong to turkey tail; this line on the chaga page is a mix-up and
-// reads as a cancer claim, so it is not repeated to search engines.
-const benefitsOf = (id, d) => list(d.benefits).filter((b) => !(id === 'chaga' && /PSK/.test(b)));
 
 // ---------- html ----------
 const shell = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -132,7 +132,7 @@ function infoBody(lang, id) {
   const block = (label, items) => (items.length ? `<h2>${esc(label)}</h2>${ul([...new Set(items)].map(esc))}` : '');
   const para = (label, v) => (lines(v).length ? `<h2>${esc(label)}</h2>${lines(v).map((x) => `<p>${esc(x)}</p>`).join('')}` : '');
   return `<main>${langNav((l) => mushroomPath(l, id))}<p>${a(homePath(lang), ui(lang).home)}</p><article><h1>${esc(m.name)}</h1><p><i>${esc(m.scientific_name)}</i></p>
-${para(L.about, d.about)}${block(L.benefits, benefitsOf(id, d))}${block(L.conditions, list(d.conditions))}${para(L.how_to_use, d.usage)}${para(L.dosage, d.dosage)}
+${para(L.about, d.about)}${block(L.benefits, list(d.benefits))}${block(L.conditions, list(d.conditions))}${para(L.how_to_use, d.usage)}${para(L.dosage, d.dosage)}
 ${block(L.contraindications, list(d.contraindications))}${block(L.doctor_consultation, list(d.doctor_consultation))}
 <p>${a(mushroomPath(lang, id, 'interactions'), ui(lang).intTitle(nameOf(lang, id)))}</p></article>${siteNav(lang)}<p>${esc(L.footer_disclaimer)}</p></main>`;
 }
@@ -312,7 +312,7 @@ function mushroomMd(lang, id) {
   const block = (h, items) => (items.length ? `### ${h}\n${[...new Set(items)].map((i) => `- ${i}`).join('\n')}` : '');
   return [
     `## ${m.name} (${m.scientific_name})\n${BASE_URL}${mushroomPath(lang, id)}`, lines(d.about).join(' '),
-    block(L.benefits, benefitsOf(id, d)), block(L.how_to_use, lines(d.usage)), block(L.dosage, lines(d.dosage)),
+    block(L.benefits, list(d.benefits)), block(L.how_to_use, lines(d.usage)), block(L.dosage, lines(d.dosage)),
     block(L.contraindications, list(d.contraindications)), block(L.doctor_consultation, list(d.doctor_consultation)),
     ...CATS.slice(0, 2).map((c) => block(LABELS[lang][c], (interactions[id][c] || []).map((x) => `${text(x.name, lang)}: ${text(x.why, lang)}`)))
   ].filter(Boolean).join('\n\n');
