@@ -608,10 +608,10 @@
       },
       {
         "name": {
-          "he": "נוגדי דיכאון מסוג SSRIs (כמו ציפרלקס / פרוזאק)",
-          "en": "SSRI Antidepressants (e.g., Cipralex / Prozac)",
-          "es": "Antidepresivos ISRS (p. ej., Cipralex / Prozac)",
-          "ru": "Антидепрессанты группы СИОЗС (например, Ципралекс / Прозак)"
+          "he": "SSRI / TCA / SNRI / MAOI",
+          "en": "SSRI / TCA / SNRI / MAOI",
+          "es": "ISRS / ATC / IRSN / IMAO",
+          "ru": "СИОЗС / ТЦА / СИОЗСН / ИМАО"
         },
         "why": {
           "he": "שילוב מסוכן. המחקר על השילוב מוגבל, ולכן אין לשלב רעמת האריה עם תרופות אלו. אין להפסיק תרופה בלי הרופא המטפל.",
@@ -954,10 +954,10 @@
       },
       {
         "name": {
-          "he": "SNRIs / TCAs / MAOIs / בנזודיאזפינים / תרופות אנטיפסיכוטיות / תרופות לADHD",
-          "en": "SNRIs / TCAs / MAOIs / Benzodiazepines / Antipsychotics / ADHD stimulants",
-          "ru": "СИОЗСН / ТЦА / ИМАО / бензодиазепины / антипсихотики / стимуляторы СДВГ",
-          "es": "IRSN / ATC / IMAO / Benzodiacepinas / Antipsicóticos / Estimulantes TDAH"
+          "he": "בנזודיאזפינים / תרופות אנטיפסיכוטיות / תרופות לADHD",
+          "en": "Benzodiazepines / Antipsychotics / ADHD stimulants",
+          "ru": "бензодиазепины / антипсихотики / стимуляторы СДВГ",
+          "es": "Benzodiacepinas / Antipsicóticos / Estimulantes TDAH"
         },
         "why": {
           "he": "לא אושרו נתוני אינטראקציה ספציפיים חזקים.",

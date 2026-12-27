@@ -50,9 +50,10 @@ export const correctDosage = (text) =>
 export const correctBenefits = (slug, list) =>
   slug === 'chaga' && Array.isArray(list) ? list.filter((b) => !/PSK\/PSP/.test(b)) : list;
 
-// The owner confirmed (2026-12-27) that Lion's Mane with SSRIs is a dangerous
-// combination with limited research, not a helpful one.
+// The owner confirmed (2026-12-27) that Lion's Mane with antidepressants (SSRI, TCA,
+// SNRI, MAOI) is a dangerous combination with limited research, not a helpful one.
 const SSRI_NAME = 'SSRI Antidepressants (e.g., Cipralex / Prozac)';
+const ANTIDEPRESSANTS = { he: 'SSRI / TCA / SNRI / MAOI', en: 'SSRI / TCA / SNRI / MAOI', es: 'ISRS / ATC / IRSN / IMAO', ru: 'СИОЗС / ТЦА / СИОЗСН / ИМАО' };
 const SSRI_WHY = {
   he: 'שילוב מסוכן. המחקר על השילוב מוגבל, ולכן אין לשלב רעמת האריה עם תרופות אלו. אין להפסיק תרופה בלי הרופא המטפל.',
   en: "Dangerous combination. Research on it is limited, so do not combine Lion's Mane with these drugs. Do not stop a medication without your doctor.",
@@ -64,10 +65,10 @@ export function correctInteractions(slug, data) {
   if (!ssri) return data;
   return {
     ...data,
-    do_not_combine: [...(data.do_not_combine || []), { ...ssri, why: SSRI_WHY, evidence: 'limited' }],
+    do_not_combine: [...(data.do_not_combine || []), { ...ssri, name: ANTIDEPRESSANTS, why: SSRI_WHY, evidence: 'limited' }],
     potential_synergy: data.potential_synergy.filter((i) => i !== ssri),
-    insufficient: (data.insufficient || []).map((i) => (/^SSRIs \/ /.test(i.name?.en)
-      ? { ...i, name: Object.fromEntries(Object.entries(i.name).map(([l, n]) => [l, n.replace(/^(SSRIs|СИОЗС|ISRS) \/ /, '')])) }
+    insufficient: (data.insufficient || []).map((i) => (/^SSRIs \/ SNRIs \/ TCAs \/ MAOIs \/ /.test(i.name?.en)
+      ? { ...i, name: Object.fromEntries(Object.entries(i.name).map(([l, n]) => [l, n.split(' / ').slice(4).join(' / ')])) }
       : i))
   };
 }
