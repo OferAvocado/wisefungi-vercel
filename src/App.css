@@ -3084,3 +3084,68 @@ to {
     hyphens: auto;
   }
 }
+
+/* Mushroom name and Latin name: large, on a soft blur that fades out at the edges.
+   --name-width (set in App.jsx) shrinks the size only when a long word would not fit. */
+.modal-text-container {
+  container-type: inline-size;
+}
+.modal-title {
+  --name-size: 5.2rem;
+  font-size: min(var(--name-size), calc(100cqi / var(--name-width, 1))) !important;
+  line-height: 1.1;
+}
+.modal-scientific {
+  font-size: min(2.8rem, 9.5cqi) !important;
+  line-height: 1.2;
+}
+.name-backdrop {
+  position: relative;
+  max-width: 100%;
+}
+.name-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -3rem;
+  z-index: -1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--mush-bottom, #0a140c) 40%, transparent);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent);
+}
+/* Keeps the large name clear of the fixed back and language buttons */
+@media (max-width: 1200px) {
+  .modal-header {
+    padding-top: 5rem;
+  }
+}
+@media (max-width: 1024px) {
+  .modal-title {
+    --name-size: 4rem;
+  }
+}
+@media (max-width: 768px) {
+  .modal-title {
+    --name-size: 3.2rem;
+  }
+  .modal-scientific {
+    font-size: min(2.4rem, 9.5cqi) !important;
+  }
+}
+/* Phones: picture above the name */
+@media (max-width: 600px) {
+  .modal-header-top {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .modal-text-container {
+    flex: none;
+    width: 100%;
+    justify-content: center !important;
+  }
+  .name-backdrop::before {
+    inset: -1rem -1.5rem;
+  }
+}

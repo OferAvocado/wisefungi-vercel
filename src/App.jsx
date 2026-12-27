@@ -370,6 +370,11 @@ const intTrans = {
   }
 };
 
+// Long German compounds may break here (soft hyphen), so they can stay large on phones.
+const hyphenate = (name) => (name || '').replace('Schmetterlingstramete', 'Schmetterlings\u00ADtramete').replace('Igelstachelbart', 'Igelstachel\u00ADbart');
+// Approximate width, in em, of the longest unbreakable part of a name. Cyrillic letters are wider.
+const nameWidth = (name) => Math.max(1, ...hyphenate(name).split(/[\s\u00AD]+/).map((part) => part.length * (/[\u0400-\u04FF]/.test(part) ? 0.7 : 0.6)));
+
 function App() {
   const { i18n, t } = useTranslation();
   const rawLang = i18n.language || 'he';
@@ -2136,7 +2141,7 @@ function App() {
                   <img src={selectedMushroom.detailed_data?.detail_image || selectedMushroom.image} alt={`${selectedMushroom.name} (${selectedMushroom.scientific_name})`} className="modal-image" data-editable="modal-image" />
                 </div>
                 <div className="modal-text-container">
-                  <div className="modal-title-wrapper">
+                  <div className={`modal-title-wrapper ${isEditing ? '' : 'name-backdrop'}`}>
                     {isEditing ? (
                       <>
                         <input 
@@ -2156,9 +2161,9 @@ function App() {
                       </>
                     ) : (
                       <>
-                        <h1 className="modal-title" data-editable="modal-title" style={{ marginBottom: '0.2rem' }}>{selectedMushroom.name}</h1>
+                        <h1 className="modal-title" data-editable="modal-title" style={{ marginBottom: '0.2rem', '--name-width': nameWidth(selectedMushroom.name) }}>{hyphenate(selectedMushroom.name)}</h1>
                         <div className="fade-line" style={{ height: '2px', background: 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.8) 50%, transparent 100%)', margin: '1rem 0', width: '100%' }} data-editable="modal-divider"></div>
-                        <p className="modal-scientific" data-editable="modal-scientific" style={{ marginTop: '0', fontSize: '1.4rem', fontWeight: 'bold', opacity: 0.8 }}>{selectedMushroom.scientific_name}</p>
+                        <p className="modal-scientific" data-editable="modal-scientific" style={{ marginTop: '0', fontWeight: 'bold', opacity: 0.9 }}>{selectedMushroom.scientific_name}</p>
                       </>
                     )}
                   </div>
