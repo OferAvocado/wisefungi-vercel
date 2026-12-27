@@ -1,5 +1,6 @@
 import { sql } from '@vercel/postgres';
 import { isAdminToken } from './_lib/auth.js';
+import { withFallbackDetails } from './_lib/fallback_content.js';
 
 export default async function handler(req, res) {
   // Use manual URL parsing for maximum compatibility across environments
@@ -260,7 +261,7 @@ export default async function handler(req, res) {
         scientific_name: row.scientific_name,
         image: illustrationMap[row.slug] || row.featured_image,
         keywords: row.search_keywords || [],
-        detailed_data: {
+        detailed_data: withFallbackDetails(lang, row.slug, {
           about: row.about,
           benefits: row.benefits || [],
           conditions: row.conditions || [],
@@ -269,7 +270,7 @@ export default async function handler(req, res) {
           contraindications: row.contraindications || [],
           doctor_consultation: docCons,
           detail_image: detailImageMap[row.slug] || row.featured_image
-        }
+        })
       };
     });
 
