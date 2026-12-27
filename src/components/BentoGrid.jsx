@@ -1,9 +1,12 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { mushroomPath, LANGS } from '../seo/site';
 import { Brain, HeartPulse, Zap, Shield, Sparkles, Droplets, Trash2, Plus, Image as ImageIcon, Bold, Underline } from 'lucide-react';
 
 const BentoGrid = React.memo(function BentoGrid({ mushrooms, onSelect, isGlobalEditing, setMushroomsData }) {
   const { i18n } = useTranslation();
+  const rawLang = (i18n.language || 'he').split('-')[0];
+  const lang = LANGS.includes(rawLang) ? rawLang : 'en';
   const handleUpdate = (id, field, value) => {
     setMushroomsData(prev => ({
       ...prev,
@@ -155,7 +158,14 @@ const BentoGrid = React.memo(function BentoGrid({ mushrooms, onSelect, isGlobalE
                 </div>
               ) : (
                 <>
-                  <h3 className="card-title" dangerouslySetInnerHTML={{ __html: m.name || '' }} />
+                  <h3 className="card-title">
+                    <a
+                      href={mushroomPath(lang, m.id)}
+                      onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) e.preventDefault(); else e.stopPropagation(); }}
+                      style={{ color: 'inherit', textDecoration: 'none' }}
+                      dangerouslySetInnerHTML={{ __html: m.name || '' }}
+                    />
+                  </h3>
                   <div className="card-subtitle" dangerouslySetInnerHTML={{ __html: m.subtitle ? m.subtitle.replace(/^(.*?)(<br\s*\/?>)(.*)$/si, '<b style="font-weight: 800; color: var(--mush-text, inherit);">$1</b><div class="fade-line"></div><span style="font-size: 0.95em; font-weight: 700; opacity: 1;">$3</span>') : '' }} />
                 </>
               )}

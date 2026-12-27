@@ -1,5 +1,6 @@
 import { sql } from '@vercel/postgres';
 import { isAdminToken } from './_lib/auth.js';
+import { correctName, correctSubtitle, correctConditions, correctAbout } from './_lib/corrections.js';
 import { withFallbackDetails } from './_lib/fallback_content.js';
 
 export default async function handler(req, res) {
@@ -233,38 +234,38 @@ export default async function handler(req, res) {
       }
       
       const illustrationMap = {
-        'reishi': '/assets/reishi-v4.png',
-        'lions_mane': '/assets/lions_mane-v4.png',
-        'lions-mane': '/assets/lions_mane-v4.png',
-        'cordyceps': '/assets/cordyceps-v4.png',
-        'chaga': '/assets/chaga-v3.png',
-        'turkey_tail': '/assets/turkey_tail-v2.png',
-        'turkey-tail': '/assets/turkey_tail-v2.png',
-        'tremella': '/assets/tremella-v3.png'
+        'reishi': '/assets/reishi-v4.webp',
+        'lions_mane': '/assets/lions_mane-v4.webp',
+        'lions-mane': '/assets/lions_mane-v4.webp',
+        'cordyceps': '/assets/cordyceps-v4.webp',
+        'chaga': '/assets/chaga-v3.webp',
+        'turkey_tail': '/assets/turkey_tail-v2.webp',
+        'turkey-tail': '/assets/turkey_tail-v2.webp',
+        'tremella': '/assets/tremella-v3.webp'
       };
 
       const detailImageMap = {
-        'reishi': '/assets/reishi_detail.png',
-        'lions_mane': '/assets/lions_mane_detail.png',
-        'lions-mane': '/assets/lions_mane_detail.png',
-        'cordyceps': '/assets/cordyceps_detail_v2.png',
-        'chaga': '/assets/chaga_detail.png',
-        'turkey_tail': '/assets/turkey_tail_detail.png',
-        'turkey-tail': '/assets/turkey_tail_detail.png',
-        'tremella': '/assets/tremella_detail.png'
+        'reishi': '/assets/reishi_detail.webp',
+        'lions_mane': '/assets/lions_mane_detail.webp',
+        'lions-mane': '/assets/lions_mane_detail.webp',
+        'cordyceps': '/assets/cordyceps_detail_v2.webp',
+        'chaga': '/assets/chaga_detail.webp',
+        'turkey_tail': '/assets/turkey_tail_detail.webp',
+        'turkey-tail': '/assets/turkey_tail_detail.webp',
+        'tremella': '/assets/tremella_detail.webp'
       };
 
       mushroomsObj[row.slug] = {
         id: row.slug,
-        name: row.name,
-        subtitle: row.tagline || row.scientific_name,
+        name: correctName(lang, row.name),
+        subtitle: correctSubtitle(lang, row.tagline) || row.scientific_name,
         scientific_name: row.scientific_name,
         image: illustrationMap[row.slug] || row.featured_image,
         keywords: row.search_keywords || [],
         detailed_data: withFallbackDetails(lang, row.slug, {
-          about: row.about,
+          about: correctAbout(lang, row.about),
           benefits: row.benefits || [],
-          conditions: row.conditions || [],
+          conditions: correctConditions(lang, row.conditions) || [],
           usage: row.usage,
           dosage: row.dosage,
           contraindications: row.contraindications || [],
