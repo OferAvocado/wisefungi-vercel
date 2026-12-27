@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASE_URL, GUIDES, LANGS, LANG_LABELS, MUSHROOM_IDS, guideMeta, guidePath, homeMeta, homePath, imageAlt, mushroomMeta, mushroomPath, nameOf, ui } from '../src/seo/site.js';
+import { ABOUT_LABEL, BASE_URL, GUIDES, LANGS, LANG_LABELS, MUSHROOM_IDS, guideMeta, guidePath, homeMeta, homePath, imageAlt, mushroomMeta, mushroomPath, nameOf, ui, aboutMeta, aboutPath } from '../src/seo/site.js';
+import { ABOUT } from '../content/about.mjs';
 import { GUIDE_CONTENT, KNOWN_FOR, LABELS, MEDS, WHEN } from '../content/guides.mjs';
 import { correctAbout, correctBenefits, correctConditions, correctDosage, correctName, correctSubtitle, correctUi } from '../api/_lib/corrections.js';
 
@@ -128,6 +129,7 @@ const ul = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const siteNav = (lang, current) => `<nav aria-label="${esc(ui(lang).guides)}">
 <h2>${esc(LABELS[lang].mushrooms)}</h2>${ul(MUSHROOM_IDS.map((id) => a(mushroomPath(lang, id), nameOf(lang, id))))}
 <h2>${esc(ui(lang).guides)}</h2>${ul(Object.entries(GUIDES).filter(([s]) => s !== current).map(([slug, label]) => a(guidePath(lang, slug), label[lang])))}
+<p>${a(aboutPath(lang), ABOUT_LABEL[lang])}</p>
 </nav>`;
 const langNav = (pathFor) => `<nav class="langs" aria-label="Language">${LANGS.map((l) => a(pathFor(l), LANG_LABELS[l], ` hreflang="${l}" lang="${l}"`)).join(' ')}</nav>`;
 
@@ -230,8 +232,9 @@ const section = (lang, s) => `<section><h2>${esc(s.h)}</h2>${(s.p || []).map((p)
 const guideCss = fs.readFileSync(path.join(root, 'content/guide.css'), 'utf8').replace(/\s*\n\s*/g, '');
 const guideJs = fs.readFileSync(path.join(root, 'content/guide.js'), 'utf8').trim();
 
-function guidePage(lang, slug, meta) {
-  const g = GUIDE_CONTENT[slug][lang];
+function guidePage(lang, slug, meta, g = GUIDE_CONTENT[slug][lang]) {
+  const photo = GUIDE_CONTENT[slug]?.image;
+  const pathFor = slug ? (l) => guidePath(l, slug) : aboutPath;
   const L = LABELS[lang];
   return `<!doctype html>
 <html lang="${lang}" dir="${dirOf(lang)}">
@@ -246,13 +249,13 @@ function guidePage(lang, slug, meta) {
     <style>${guideCss}</style>
   </head>
   <body>
-    <header><a class="logo" href="${homePath(lang)}">Wise Fungi</a>${langNav((l) => guidePath(l, slug))}</header>
+    <header><a class="logo" href="${homePath(lang)}">Wise Fungi</a>${langNav(pathFor)}</header>
     <main><article>
       <p class="crumbs">${a(homePath(lang), ui(lang).home)}</p>
       <h1>${esc(g.title)}</h1>
-      <p class="intro">${esc(g.intro)}</p>${GUIDE_CONTENT[slug].image ? `\n      <p class="photo">${img(lang, GUIDE_CONTENT[slug].image, 'detail', true)}</p>` : ''}
+      <p class="intro">${esc(g.intro)}</p>${photo ? `\n      <p class="photo">${img(lang, photo, 'detail', true)}</p>` : ''}
       ${g.sections.map((s) => section(lang, s)).join('\n      ')}
-      <section><h2>${esc(L.faq)}</h2>${g.faq.map(([q, ans]) => `<h3>${esc(q)}</h3><p>${esc(ans)}</p>`).join('')}</section>
+      ${g.faq ? `<section><h2>${esc(L.faq)}</h2>${g.faq.map(([q, ans]) => `<h3>${esc(q)}</h3><p>${esc(ans)}</p>`).join('')}</section>` : ''}
       <p class="note">${esc(L.disclaimer)}</p>
     </article></main>
     <footer>${siteNav(lang, slug)}</footer>
@@ -294,6 +297,8 @@ for (const lang of LANGS) {
     const int = mushroomMeta(lang, id, 'interactions', m);
     write(int, appPage(int, interactionsBody(lang, id), id), '0.8');
   }
+  const about = aboutMeta(lang, ABOUT[lang]);
+  write(about, guidePage(lang, null, about, ABOUT[lang]), '0.5');
   for (const slug of Object.keys(GUIDES)) {
     const meta = guideMeta(lang, slug, GUIDE_CONTENT[slug][lang], GUIDE_CONTENT[slug].image);
     write(meta, guidePage(lang, slug, meta), '0.8', GUIDE_CONTENT[slug].image ? [content.fungi[lang][GUIDE_CONTENT[slug].image].detailed_data.detail_image] : []);
@@ -321,7 +326,8 @@ out('content-snapshot.json', JSON.stringify(content));
 const mdLinks = (lang) => [
   ...MUSHROOM_IDS.map((id) => `- [${nameOf(lang, id)}](${BASE_URL}${mushroomPath(lang, id)}): ${KNOWN_FOR[lang][id]}`),
   ...MUSHROOM_IDS.map((id) => `- [${ui(lang).intTitle(nameOf(lang, id))}](${BASE_URL}${mushroomPath(lang, id, 'interactions')})`),
-  ...Object.keys(GUIDES).map((s) => `- [${GUIDE_CONTENT[s][lang].title}](${BASE_URL}${guidePath(lang, s)}): ${GUIDE_CONTENT[s][lang].description}`)
+  ...Object.keys(GUIDES).map((s) => `- [${GUIDE_CONTENT[s][lang].title}](${BASE_URL}${guidePath(lang, s)}): ${GUIDE_CONTENT[s][lang].description}`),
+  `- [${ABOUT[lang].title}](${BASE_URL}${aboutPath(lang)}): ${ABOUT[lang].description}`
 ].join('\n');
 out('llms.txt', `# Wise Fungi
 

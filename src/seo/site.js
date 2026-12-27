@@ -82,6 +82,8 @@ export const GUIDES = {
 
 export const homePath = (lang) => `/${lang}`;
 export const mushroomPath = (lang, id, tab) => `/${lang}/mushrooms/${id}${tab === 'interactions' ? '/interactions' : ''}`;
+export const aboutPath = (lang) => `/${lang}/about`;
+export const ABOUT_LABEL = { he: 'אודות', en: 'About', es: 'Acerca de', ru: 'О сайте' };
 export const guidePath = (lang, slug) => `/${lang}/guides/${slug}`;
 
 export const nameOf = (lang, id, fallback) => (NAMES[lang] && NAMES[lang][id]) || fallback || id;
@@ -149,6 +151,22 @@ export function mushroomMeta(lang, id, tab, mushroom = {}) {
           about: { '@type': 'Thing', name, alternateName: (ALIASES[id] || []).filter((a) => a !== name) }
         },
         crumbs(trail)
+      ]
+    }
+  };
+}
+
+export function aboutMeta(lang, { title, description }) {
+  const url = BASE_URL + aboutPath(lang);
+  return {
+    lang, title, description, path: aboutPath(lang), locale: LOCALES[lang], image: `${BASE_URL}/og/home.jpg`,
+    alternates: alternates(aboutPath),
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        organization(lang),
+        { '@type': 'AboutPage', name: title, description, url, inLanguage: lang, about: { '@id': ORG_ID }, publisher: { '@id': ORG_ID } },
+        crumbs([[ui(lang).home, homePath(lang)], [title, aboutPath(lang)]])
       ]
     }
   };
