@@ -1,5 +1,6 @@
 import { sql } from '@vercel/postgres';
 import { correctUi } from './_lib/corrections.js';
+import { isOverlay, translateUi } from './_lib/i18n/index.js';
 
 export default async function handler(req, res) {
   // Allow cross-origin requests for testing
@@ -14,6 +15,17 @@ export default async function handler(req, res) {
   const lang = req.query.lang || 'he';
 
   try {
+    if (isOverlay(lang)) {
+      // Interactions hold every language in one value, so any row will do. The rest
+      // of the 'all' rows are the site's design; other texts come from src/locales.
+      const { rows } = await sql`
+        SELECT key, value FROM ui_translations
+        WHERE lang = 'all' OR (lang = 'he' AND LEFT(key, 4) = 'int_')
+        ORDER BY (lang = 'all');
+      `;
+      return res.status(200).json(translateUi(lang, correctUi(Object.fromEntries(rows.map((r) => [r.key, r.value])))));
+    }
+
     const { rows } = await sql`
       SELECT key, value FROM ui_translations WHERE lang = ${lang} OR lang = 'all';
     `;

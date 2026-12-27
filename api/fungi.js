@@ -2,6 +2,7 @@ import { sql } from '@vercel/postgres';
 import { isAdminToken } from './_lib/auth.js';
 import { correctName, correctSubtitle, correctConditions, correctAbout, correctBenefits, correctDosage } from './_lib/corrections.js';
 import { withFallbackDetails } from './_lib/fallback_content.js';
+import { isOverlay, translateFungi } from './_lib/i18n/index.js';
 
 export default async function handler(req, res) {
   // Use manual URL parsing for maximum compatibility across environments
@@ -17,6 +18,8 @@ export default async function handler(req, res) {
     if (action === 'update' && slug) {
       try {
         const { lang, data } = req.body;
+        // These languages have no database row to update.
+        if (isOverlay(lang)) return res.status(400).json({ error: 'This language is translated in code. Edit the Hebrew or English page instead.' });
         await sql`
           UPDATE fungi_translations 
           SET 
@@ -59,6 +62,7 @@ export default async function handler(req, res) {
     if (action === 'update_ui') {
       try {
         const { lang, data } = req.body;
+        if (isOverlay(lang)) return res.status(400).json({ error: 'This language is translated in code. Edit the Hebrew or English page instead.' });
         for (const [key, value] of Object.entries(data)) {
           let strVal = typeof value === 'object' ? JSON.stringify(value) : String(value);
           if (key.startsWith('int_')) {
@@ -129,7 +133,8 @@ export default async function handler(req, res) {
   }
 
   // Expect standard ISO lang code or fallback to 'he'
-  const lang = req.query.lang || 'he';
+  const requestedLang = req.query.lang || 'he';
+  const lang = isOverlay(requestedLang) ? 'en' : requestedLang;
   const restoreSecret = req.query.restoreSecret;
 
   if (req.query.restore === 'true' && isAdminToken(restoreSecret)) {
@@ -275,7 +280,7 @@ export default async function handler(req, res) {
       };
     });
 
-    res.status(200).json(mushroomsObj);
+    res.status(200).json(isOverlay(requestedLang) ? translateFungi(requestedLang, mushroomsObj) : mushroomsObj);
   } catch (error) {
     console.error('API Error:', error);
     res.status(500).json({ error: 'Internal Database Error', details: error.message });

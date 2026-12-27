@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { mushroomPath, LANGS } from '../seo/site';
+import { mushroomPath, LANGS, isRtl } from '../seo/site';
 import { Brain, HeartPulse, Zap, Shield, Sparkles, Droplets, Trash2, Plus, Image as ImageIcon, Bold, Underline } from 'lucide-react';
 
 const BentoGrid = React.memo(function BentoGrid({ mushrooms, onSelect, isGlobalEditing, setMushroomsData }) {
@@ -88,7 +88,7 @@ const BentoGrid = React.memo(function BentoGrid({ mushrooms, onSelect, isGlobalE
               cursor: isGlobalEditing ? 'default' : 'pointer',
               position: 'relative',
               overflow: 'visible',
-              direction: i18n.language === 'he' ? 'rtl' : 'ltr'
+              direction: isRtl(lang) ? 'rtl' : 'ltr'
             }}
           >
             {isGlobalEditing && (

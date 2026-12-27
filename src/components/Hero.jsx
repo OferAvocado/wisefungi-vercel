@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Search } from 'lucide-react';
 
 export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestions, uiContent, setUiContent, isGlobalEditing }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   // Find the first suggestion that starts with the current query for inline autocomplete
   const firstMatch = suggestions.find(s => s.toLowerCase().startsWith(searchQuery.toLowerCase()));
@@ -54,7 +54,7 @@ export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestion
               }
             }}
             className="search-submit-btn"
-            aria-label={i18n.language === 'he' ? 'חיפוש' : 'Search'}
+            aria-label={t('labels.search_short')}
             style={{
               background: 'none',
               border: 'none',

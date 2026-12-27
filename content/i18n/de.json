@@ -1,0 +1,637 @@
+{
+ "labels": {
+  "mushroom": "Pilz",
+  "latin": "Wissenschaftlicher Name",
+  "known": "Vor allem bekannt für",
+  "when": "Wann einnehmen",
+  "caps": "Kapseln",
+  "extract": "Extrakt",
+  "status": "Risiko",
+  "substance": "Medikament oder Stoff",
+  "why": "Warum",
+  "faq": "Häufige Fragen",
+  "updated": "Aktualisiert",
+  "more": "Weitere Ratgeber",
+  "mushrooms": "Die Pilze",
+  "disclaimer": "Nur zu Bildungszwecken. Diese Informationen ersetzen keinen ärztlichen Rat. Wenn du Medikamente nimmst, schwanger bist oder eine chronische Krankheit hast, sprich vorher mit einer Ärztin, einem Arzt oder in der Apotheke.",
+  "do_not_combine": "Nicht kombinieren",
+  "use_caution": "Vorsicht",
+  "ask": "Nur mit ärztlicher Zustimmung",
+  "potential_synergy": "Mögliche Kombination",
+  "insufficient": "Zu wenig Daten",
+  "none": "Nicht aufgeführt",
+  "noDataWhy": "Zu dieser Kombination gibt es keine bestätigten Informationen. Das heißt nicht, dass sie sicher ist.",
+  "medication": "Art des Medikaments",
+  "seeAll": "Alle Wechselwirkungen:",
+  "evening": "Kurz gesagt"
+ },
+ "knownFor": {
+  "reishi": "Schlaf, Ruhe und Balance",
+  "lions_mane": "Gedächtnis, Konzentration und Nerven",
+  "cordyceps": "Energie, Ausdauer und Atmung",
+  "chaga": "Antioxidantien und Unterstützung der Haut",
+  "turkey_tail": "Immunsystem und Darm",
+  "tremella": "Feuchtigkeit der Haut und Gelenke"
+ },
+ "meds": {
+  "anticoagulants": "Blutverdünner",
+  "diabetes": "Diabetesmedikamente",
+  "pressure": "Blutdruckmedikamente",
+  "immuno": "Immunsuppressiva",
+  "chemo": "Krebsbehandlung",
+  "psych": "Antidepressiva und Psychopharmaka"
+ },
+ "when": {
+  "reishi": "Abends, etwa eine Stunde vor dem Schlafengehen",
+  "lions_mane": "Morgens auf nüchternen Magen",
+  "cordyceps": "Morgens auf nüchternen Magen",
+  "chaga": "Morgens auf nüchternen Magen",
+  "turkey_tail": "Morgens auf nüchternen Magen",
+  "tremella": "Morgens oder abends"
+ },
+ "guides": {
+  "mushrooms-for-sleep": {
+   "title": "Heilpilze für den Schlaf: Reishi richtig dosieren",
+   "description": "Welcher Heilpilz beim Schlafen helfen soll, warum es Reishi ist, wie viel man nimmt, wann, womit man ihn nicht kombiniert und wann ärztlicher Rat nötig ist.",
+   "intro": "Reishi ist der Heilpilz, der am häufigsten mit gutem Schlaf in Verbindung gebracht wird. Er ist für seine beruhigenden Eigenschaften bekannt und wird abends genommen, etwa eine Stunde vor dem Schlafengehen.",
+   "sections": [
+    {
+     "h": "Warum Reishi?",
+     "link": "reishi",
+     "p": [
+      "Reishi wird in der traditionellen chinesischen Medizin seit über 2.000 Jahren verwendet, vor allem für Ruhe, Schlaf und Balance. Die anderen Pilze auf dieser Seite haben andere Ziele, und die meisten nimmt man morgens."
+     ]
+    },
+    {
+     "h": "So nimmst du Reishi für den Schlaf",
+     "list": [
+      "Kapseln: 500–1500 mg pro Tag. Extrakt: 1–3 ml pro Tag.",
+      "Abends, etwa eine Stunde vor dem Schlafengehen.",
+      "Danach ein bis zwei Stunden nichts essen.",
+      "Fang mit der niedrigen Dosis an und beobachte, wie dein Körper reagiert."
+     ]
+    },
+    {
+     "h": "Beliebte Kombinationen und wo Vorsicht nötig ist",
+     "p": [
+      "Manche kombinieren Reishi mit Magnesium, L-Theanin oder Glycin. Das sind beliebte Kombinationen, aber es ist nicht belegt, dass sie besser wirken.",
+      "Vorsicht bei Kava, Ashwagandha, 5-HTP, L-Tryptophan und Johanniskraut."
+     ]
+    },
+    {
+     "h": "Wer Reishi nicht zum Schlafen nehmen sollte",
+     "list": [
+      "Alle, die Blutverdünner nehmen, auch Aspirin oder Clopidogrel.",
+      "Alle, die vor einer Operation stehen: zwei Wochen vorher absetzen.",
+      "Alle, die Blutdruck- oder Diabetesmedikamente oder Immunsuppressiva nehmen, außer nach ärztlicher Zustimmung.",
+      "Schwangere, Stillende und alle unter 18 ohne ärztlichen Rat."
+     ]
+    },
+    {
+     "h": "Wann du ärztlichen Rat brauchst",
+     "p": [
+      "Schlaflosigkeit über Wochen, Schnarchen mit Atempausen oder starke Müdigkeit am Tag gehören ärztlich abgeklärt. Ein Pilz ersetzt das nicht."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Welcher Pilz ist am besten für den Schlaf?",
+     "Reishi. Er steht für Ruhe und Schlaf und wird abends genommen."
+    ],
+    [
+     "Wie lange vor dem Schlafengehen soll ich Reishi nehmen?",
+     "Etwa eine Stunde vorher."
+    ],
+    [
+     "Kann ich Reishi mit Schlaftabletten nehmen?",
+     "Nur wenn Arzt, Ärztin oder Apotheke zustimmen. Uns liegen keine bestätigten Informationen vor, dass die Kombination sicher ist."
+    ]
+   ]
+  },
+  "mushrooms-for-focus": {
+   "title": "Konzentration und Gedächtnis: Igelstachelbart",
+   "description": "Warum der Igelstachelbart „Gehirnpilz“ heißt, wie viel man nimmt und wann, mit welchen Medikamenten man ihn nicht kombiniert und wer vorher fragen sollte.",
+   "intro": "Der Igelstachelbart (Lion's Mane, Löwenmähne) ist der bekannteste Pilz für Konzentration und Gedächtnis. Man nimmt ihn morgens. Wenn du Antidepressiva oder Blutverdünner nimmst, kombiniere ihn nicht damit.",
+   "sections": [
+    {
+     "h": "Warum Igelstachelbart?",
+     "link": "lions_mane",
+     "p": [
+      "Der Igelstachelbart ist als „Gehirnpilz“ bekannt und wird genommen, um Gedächtnis, Konzentration und geistige Klarheit zu unterstützen."
+     ]
+    },
+    {
+     "h": "So nimmst du ihn",
+     "list": [
+      "Kapseln: 500–1500 mg pro Tag. Extrakt: 1–3 ml pro Tag.",
+      "Morgens auf nüchternen Magen.",
+      "Danach ein bis zwei Stunden nichts essen.",
+      "Fang mit der niedrigen Dosis an."
+     ]
+    },
+    {
+     "h": "Womit du ihn nicht kombinieren solltest",
+     "list": [
+      "Antidepressiva (SSRI, SNRI, Trizyklika, MAO-Hemmer): gefährliche Kombination, dazu gibt es nur wenig Forschung.",
+      "Blutverdünner: Der Pilz könnte die Blutgerinnung verlangsamen.",
+      "Diabetesmedikamente: Vorsicht, der Blutzucker kann sinken.",
+      "Ginkgo und Ginseng: beliebt für die Konzentration, aber mit zusätzlichem Risiko für Blutungen oder Blutzuckerschwankungen."
+     ]
+    },
+    {
+     "h": "Wer vorher ärztlichen Rat braucht",
+     "p": [
+      "Alle, die Psychopharmaka nehmen oder schon einmal schwer psychisch erkrankt waren, Schwangere, Stillende und alle unter 18. Zwei Wochen vor einer Operation absetzen.",
+      "Wenn das Gedächtnis immer schlechter wird oder den Alltag beeinträchtigt, lass das ärztlich abklären."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Welcher Pilz hilft bei der Konzentration?",
+     "Der Igelstachelbart ist der Pilz, der für Konzentration und Gedächtnis steht."
+    ],
+    [
+     "Wann nehme ich Igelstachelbart?",
+     "Morgens auf nüchternen Magen."
+    ],
+    [
+     "Kann ich Igelstachelbart mit Prozac nehmen?",
+     "Nein. Prozac (Fluoxetin) ist ein SSRI, und diese Seite stuft die Kombination als gefährlich ein. Setz dein Medikament nicht ohne ärztliche Rücksprache ab."
+    ]
+   ]
+  },
+  "mushrooms-for-energy": {
+   "title": "Heilpilze für Energie und Sport: Cordyceps",
+   "description": "Warum Cordyceps als Energiepilz gilt, wie viel man nimmt und wann, was für Kaffee und Training gilt und wer ihn nicht nehmen sollte.",
+   "intro": "Cordyceps ist der bekannteste Pilz für Energie und Ausdauer. Man nimmt ihn morgens auf nüchternen Magen. Er ist nicht geeignet, wenn du Blutverdünner oder MAO-Hemmer nimmst.",
+   "sections": [
+    {
+     "h": "Warum Cordyceps?",
+     "link": "cordyceps",
+     "p": [
+      "Cordyceps ist als „Energiepilz“ bekannt. Er wird für mehr Vitalität, Ausdauer beim Sport und zur Unterstützung der Atmung genommen."
+     ]
+    },
+    {
+     "h": "So nimmst du ihn",
+     "list": [
+      "Kapseln: 500–1500 mg pro Tag. Extrakt: 1–3 ml pro Tag.",
+      "Morgens auf nüchternen Magen.",
+      "Danach ein bis zwei Stunden nichts essen.",
+      "Fang mit der niedrigen Dosis an."
+     ]
+    },
+    {
+     "h": "Kaffee, Kreatin und Sportpräparate",
+     "p": [
+      "Die Kombination mit Koffein ist verbreitet, für manche aber zu anregend. Probiere beides zuerst einzeln.",
+      "Manche kombinieren Cordyceps mit Kreatin, Rhodiola oder Coenzym Q10. Das sind beliebte Kombinationen, aber es ist nicht belegt, dass sie besser wirken."
+     ]
+    },
+    {
+     "h": "Wer ihn nicht nehmen sollte",
+     "list": [
+      "Alle, die Blutverdünner oder MAO-Hemmer nehmen.",
+      "Menschen mit myeloischen Krebserkrankungen.",
+      "Alle mit einer aktiven Autoimmunerkrankung.",
+      "Alle, die Diabetesmedikamente, Lithium, Theophyllin oder Immunsuppressiva nehmen, außer nach ärztlicher Zustimmung.",
+      "Alle, die vor einer Operation stehen: zwei Wochen vorher absetzen."
+     ]
+    },
+    {
+     "h": "Müdigkeit, die nicht weggeht",
+     "p": [
+      "Müdigkeit über Wochen kann von Blutarmut, einem Schilddrüsenproblem oder etwas anderem kommen. Lass dich untersuchen, bevor du nach einem Ergänzungsmittel suchst."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Welcher Pilz gibt Energie?",
+     "Cordyceps ist der Pilz, der für Energie und Ausdauer steht."
+    ],
+    [
+     "Wann nehme ich Cordyceps?",
+     "Morgens auf nüchternen Magen."
+    ],
+    [
+     "Kann ich Cordyceps mit Kaffee nehmen?",
+     "Das ist verbreitet, kann aber zu stark anregen. Fang mit einer kleinen Menge an."
+    ]
+   ]
+  },
+  "antidepressants": {
+   "title": "Heilpilze und Antidepressiva: Was du meiden solltest",
+   "description": "Igelstachelbart mit Prozac, Cipralex und anderen Antidepressiva, Cordyceps mit MAO-Hemmern und was über die anderen Pilze bekannt ist. Mit Tabelle.",
+   "intro": "Kombiniere Igelstachelbart nicht mit Antidepressiva (SSRI, SNRI, Trizyklika oder MAO-Hemmer). Die Kombination ist gefährlich, und es gibt nur wenig Forschung dazu. Auch Cordyceps darf nicht mit MAO-Hemmern genommen werden. Setz nie ein Medikament ab, um einen Pilz zu nehmen.",
+   "sections": [
+    {
+     "h": "Was über jeden Pilz bekannt ist",
+     "table": "med:psych"
+    },
+    {
+     "h": "Was sind SSRI, SNRI, Trizyklika und MAO-Hemmer?",
+     "p": [
+      "Das sind vier Gruppen von Antidepressiva. Prozac und Cipralex zum Beispiel sind SSRI. Wenn du nicht weißt, zu welcher Gruppe dein Medikament gehört, frag in der Apotheke."
+     ]
+    },
+    {
+     "h": "Auch andere Ergänzungsmittel zählen",
+     "p": [
+      "Johanniskraut, 5-HTP und SAMe werden manchmal zusammen mit Pilzen in Stimmungsmischungen verkauft. Mit Antidepressiva können sie gefährlich sein. Lies deshalb die ganze Zutatenliste."
+     ]
+    },
+    {
+     "h": "Schon zusammen genommen?",
+     "p": [
+      "Sprich mit deiner Ärztin, deinem Arzt oder der Apotheke und sag, was du genommen hast und wie viel. Ungewöhnliche Unruhe, Zittern, Fieber, Herzrasen oder Verwirrtheit müssen sofort medizinisch behandelt werden."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Kann ich Igelstachelbart mit Prozac oder Cipralex nehmen?",
+     "Nein. Diese Seite stuft die Kombination als gefährlich ein, und es gibt nur wenig Forschung dazu."
+    ],
+    [
+     "Kann ein Heilpilz ein Antidepressivum ersetzen?",
+     "Nein. Ein Medikament plötzlich abzusetzen kann dir schaden. Ändere nichts ohne ärztliche Begleitung."
+    ],
+    [
+     "Was ist mit Reishi und Antidepressiva?",
+     "Zu dieser Kombination gibt es zu wenig Daten. Das heißt nicht, dass sie sicher ist. Hol dir also zuerst ärztlichen Rat."
+    ]
+   ]
+  },
+  "who-should-avoid": {
+   "title": "Wer sollte keine Heilpilze nehmen?",
+   "description": "Gegenanzeigen für Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella: Medikamente, Schwangerschaft, Operation, Nieren.",
+   "intro": "Heilpilze sind nicht für alle geeignet. Blutverdünner, Diabetesmedikamente, Antidepressiva, eine geplante Operation, Schwangerschaft und Nierenerkrankungen sind die wichtigsten Gründe, zu warten und ärztlichen Rat zu holen.",
+   "sections": [
+    {
+     "h": "Gegenanzeigen nach Pilz",
+     "table": "contra"
+    },
+    {
+     "h": "Regeln, die für alle gelten",
+     "list": [
+      "Nimm sie nicht, wenn du empfindlich auf Pilze reagierst.",
+      "Zwei Wochen vor einer Operation absetzen.",
+      "Hol dir zuerst ärztlichen Rat, wenn du schwanger bist, stillst oder eine Schwangerschaft planst.",
+      "Unter 18 nur mit ärztlichem Rat."
+     ]
+    },
+    {
+     "h": "Wann du sofort aufhören solltest",
+     "p": [
+      "Bei Ausschlag, Schwellungen, Atemnot oder ungewöhnlichen Blutungen: absetzen und medizinische Hilfe holen."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Kann ich in der Schwangerschaft Heilpilze nehmen?",
+     "Nicht ohne ärztlichen Rat. Bei allen sechs Pilzen rät diese Seite, vorher zu fragen, wenn du schwanger bist, stillst oder eine Schwangerschaft planst."
+    ],
+    [
+     "Welcher Pilz ist bei Nierenerkrankungen ungeeignet?",
+     "Chaga. Er enthält viele Oxalate und kann die Nieren überlasten."
+    ],
+    [
+     "Können Kinder Heilpilze nehmen?",
+     "Unter 18 nur nach ärztlicher Rücksprache."
+    ]
+   ]
+  },
+  "medicinal-mushrooms": {
+   "title": "Heilpilze: der komplette Ratgeber für Einsteiger",
+   "description": "Was Heilpilze sind, wie sich Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella unterscheiden und wer vorsichtig sein sollte.",
+   "intro": "Heilpilze (auch Vitalpilze genannt) werden in der traditionellen Medizin, vor allem in China und Japan, zur Unterstützung der Gesundheit verwendet. Die sechs bekanntesten sind Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella. Sie sind nicht psychedelisch, und jeder wird für etwas anderes genommen.",
+   "sections": [
+    {
+     "h": "Die sechs Pilze auf einen Blick",
+     "table": "overview"
+    },
+    {
+     "h": "Wie nimmt man Heilpilze ein?",
+     "p": [
+      "Üblich sind flüssiger Extrakt und Kapseln. Die meisten nimmt man morgens auf nüchternen Magen und wartet ein bis zwei Stunden mit dem Essen. Reishi ist die Ausnahme: Ihn nimmt man meist abends, etwa eine Stunde vor dem Schlafengehen.",
+      "Fang mit einem Pilz in niedriger Dosis an und beobachte, wie dein Körper reagiert, bevor du einen weiteren dazunimmst."
+     ]
+    },
+    {
+     "h": "Wer sollte vorsichtig sein?",
+     "list": [
+      "Alle, die Blutverdünner, Diabetes- oder Blutdruckmedikamente oder Immunsuppressiva nehmen.",
+      "Alle, die vor einer Operation stehen: zwei Wochen vorher absetzen.",
+      "Alle, die schwanger sind, stillen oder eine Schwangerschaft planen.",
+      "Kinder und Jugendliche unter 18.",
+      "Alle, die empfindlich auf Pilze reagieren.",
+      "Menschen mit Nierenerkrankungen: Chaga enthält viele Oxalate."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Sind Heilpilze psychedelisch?",
+     "Nein. Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella sind nicht psychoaktiv und lösen keine Halluzinationen aus."
+    ],
+    [
+     "Mit welchem Heilpilz soll ich anfangen?",
+     "Das hängt von deinem Ziel ab. Meist fängt man mit Reishi für Schlaf und Ruhe an, mit Igelstachelbart für Konzentration und Gedächtnis und mit Cordyceps für Energie."
+    ],
+    [
+     "Können Heilpilze Medikamente ersetzen?",
+     "Nein. Sie sind eine Ergänzung. Setz keine Behandlung ab und ändere nichts daran ohne ärztliche Rücksprache."
+    ]
+   ]
+  },
+  "which-mushroom": {
+   "title": "Welcher Heilpilz passt zu mir? Auswahl nach Ziel",
+   "description": "So wählst du einen Heilpilz danach aus, was du unterstützen willst: Schlaf, Konzentration, Energie, Immunsystem, Darm oder Haut, und was du vorher prüfst.",
+   "intro": "Wähle nach deinem Ziel: Reishi für Schlaf und Ruhe, Igelstachelbart für Konzentration und Gedächtnis, Cordyceps für Energie, Schmetterlingstramete für Immunsystem und Darm, Chaga für Antioxidantien und Tremella für die Haut.",
+   "sections": [
+    {
+     "h": "Für Schlaf und Ruhe: Reishi",
+     "link": "reishi",
+     "p": [
+      "Reishi gilt als der beruhigendste der sechs und wird abends genommen. Er ist weniger geeignet, wenn du Blutverdünner, Diabetes- oder Blutdruckmedikamente nimmst."
+     ]
+    },
+    {
+     "h": "Für Konzentration und Gedächtnis: Igelstachelbart",
+     "link": "lions_mane",
+     "p": [
+      "Der Igelstachelbart ist als „Gehirnpilz“ bekannt und wird morgens genommen. Wenn du Psychopharmaka nimmst, hol dir zuerst ärztlichen Rat."
+     ]
+    },
+    {
+     "h": "Für Energie und Ausdauer: Cordyceps",
+     "link": "cordyceps",
+     "p": [
+      "Cordyceps ist bei Sportlern und bei müden Menschen beliebt. Nimm ihn morgens. Bei aktiven Autoimmunerkrankungen ist er nicht geeignet."
+     ]
+    },
+    {
+     "h": "Für Immunsystem und Darm: Schmetterlingstramete",
+     "link": "turkey_tail",
+     "p": [
+      "Die Schmetterlingstramete wird genommen, um das Immunsystem und das Darmmikrobiom zu unterstützen. Wenn du Medikamente nimmst, die das Immunsystem unterdrücken, nimm sie nicht ohne ärztlichen Rat."
+     ]
+    },
+    {
+     "h": "Für Antioxidantien: Chaga",
+     "link": "chaga",
+     "p": [
+      "Chaga ist für seinen Gehalt an Antioxidantien bekannt. Er ist nicht geeignet für Menschen mit Nierenerkrankungen oder für alle, die Blutverdünner nehmen."
+     ]
+    },
+    {
+     "h": "Für die Haut: Tremella",
+     "link": "tremella",
+     "p": [
+      "Tremella, der „Schönheitspilz“, ist dafür bekannt, Wasser zu speichern, und unterstützt die Feuchtigkeit der Haut. Man nimmt ihn morgens oder abends."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Welcher Pilz ist gut für den Schlaf?",
+     "Reishi. Man nimmt ihn meist etwa eine Stunde vor dem Schlafengehen."
+    ],
+    [
+     "Welcher Pilz hilft bei der Konzentration?",
+     "Igelstachelbart. Man nimmt ihn meist morgens auf nüchternen Magen."
+    ],
+    [
+     "Welcher Pilz macht wach und fit?",
+     "Cordyceps. Man nimmt ihn meist morgens und nicht abends."
+    ],
+    [
+     "Kann ich mehrere Pilze zusammen nehmen?",
+     "Fang mit einem an und nimm den nächsten erst dazu, wenn dein Körper gut reagiert."
+    ]
+   ]
+  },
+  "dosage": {
+   "title": "Heilpilze richtig dosieren: wie viel und wann",
+   "description": "Dosierungstabelle für Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella als Kapseln und Extrakt, mit der passenden Tageszeit.",
+   "intro": "Die Tabelle zeigt die übliche Dosis für jeden Pilz, als Kapseln und als flüssigen Extrakt. Das sind allgemeine Bereiche. Fang niedrig an und passe die Menge daran an, wie dein Körper reagiert.",
+   "sections": [
+    {
+     "h": "Dosierungstabelle",
+     "table": "dosage"
+    },
+    {
+     "h": "Kapseln oder Extrakt?",
+     "p": [
+      "Kapseln sind praktisch und haben eine feste Dosis. Flüssiger Extrakt wird in Millilitern gemessen, so kannst du die Menge schrittweise ändern. Schau immer auch auf das Etikett, denn die Stärke ist je nach Hersteller verschieden."
+     ]
+    },
+    {
+     "h": "Einfache Regeln",
+     "list": [
+      "Fang mit der niedrigeren Dosis an.",
+      "Nimm immer nur einen Pilz neu dazu.",
+      "Warte ein bis zwei Stunden mit dem Essen.",
+      "Zwei Wochen vor einer Operation absetzen.",
+      "Wenn du ungewöhnlich reagierst, setz ab und hol dir ärztlichen Rat."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Wann nehme ich Reishi?",
+     "Abends, etwa eine Stunde vor dem Schlafengehen."
+    ],
+    [
+     "Wann nehme ich Igelstachelbart?",
+     "Morgens auf nüchternen Magen."
+    ],
+    [
+     "Wie lange vor einer Operation soll ich aufhören?",
+     "Zwei Wochen vorher. Sag auch dem Behandlungsteam Bescheid."
+    ]
+   ]
+  },
+  "drug-interactions": {
+   "title": "Heilpilze und Medikamente: Tabelle der Wechselwirkungen",
+   "description": "Welche Heilpilze du nicht mit Blutverdünnern, Diabetes- und Blutdruckmitteln, Immunsuppressiva, Krebsbehandlung und Psychopharmaka kombinieren solltest.",
+   "intro": "Am meisten Aufmerksamkeit brauchen Kombinationen mit Blutverdünnern, Diabetesmedikamenten und Immunsuppressiva. Wenn du so etwas nimmst, fang nicht mit einem Heilpilz an, bevor du ärztlichen Rat oder Rat in der Apotheke geholt hast.",
+   "sections": [
+    {
+     "h": "Tabelle nach Art des Medikaments",
+     "table": "matrix"
+    },
+    {
+     "h": "So liest du die Tabelle",
+     "p": [
+      "„Nicht kombinieren“ steht für ein hohes Risiko. „Vorsicht“ steht für eine Kombination, die Beratung und Kontrolle braucht. „Zu wenig Daten“ heißt nicht, dass die Kombination sicher ist, sondern nur, dass es keine bestätigten Informationen gibt."
+     ]
+    },
+    {
+     "h": "Die vollständige Liste für jeden Pilz",
+     "table": "interactionLinks"
+    }
+   ],
+   "faq": [
+    [
+     "Welche Pilze sind mit Blutverdünnern riskant?",
+     "Reishi, Igelstachelbart, Cordyceps und Chaga sind auf dieser Seite als Pilze markiert, die man nicht mit Gerinnungshemmern wie Warfarin kombinieren soll."
+    ],
+    [
+     "Kann ich Heilpilze mit Diabetesmedikamenten nehmen?",
+     "Nur mit ärztlicher Begleitung. Mehrere Pilze können den Blutzucker senken, und zusammen mit dem Medikament kann er zu stark fallen."
+    ],
+    [
+     "Was soll ich in der Arztpraxis sagen?",
+     "Welcher Pilz, welche Dosis und Form, und alle Medikamente und Ergänzungsmittel, die du nimmst."
+    ]
+   ]
+  },
+  "blood-thinners": {
+   "title": "Heilpilze und Blutverdünner: Was du nicht kombinierst",
+   "description": "Reishi, Igelstachelbart, Cordyceps und Chaga mit Warfarin, Aspirin oder Clopidogrel: das Risiko, was bekannt ist und was vor einer Operation zu tun ist.",
+   "intro": "Reishi, Igelstachelbart, Cordyceps und Chaga sollten nicht mit Blutverdünnern wie Warfarin, Aspirin oder Clopidogrel kombiniert werden. Sie können das Blutungsrisiko erhöhen.",
+   "sections": [
+    {
+     "h": "Was über jeden Pilz bekannt ist",
+     "table": "med:anticoagulants"
+    },
+    {
+     "h": "Und wenn du schon beides genommen hast?",
+     "p": [
+      "Setz dein Medikament nicht eigenmächtig ab. Lass den Pilz weg und sprich mit deiner Ärztin, deinem Arzt oder der Apotheke. Blutungen, die nicht aufhören, schwarzer Stuhl oder ein Schlag auf den Kopf sind ein Notfall."
+     ]
+    },
+    {
+     "h": "Vor einer Operation oder Zahnbehandlung",
+     "p": [
+      "Setz Heilpilze zwei Wochen vor einer Operation ab und informiere das Behandlungsteam. Sag auch in der Zahnarztpraxis Bescheid, bevor ein Zahn gezogen oder ein Implantat gesetzt wird."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Kann ich Reishi mit Aspirin nehmen?",
+     "Das ist nicht zu empfehlen. Reishi kann zusammen mit Thrombozytenhemmern wie Aspirin das Blutungsrisiko erhöhen."
+    ],
+    [
+     "Ist irgendein Pilz mit Warfarin sicher?",
+     "Ohne ärztlichen Rat kann man keinen Pilz mit Warfarin als sicher bezeichnen. Zu Schmetterlingstramete und Tremella gibt es einfach zu wenig Informationen."
+    ]
+   ]
+  },
+  "diabetes-medication": {
+   "title": "Heilpilze und Diabetesmedikamente: Worauf achten?",
+   "description": "Warum Reishi, Chaga, Cordyceps, Igelstachelbart und Schmetterlingstramete mit Insulin und Metformin Vorsicht brauchen, und woran du Unterzuckerung erkennst.",
+   "intro": "Mehrere Heilpilze können den Blutzucker senken. Zusammen mit Insulin, Metformin oder einem anderen Diabetesmittel kann er zu stark fallen. Chaga ist auf dieser Seite als „nicht kombinieren“ markiert, bei den anderen ist Vorsicht nötig.",
+   "sections": [
+    {
+     "h": "Was über jeden Pilz bekannt ist",
+     "table": "med:diabetes"
+    },
+    {
+     "h": "Anzeichen für Unterzuckerung",
+     "p": [
+      "Zittern, Schwitzen, plötzlicher Hunger, Herzrasen, Verwirrtheit oder Schwäche. Wenn das auftritt, miss deinen Blutzucker und halte dich an deinen ärztlichen Behandlungsplan. Bewusstlosigkeit ist ein Notfall."
+     ]
+    },
+    {
+     "h": "Bevor du anfängst",
+     "list": [
+      "Sprich mit deiner Arztpraxis oder deinem Diabetesteam.",
+      "Ändere die Dosis eines Medikaments nicht eigenmächtig.",
+      "Wenn die Ärztin oder der Arzt zustimmt, fang niedrig an und miss deinen Blutzucker öfter."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Behandeln Heilpilze Diabetes?",
+     "Nein. Sie ersetzen keine Diabetesbehandlung, und du solltest ihretwegen kein Medikament absetzen."
+    ],
+    [
+     "Kann ich Reishi mit Metformin nehmen?",
+     "Nur mit ärztlicher Zustimmung und wenn du deinen Blutzucker kontrollierst, denn die Kombination kann ihn zu stark senken."
+    ]
+   ]
+  },
+  "reishi-vs-lions-mane": {
+   "title": "Reishi oder Igelstachelbart: Was ist der Unterschied?",
+   "description": "Reishi und Igelstachelbart im Vergleich: wofür man sie nimmt, wann, Dosierung, Sicherheit und wie du dich entscheidest.",
+   "intro": "Reishi passt zu dir, wenn du Schlaf und Ruhe suchst, und wird abends genommen. Igelstachelbart passt, wenn es um Konzentration und Gedächtnis geht, und wird morgens genommen.",
+   "sections": [
+    {
+     "h": "Schneller Vergleich",
+     "table": "compare:reishi,lions_mane"
+    },
+    {
+     "h": "Wann Reishi passt",
+     "link": "reishi",
+     "p": [
+      "Wenn es vor allem um Stress, Einschlafen oder unruhigen Schlaf geht und du keine Blutverdünner, Blutdruck- oder Diabetesmedikamente nimmst."
+     ]
+    },
+    {
+     "h": "Wann Igelstachelbart passt",
+     "link": "lions_mane",
+     "p": [
+      "Wenn es dir um Konzentration, Gedächtnis oder geistige Klarheit am Tag geht und du keine Blutverdünner oder Psychopharmaka nimmst."
+     ]
+    },
+    {
+     "h": "Kann man beide kombinieren?",
+     "p": [
+      "Die Liste der Wechselwirkungen auf dieser Seite enthält keine Warnung vor der gemeinsamen Einnahme, aber beide können Blutgerinnung und Blutzucker beeinflussen. Fang mit einem an und nimm den anderen erst dazu, wenn du weißt, wie dein Körper reagiert."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Reishi oder Igelstachelbart bei Angst?",
+     "Reishi steht eher für Ruhe und Schlaf. Igelstachelbart wird auf dieser Seite bei leichter Angst erwähnt. Bei anhaltender Angst solltest du dir professionelle Hilfe holen."
+    ],
+    [
+     "Kann ich beide am selben Tag nehmen?",
+     "Meist nimmt man Igelstachelbart morgens und Reishi abends, nachdem man beide einzeln ausprobiert hat."
+    ]
+   ]
+  }
+ },
+ "about": {
+  "title": "Über Wise Fungi",
+  "description": "Wer hinter Wise Fungi steht, warum die Seite entstanden ist, was sie enthält und wie du die Informationen über Heilpilze liest.",
+  "intro": "Wise Fungi ist eine Informationsseite über Heilpilze. Sie soll dieses Wissen für alle zugänglich machen.",
+  "sections": [
+   {
+    "h": "Wer hinter der Seite steht",
+    "p": [
+     "Ich stehe hinter den Informationen auf dieser Seite. Ich habe mich ein Jahr lang mit Heilpilzen beschäftigt und eine Informationsseite gebaut, die allen offensteht."
+    ]
+   },
+   {
+    "h": "Was du hier findest",
+    "p": [
+     "Informationen zu sechs Pilzen: Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella. Zu jedem gibt es eine Seite über Anwendung, Dosierung und Gegenanzeigen und eine eigene Seite über die Kombination mit Medikamenten und Ergänzungsmitteln. Die Website gibt es in neun Sprachen."
+    ]
+   },
+   {
+    "h": "So liest du die Informationen",
+    "list": [
+     "„Nicht kombinieren“ steht für ein hohes Risiko.",
+     "„Vorsicht“ steht für eine Kombination, die Beratung und Kontrolle braucht.",
+     "„Zu wenig Daten“ heißt nicht, dass eine Kombination sicher ist."
+    ]
+   },
+   {
+    "h": "Was die Seite nicht macht",
+    "p": [
+     "Die Seite stellt keine Diagnosen, behandelt nicht und ersetzt weder Arztpraxis noch Apotheke. Setz kein Medikament ab und ändere nichts daran, weil du hier etwas gelesen hast."
+    ]
+   }
+  ]
+ }
+}

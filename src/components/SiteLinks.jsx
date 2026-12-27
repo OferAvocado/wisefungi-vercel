@@ -1,4 +1,4 @@
-import { ABOUT_LABEL, GUIDES, LANGS, LANG_LABELS, MUSHROOM_IDS, aboutPath, guidePath, homePath, mushroomPath, nameOf, ui } from '../seo/site';
+import { ABOUT_LABEL, GUIDES, LANGS, LANG_LABELS, MUSHROOM_IDS, aboutPath, guidePath, homePath, mushroomPath, nameOf, rememberLang, ui } from '../seo/site';
 
 const row = { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.4rem 1.1rem', maxWidth: '900px' };
 const link = { color: '#d1d5db', fontSize: '0.9rem', textDecoration: 'none', padding: '0.25rem 0' };
@@ -16,7 +16,7 @@ export default function SiteLinks({ lang }) {
       </div>
       <div style={row}>
         <a style={link} href={aboutPath(lang)}>{ABOUT_LABEL[lang]}</a>
-        {LANGS.map((l) => <a key={l} style={link} href={homePath(l)} hrefLang={l} lang={l}>{LANG_LABELS[l]}</a>)}
+        {LANGS.map((l) => <a key={l} style={link} href={homePath(l)} hrefLang={l} lang={l} onClick={() => rememberLang(l)}>{LANG_LABELS[l]}</a>)}
       </div>
     </nav>
   );

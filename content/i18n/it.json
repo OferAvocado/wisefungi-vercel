@@ -1,0 +1,637 @@
+{
+ "labels": {
+  "mushroom": "Fungo",
+  "latin": "Nome scientifico",
+  "known": "Conosciuto soprattutto per",
+  "when": "Quando si prende",
+  "caps": "Capsule",
+  "extract": "Estratto",
+  "status": "Rischio",
+  "substance": "Farmaco o sostanza",
+  "why": "Perché",
+  "faq": "Domande frequenti",
+  "updated": "Aggiornato",
+  "more": "Altre guide",
+  "mushrooms": "I funghi",
+  "disclaimer": "Informazioni solo educative. Non sostituiscono il parere medico. Se prendi farmaci, sei incinta o hai una malattia cronica, parla con un medico o un farmacista prima di iniziare.",
+  "do_not_combine": "Non combinare",
+  "use_caution": "Attenzione",
+  "ask": "Solo con il medico",
+  "potential_synergy": "Combinazione possibile",
+  "insufficient": "Dati insufficienti",
+  "none": "Non in elenco",
+  "noDataWhy": "Non ci sono informazioni confermate su questa combinazione. Questo non vuol dire che sia sicura.",
+  "medication": "Tipo di farmaco",
+  "seeAll": "Tutte le interazioni:",
+  "evening": "In breve"
+ },
+ "knownFor": {
+  "reishi": "Sonno, calma ed equilibrio",
+  "lions_mane": "Memoria, concentrazione e nervi",
+  "cordyceps": "Energia, resistenza e respiro",
+  "chaga": "Antiossidanti e cura della pelle",
+  "turkey_tail": "Difese immunitarie e intestino",
+  "tremella": "Idratazione della pelle e articolazioni"
+ },
+ "meds": {
+  "anticoagulants": "Anticoagulanti",
+  "diabetes": "Farmaci per il diabete",
+  "pressure": "Farmaci per la pressione",
+  "immuno": "Immunosoppressori",
+  "chemo": "Cure per il cancro",
+  "psych": "Antidepressivi e psicofarmaci"
+ },
+ "when": {
+  "reishi": "La sera, circa un'ora prima di dormire",
+  "lions_mane": "Al mattino, a stomaco vuoto",
+  "cordyceps": "Al mattino, a stomaco vuoto",
+  "chaga": "Al mattino, a stomaco vuoto",
+  "turkey_tail": "Al mattino, a stomaco vuoto",
+  "tremella": "Al mattino o alla sera"
+ },
+ "guides": {
+  "mushrooms-for-sleep": {
+   "title": "Funghi per dormire: dose e orario del Reishi",
+   "description": "Quale fungo medicinale si usa per dormire, perché il Reishi, quanto prenderne, a che ora, con cosa non combinarlo e quando sentire il medico.",
+   "intro": "Il Reishi è il fungo medicinale più legato al sonno. È noto per le sue proprietà calmanti e si prende la sera, circa un'ora prima di dormire.",
+   "sections": [
+    {
+     "h": "Perché il Reishi?",
+     "link": "reishi",
+     "p": [
+      "Il Reishi si usa nella medicina tradizionale cinese da più di 2.000 anni, soprattutto per calma, sonno ed equilibrio. Gli altri funghi del sito hanno altri scopi, e quasi tutti si prendono al mattino."
+     ]
+    },
+    {
+     "h": "Come prendere il Reishi per dormire",
+     "list": [
+      "Capsule: 500–1500 mg al giorno. Estratto: 1–3 ml al giorno.",
+      "La sera, circa un'ora prima di dormire.",
+      "Dopo, non mangiare per una o due ore.",
+      "Parti dalla dose bassa e osserva come reagisce il tuo corpo."
+     ]
+    },
+    {
+     "h": "Combinazioni comuni e quelle che richiedono attenzione",
+     "p": [
+      "Alcuni combinano il Reishi con magnesio, L-teanina o glicina. Sono combinazioni popolari, ma non è dimostrato che funzionino meglio.",
+      "Attenzione a kava, ashwagandha, 5-HTP, L-triptofano e iperico (erba di San Giovanni)."
+     ]
+    },
+    {
+     "h": "Chi non deve prendere il Reishi per dormire",
+     "list": [
+      "Chi prende anticoagulanti o antiaggreganti, compresi aspirina e clopidogrel.",
+      "Chi deve operarsi: smettere due settimane prima.",
+      "Chi prende farmaci per la pressione, per il diabete o immunosoppressori, a meno che il medico non sia d'accordo.",
+      "Chi è incinta o allatta e i minori di 18 anni, senza parere medico."
+     ]
+    },
+    {
+     "h": "Quando andare dal medico",
+     "p": [
+      "Insonnia che dura settimane, russamento con pause nel respiro o forte stanchezza durante il giorno vanno controllati. Un fungo non sostituisce una visita."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Qual è il fungo migliore per dormire?",
+     "Il Reishi. È il fungo legato alla calma e al sonno, e si prende la sera."
+    ],
+    [
+     "Quanto tempo prima di dormire si prende il Reishi?",
+     "Circa un'ora prima."
+    ],
+    [
+     "Posso prendere il Reishi con i sonniferi?",
+     "Solo se un medico o un farmacista è d'accordo. Non abbiamo informazioni confermate che questa combinazione sia sicura."
+    ]
+   ]
+  },
+  "mushrooms-for-focus": {
+   "title": "Concentrazione e memoria: la Criniera di leone",
+   "description": "Perché la Criniera di leone è detta il fungo del cervello, quanta prenderne e quando, con quali farmaci non combinarla e chi deve sentire prima il medico.",
+   "intro": "La Criniera di leone (Hericium, Lion's Mane) è il fungo più noto per concentrazione e memoria. Si prende al mattino. Se prendi antidepressivi o anticoagulanti, non combinarla con questi farmaci.",
+   "sections": [
+    {
+     "h": "Perché la Criniera di leone?",
+     "link": "lions_mane",
+     "p": [
+      "La Criniera di leone è nota come \"fungo del cervello\" e si usa per sostenere memoria, concentrazione e lucidità mentale."
+     ]
+    },
+    {
+     "h": "Come si prende",
+     "list": [
+      "Capsule: 500–1500 mg al giorno. Estratto: 1–3 ml al giorno.",
+      "Al mattino, a stomaco vuoto.",
+      "Dopo, non mangiare per una o due ore.",
+      "Parti dalla dose bassa."
+     ]
+    },
+    {
+     "h": "Con cosa non combinarla",
+     "list": [
+      "Antidepressivi SSRI, SNRI, triciclici e IMAO: combinazione pericolosa, con poche ricerche disponibili.",
+      "Anticoagulanti: il fungo potrebbe rallentare la coagulazione del sangue.",
+      "Farmaci per il diabete: attenzione, la glicemia può scendere.",
+      "Ginkgo e ginseng: combinazioni comuni per la concentrazione, ma aumentano il rischio di sanguinamento o di sbalzi della glicemia."
+     ]
+    },
+    {
+     "h": "Chi deve sentire prima il medico",
+     "p": [
+      "Chi prende psicofarmaci o ha avuto un grave disturbo psichico, chi è incinta o allatta, e i minori di 18 anni. Smettere due settimane prima di un intervento.",
+      "Una perdita di memoria che peggiora o che pesa sulla vita quotidiana va controllata dal medico."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Quale fungo aiuta la concentrazione?",
+     "La Criniera di leone è il fungo legato a concentrazione e memoria."
+    ],
+    [
+     "Quando si prende la Criniera di leone?",
+     "Al mattino, a stomaco vuoto."
+    ],
+    [
+     "Posso prendere la Criniera di leone con il Prozac?",
+     "No. Il Prozac è un SSRI, e questo sito considera la combinazione pericolosa. Non sospendere il farmaco senza il tuo medico."
+    ]
+   ]
+  },
+  "mushrooms-for-energy": {
+   "title": "Funghi per energia e sport: Cordyceps",
+   "description": "Perché il Cordyceps è detto il fungo dell'energia, quanto prenderne e quando, cosa sapere su caffè e allenamento e chi non deve prenderlo.",
+   "intro": "Il Cordyceps è il fungo più noto per energia e resistenza. Si prende al mattino a stomaco vuoto. Non è adatto a chi prende anticoagulanti o IMAO.",
+   "sections": [
+    {
+     "h": "Perché il Cordyceps?",
+     "link": "cordyceps",
+     "p": [
+      "Il Cordyceps è noto come \"fungo dell'energia\". Si usa per la vitalità, la resistenza nello sport e il sostegno del respiro."
+     ]
+    },
+    {
+     "h": "Come si prende",
+     "list": [
+      "Capsule: 500–1500 mg al giorno. Estratto: 1–3 ml al giorno.",
+      "Al mattino, a stomaco vuoto.",
+      "Dopo, non mangiare per una o due ore.",
+      "Parti dalla dose bassa."
+     ]
+    },
+    {
+     "h": "Caffè, creatina e integratori per lo sport",
+     "p": [
+      "Combinarlo con la caffeina è comune, ma per alcuni è troppo stimolante. Prima prova ciascuno da solo.",
+      "Alcuni combinano il Cordyceps con creatina, rodiola o CoQ10. Sono combinazioni popolari, ma non è dimostrato che funzionino meglio."
+     ]
+    },
+    {
+     "h": "Chi non deve prenderlo",
+     "list": [
+      "Chi prende anticoagulanti o IMAO.",
+      "Chi ha un tumore mieloide.",
+      "Chi ha una malattia autoimmune attiva.",
+      "Chi prende farmaci per il diabete, litio, teofillina o immunosoppressori, a meno che il medico non sia d'accordo.",
+      "Chi deve operarsi: smettere due settimane prima."
+     ]
+    },
+    {
+     "h": "Una stanchezza che non passa",
+     "p": [
+      "Una stanchezza che dura settimane può dipendere da anemia, da un problema alla tiroide o da altro. Fai un controllo prima di cercare un integratore."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Quale fungo dà energia?",
+     "Il Cordyceps è il fungo legato a energia e resistenza."
+    ],
+    [
+     "Quando si prende il Cordyceps?",
+     "Al mattino, a stomaco vuoto."
+    ],
+    [
+     "Posso prendere il Cordyceps con il caffè?",
+     "È una combinazione comune, ma può stimolare troppo. Inizia con una piccola quantità."
+    ]
+   ]
+  },
+  "antidepressants": {
+   "title": "Funghi medicinali e antidepressivi: cosa evitare",
+   "description": "Criniera di leone con Prozac, Cipralex e altri antidepressivi, Cordyceps con gli IMAO e cosa si sa degli altri funghi. Con tabella dei sei funghi.",
+   "intro": "Non combinare la Criniera di leone con antidepressivi SSRI, SNRI, triciclici o IMAO. La combinazione è pericolosa e le ricerche sono poche. Anche il Cordyceps non va preso con gli IMAO. Non sospendere mai un farmaco per prendere un fungo.",
+   "sections": [
+    {
+     "h": "Cosa si sa di ogni fungo",
+     "table": "med:psych"
+    },
+    {
+     "h": "Cosa sono SSRI, SNRI, triciclici e IMAO?",
+     "p": [
+      "Sono quattro gruppi di antidepressivi. Prozac e Cipralex, per esempio, sono SSRI. Se non sai a quale gruppo appartiene il tuo farmaco, chiedi al farmacista."
+     ]
+    },
+    {
+     "h": "Contano anche gli altri integratori",
+     "p": [
+      "Iperico, 5-HTP e SAMe a volte si vendono insieme ai funghi in miscele per l'umore. Con gli antidepressivi possono essere pericolosi: leggi tutta la lista degli ingredienti."
+     ]
+    },
+    {
+     "h": "Li hai già presi insieme?",
+     "p": [
+      "Parla con il medico o il farmacista e spiega cosa hai preso e quanto. Agitazione insolita, tremori, febbre, battito accelerato o confusione richiedono cure mediche immediate."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Posso prendere la Criniera di leone con Prozac o Cipralex?",
+     "No. Questo sito considera la combinazione pericolosa, e le ricerche sono poche."
+    ],
+    [
+     "Un fungo medicinale può sostituire un antidepressivo?",
+     "No. Sospendere un farmaco di colpo può farti male. Cambia qualcosa solo insieme al medico."
+    ],
+    [
+     "E il Reishi con gli antidepressivi?",
+     "Non ci sono abbastanza dati su questa combinazione. Questo non vuol dire che sia sicura, quindi chiedi prima al medico."
+    ]
+   ]
+  },
+  "who-should-avoid": {
+   "title": "Chi non deve prendere i funghi medicinali?",
+   "description": "Controindicazioni di Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella: farmaci, gravidanza, interventi, reni e autoimmunità.",
+   "intro": "I funghi medicinali non sono per tutti. Anticoagulanti, farmaci per il diabete, antidepressivi, un intervento in programma, gravidanza e malattie renali sono i motivi principali per fermarsi e sentire il medico.",
+   "sections": [
+    {
+     "h": "Controindicazioni di ogni fungo",
+     "table": "contra"
+    },
+    {
+     "h": "Regole valide per tutti",
+     "list": [
+      "Non prenderli se sei sensibile ai funghi.",
+      "Smetti due settimane prima di un intervento.",
+      "Chiedi prima al medico se sei incinta, allatti o stai programmando una gravidanza.",
+      "Sotto i 18 anni, solo con parere medico."
+     ]
+    },
+    {
+     "h": "Quando smettere subito",
+     "p": [
+      "Sfogo cutaneo, gonfiore, difficoltà a respirare o sanguinamento insolito: smetti e cerca assistenza medica."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Posso prendere funghi medicinali in gravidanza?",
+     "Non senza il medico. Per tutti e sei i funghi, questo sito consiglia di chiedere prima se sei incinta, allatti o stai programmando una gravidanza."
+    ],
+    [
+     "Quale fungo non è adatto a chi ha una malattia renale?",
+     "Il Chaga. È ricco di ossalati e può sovraccaricare i reni."
+    ],
+    [
+     "I bambini possono prendere funghi medicinali?",
+     "Sotto i 18 anni, solo dopo averne parlato con il medico."
+    ]
+   ]
+  },
+  "medicinal-mushrooms": {
+   "title": "Funghi medicinali: guida completa per chi inizia",
+   "description": "Cosa sono i funghi medicinali, in cosa differiscono Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella e chi deve fare attenzione.",
+   "intro": "I funghi medicinali si usano nella medicina tradizionale, soprattutto in Cina e in Giappone, per sostenere la salute. I sei più comuni sono Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella. Non sono psichedelici, e ognuno ha un uso diverso.",
+   "sections": [
+    {
+     "h": "I sei funghi in un colpo d'occhio",
+     "table": "overview"
+    },
+    {
+     "h": "Come si prendono i funghi medicinali?",
+     "p": [
+      "Le forme comuni sono estratto liquido e capsule. Quasi tutti si prendono al mattino a stomaco vuoto, aspettando una o due ore prima di mangiare. Il Reishi fa eccezione: di solito si prende la sera, circa un'ora prima di dormire.",
+      "Inizia con un solo fungo a dose bassa e osserva come reagisce il tuo corpo prima di aggiungerne un altro."
+     ]
+    },
+    {
+     "h": "Chi deve fare attenzione?",
+     "list": [
+      "Chi prende anticoagulanti, farmaci per il diabete o la pressione, o immunosoppressori.",
+      "Chi deve operarsi: smettere due settimane prima.",
+      "Chi è incinta, allatta o sta programmando una gravidanza.",
+      "I minori di 18 anni.",
+      "Chi è sensibile ai funghi.",
+      "Chi ha una malattia renale: il Chaga è ricco di ossalati."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "I funghi medicinali sono psichedelici?",
+     "No. Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella non sono psicoattivi e non causano allucinazioni."
+    ],
+    [
+     "Da quale fungo medicinale iniziare?",
+     "Dipende dal tuo obiettivo. Di solito si inizia con il Reishi per sonno e calma, la Criniera di leone per concentrazione e memoria, e il Cordyceps per l'energia."
+    ],
+    [
+     "I funghi medicinali possono sostituire i farmaci?",
+     "No. Sono un complemento. Non sospendere e non cambiare una cura senza il tuo medico."
+    ]
+   ]
+  },
+  "which-mushroom": {
+   "title": "Quale fungo medicinale scegliere in base all'obiettivo",
+   "description": "Come scegliere un fungo medicinale in base a cosa vuoi sostenere: sonno, concentrazione, energia, difese, intestino o pelle, e cosa controllare prima.",
+   "intro": "Scegli in base all'obiettivo: Reishi per sonno e calma, Criniera di leone per concentrazione e memoria, Cordyceps per l'energia, Coda di tacchino per difese e intestino, Chaga per gli antiossidanti e Tremella per la pelle.",
+   "sections": [
+    {
+     "h": "Per sonno e calma: Reishi",
+     "link": "reishi",
+     "p": [
+      "Il Reishi è considerato il più calmante dei sei e si prende la sera. È meno adatto se prendi anticoagulanti o farmaci per il diabete o la pressione."
+     ]
+    },
+    {
+     "h": "Per concentrazione e memoria: Criniera di leone",
+     "link": "lions_mane",
+     "p": [
+      "La Criniera di leone è nota come \"fungo del cervello\" e si prende al mattino. Se prendi psicofarmaci, chiedi prima al medico."
+     ]
+    },
+    {
+     "h": "Per energia e resistenza: Cordyceps",
+     "link": "cordyceps",
+     "p": [
+      "Il Cordyceps piace a chi si allena e a chi si sente stanco. Prendilo al mattino. Non è adatto a chi ha una malattia autoimmune attiva."
+     ]
+    },
+    {
+     "h": "Per difese e intestino: Coda di tacchino",
+     "link": "turkey_tail",
+     "p": [
+      "La Coda di tacchino si usa per sostenere il sistema immunitario e il microbiota intestinale. Se prendi farmaci che abbassano le difese, non prenderla senza il medico."
+     ]
+    },
+    {
+     "h": "Per gli antiossidanti: Chaga",
+     "link": "chaga",
+     "p": [
+      "Il Chaga è noto per il contenuto di antiossidanti. Non è adatto a chi ha una malattia renale o prende anticoagulanti."
+     ]
+    },
+    {
+     "h": "Per la pelle: Tremella",
+     "link": "tremella",
+     "p": [
+      "La Tremella, il \"fungo della bellezza\", è nota per trattenere l'acqua e si usa per sostenere l'idratazione della pelle. Si prende al mattino o alla sera."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Quale fungo va bene per il sonno?",
+     "Il Reishi. Di solito si prende circa un'ora prima di dormire."
+    ],
+    [
+     "Quale fungo aiuta la concentrazione?",
+     "La Criniera di leone. Di solito si prende al mattino a stomaco vuoto."
+    ],
+    [
+     "Quale fungo dà la carica?",
+     "Il Cordyceps. Di solito si prende al mattino e non alla sera."
+    ],
+    [
+     "Posso prendere più funghi insieme?",
+     "Inizia con uno e aggiungine un altro solo dopo aver visto che il corpo reagisce bene."
+    ]
+   ]
+  },
+  "dosage": {
+   "title": "Dosi dei funghi medicinali: quanto e quando",
+   "description": "Tabella delle dosi di Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella in capsule ed estratto, con il momento giusto per ognuno.",
+   "intro": "La tabella riporta la dose abituale di ogni fungo, in capsule e in estratto liquido. Sono intervalli generali. Parti dal basso e regolati in base a come reagisce il tuo corpo.",
+   "sections": [
+    {
+     "h": "Tabella delle dosi",
+     "table": "dosage"
+    },
+    {
+     "h": "Capsule o estratto?",
+     "p": [
+      "Le capsule sono comode e hanno una dose fissa. L'estratto liquido si misura in millilitri, quindi è facile cambiare la quantità poco alla volta. Leggi sempre anche l'etichetta, perché la concentrazione cambia da un produttore all'altro."
+     ]
+    },
+    {
+     "h": "Regole semplici",
+     "list": [
+      "Inizia con la dose più bassa.",
+      "Aggiungi un fungo alla volta.",
+      "Aspetta una o due ore prima di mangiare.",
+      "Smetti due settimane prima di un intervento.",
+      "Smetti e chiedi al medico se noti una reazione insolita."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Quando si prende il Reishi?",
+     "La sera, circa un'ora prima di dormire."
+    ],
+    [
+     "Quando si prende la Criniera di leone?",
+     "Al mattino, a stomaco vuoto."
+    ],
+    [
+     "Quanto tempo prima di un intervento devo smettere?",
+     "Due settimane prima, e avvisa l'équipe medica."
+    ]
+   ]
+  },
+  "drug-interactions": {
+   "title": "Funghi medicinali e farmaci: tabella delle interazioni",
+   "description": "Quali funghi medicinali non combinare con anticoagulanti, farmaci per diabete e pressione, immunosoppressori, cure per il cancro e psicofarmaci.",
+   "intro": "Le combinazioni che richiedono più attenzione sono con anticoagulanti, farmaci per il diabete e immunosoppressori. Se ne prendi uno, non iniziare un fungo medicinale prima di averne parlato con un medico o un farmacista.",
+   "sections": [
+    {
+     "h": "Tabella per tipo di farmaco",
+     "table": "matrix"
+    },
+    {
+     "h": "Come leggere la tabella",
+     "p": [
+      "\"Non combinare\" indica un rischio alto. \"Attenzione\" indica una combinazione che richiede un parere e un controllo. \"Dati insufficienti\" non vuol dire che la combinazione sia sicura, solo che non ci sono informazioni confermate."
+     ]
+    },
+    {
+     "h": "L'elenco completo per ogni fungo",
+     "table": "interactionLinks"
+    }
+   ],
+   "faq": [
+    [
+     "Quali funghi sono rischiosi con gli anticoagulanti?",
+     "Reishi, Criniera di leone, Cordyceps e Chaga sono indicati su questo sito come combinazioni da evitare con anticoagulanti come il warfarin."
+    ],
+    [
+     "Posso prendere funghi medicinali con i farmaci per il diabete?",
+     "Solo con il medico. Diversi funghi possono abbassare la glicemia e, insieme al farmaco, può scendere troppo."
+    ],
+    [
+     "Cosa devo dire al medico?",
+     "Quale fungo, la dose e la forma, e tutti i farmaci e gli integratori che prendi."
+    ]
+   ]
+  },
+  "blood-thinners": {
+   "title": "Funghi e anticoagulanti: cosa non combinare",
+   "description": "Reishi, Criniera di leone, Cordyceps e Chaga con warfarin, aspirina o clopidogrel: il rischio, cosa si sa di ognuno e cosa fare prima di un intervento.",
+   "intro": "Reishi, Criniera di leone, Cordyceps e Chaga non vanno combinati con farmaci che fluidificano il sangue, come warfarin, aspirina o clopidogrel. Possono aumentare il rischio di sanguinamento.",
+   "sections": [
+    {
+     "h": "Cosa si sa di ogni fungo",
+     "table": "med:anticoagulants"
+    },
+    {
+     "h": "E se li hai già presi insieme?",
+     "p": [
+      "Non sospendere il farmaco da solo. Smetti di prendere il fungo e parla con il medico o il farmacista. Un sanguinamento che non si ferma, feci nere o un colpo alla testa richiedono cure urgenti."
+     ]
+    },
+    {
+     "h": "Prima di un intervento o del dentista",
+     "p": [
+      "Smetti di prendere i funghi medicinali due settimane prima di un intervento e avvisa l'équipe medica. Avvisa anche il dentista prima di un'estrazione o di un impianto."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Posso prendere il Reishi con l'aspirina?",
+     "Non è consigliato. Il Reishi può aumentare il rischio di sanguinamento insieme agli antiaggreganti come l'aspirina."
+    ],
+    [
+     "C'è un fungo sicuro con il warfarin?",
+     "Senza un medico, nessun fungo si può definire sicuro con il warfarin. Su Coda di tacchino e Tremella mancano semplicemente informazioni sufficienti."
+    ]
+   ]
+  },
+  "diabetes-medication": {
+   "title": "Funghi e farmaci per il diabete: a cosa fare attenzione",
+   "description": "Perché Reishi, Chaga, Cordyceps, Criniera di leone e Coda di tacchino richiedono attenzione con insulina e metformina, e i segnali di glicemia bassa.",
+   "intro": "Diversi funghi medicinali possono abbassare la glicemia. Insieme a insulina, metformina o un altro farmaco per il diabete, può scendere troppo. Il Chaga è indicato su questo sito come combinazione da evitare, gli altri richiedono attenzione.",
+   "sections": [
+    {
+     "h": "Cosa si sa di ogni fungo",
+     "table": "med:diabetes"
+    },
+    {
+     "h": "I segnali di glicemia bassa",
+     "p": [
+      "Tremori, sudore, fame improvvisa, battito accelerato, confusione o debolezza. Se compaiono, misura la glicemia e segui il piano che ti ha dato il medico. La perdita di coscienza è un'emergenza."
+     ]
+    },
+    {
+     "h": "Prima di iniziare",
+     "list": [
+      "Parla con il medico o con il centro che segue il tuo diabete.",
+      "Non cambiare da solo la dose di un farmaco.",
+      "Se il medico è d'accordo, inizia con poco e misura la glicemia più spesso."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "I funghi medicinali curano il diabete?",
+     "No. Non sostituiscono la cura del diabete, e non devi sospendere i farmaci per prenderli."
+    ],
+    [
+     "Posso prendere il Reishi con la metformina?",
+     "Solo se il medico è d'accordo e controlli la glicemia, perché la combinazione può abbassarla troppo."
+    ]
+   ]
+  },
+  "reishi-vs-lions-mane": {
+   "title": "Reishi o Criniera di leone: qual è la differenza?",
+   "description": "Reishi e Criniera di leone a confronto: a cosa servono, quando si prendono, dosi, sicurezza e come scegliere tra i due.",
+   "intro": "Il Reishi è adatto a chi cerca sonno e calma, e si prende la sera. La Criniera di leone è adatta a chi cerca concentrazione e memoria, e si prende al mattino.",
+   "sections": [
+    {
+     "h": "Confronto rapido",
+     "table": "compare:reishi,lions_mane"
+    },
+    {
+     "h": "Quando scegliere il Reishi",
+     "link": "reishi",
+     "p": [
+      "Quando il problema principale è lo stress, la fatica ad addormentarsi o un sonno agitato, e non prendi anticoagulanti né farmaci per la pressione o il diabete."
+     ]
+    },
+    {
+     "h": "Quando scegliere la Criniera di leone",
+     "link": "lions_mane",
+     "p": [
+      "Quando l'obiettivo è concentrazione, memoria o lucidità durante il giorno, e non prendi anticoagulanti né psicofarmaci."
+     ]
+    },
+    {
+     "h": "Si possono combinare?",
+     "p": [
+      "L'elenco delle interazioni di questo sito non contiene un'avvertenza contro l'uso dei due insieme, ma entrambi possono influire sulla coagulazione e sulla glicemia. Inizia con uno e aggiungi l'altro solo dopo aver visto come reagisce il tuo corpo."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Reishi o Criniera di leone per l'ansia?",
+     "Il Reishi è più legato a calma e sonno. La Criniera di leone è citata su questo sito per l'ansia lieve. Se l'ansia continua, rivolgiti a un professionista."
+    ],
+    [
+     "Posso prenderli tutti e due lo stesso giorno?",
+     "Di solito si prende la Criniera di leone al mattino e il Reishi alla sera, dopo averli provati separatamente."
+    ]
+   ]
+  }
+ },
+ "about": {
+  "title": "Informazioni su Wise Fungi",
+  "description": "Chi c'è dietro Wise Fungi, perché è nato il sito, cosa contiene e come leggere le sue informazioni sui funghi medicinali.",
+  "intro": "Wise Fungi è un sito di informazione sui funghi medicinali, creato per rendere queste informazioni accessibili a tutti.",
+  "sections": [
+   {
+    "h": "Chi c'è dietro il sito",
+    "p": [
+     "Rispondo io delle informazioni di questo sito. Ho studiato i funghi medicinali per un anno e ho creato un sito di informazione aperto a tutti."
+    ]
+   },
+   {
+    "h": "Cosa trovi qui",
+    "p": [
+     "Informazioni su sei funghi: Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella. Ognuno ha una pagina su usi, dosi e controindicazioni, e una pagina a parte sulla combinazione con farmaci e integratori. Il sito è disponibile in nove lingue."
+    ]
+   },
+   {
+    "h": "Come leggere le informazioni",
+    "list": [
+     "\"Non combinare\" indica un rischio alto.",
+     "\"Attenzione\" indica una combinazione che richiede un parere e un controllo.",
+     "\"Dati insufficienti\" non vuol dire che una combinazione sia sicura."
+    ]
+   },
+   {
+    "h": "Cosa non fa il sito",
+    "p": [
+     "Il sito non fa diagnosi, non cura e non sostituisce il medico o il farmacista. Non sospendere e non cambiare un farmaco per qualcosa che hai letto qui."
+    ]
+   }
+  ]
+ }
+}

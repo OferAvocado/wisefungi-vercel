@@ -1,0 +1,637 @@
+{
+ "labels": {
+  "mushroom": "Cogumelo",
+  "latin": "Nome científico",
+  "known": "Mais conhecido por",
+  "when": "Quando tomar",
+  "caps": "Cápsulas",
+  "extract": "Extrato",
+  "status": "Risco",
+  "substance": "Remédio ou substância",
+  "why": "Por quê",
+  "faq": "Perguntas frequentes",
+  "updated": "Atualizado",
+  "more": "Mais guias",
+  "mushrooms": "Os cogumelos",
+  "disclaimer": "Informação apenas educativa. Não substitui a orientação médica. Se você toma remédios, está grávida ou tem uma doença crônica, fale com um médico ou farmacêutico antes de começar.",
+  "do_not_combine": "Não combinar",
+  "use_caution": "Cuidado",
+  "ask": "Só com um médico",
+  "potential_synergy": "Combinação possível",
+  "insufficient": "Dados insuficientes",
+  "none": "Não listado",
+  "noDataWhy": "Não há informação confirmada sobre essa combinação. Isso não quer dizer que ela seja segura.",
+  "medication": "Tipo de remédio",
+  "seeAll": "Todas as interações:",
+  "evening": "Em resumo"
+ },
+ "knownFor": {
+  "reishi": "Sono, calma e equilíbrio",
+  "lions_mane": "Memória, foco e nervos",
+  "cordyceps": "Energia, resistência e respiração",
+  "chaga": "Antioxidantes e cuidado da pele",
+  "turkey_tail": "Imunidade e intestino",
+  "tremella": "Hidratação da pele e articulações"
+ },
+ "meds": {
+  "anticoagulants": "Anticoagulantes",
+  "diabetes": "Remédios para diabetes",
+  "pressure": "Remédios para pressão",
+  "immuno": "Imunossupressores",
+  "chemo": "Tratamento do câncer",
+  "psych": "Antidepressivos e remédios psiquiátricos"
+ },
+ "when": {
+  "reishi": "À noite, cerca de uma hora antes de dormir",
+  "lions_mane": "De manhã, em jejum",
+  "cordyceps": "De manhã, em jejum",
+  "chaga": "De manhã, em jejum",
+  "turkey_tail": "De manhã, em jejum",
+  "tremella": "De manhã ou à noite"
+ },
+ "guides": {
+  "mushrooms-for-sleep": {
+   "title": "Cogumelos para dormir: dose e horário do Reishi",
+   "description": "Qual cogumelo medicinal é usado para dormir, por que o Reishi, quanto tomar, a que horas, com o que não combinar e quando procurar um médico.",
+   "intro": "O Reishi é o cogumelo medicinal mais associado ao sono. É conhecido por suas propriedades calmantes e se toma à noite, cerca de uma hora antes de dormir.",
+   "sections": [
+    {
+     "h": "Por que o Reishi?",
+     "link": "reishi",
+     "p": [
+      "O Reishi é usado na medicina tradicional chinesa há mais de 2.000 anos, principalmente para calma, sono e equilíbrio. Os outros cogumelos do site têm outros objetivos, e a maioria se toma de manhã."
+     ]
+    },
+    {
+     "h": "Como tomar Reishi para dormir",
+     "list": [
+      "Cápsulas: 500–1500 mg por dia. Extrato: 1–3 ml por dia.",
+      "À noite, cerca de uma hora antes de dormir.",
+      "Não coma por uma ou duas horas depois.",
+      "Comece pela dose mais baixa e veja como seu corpo reage."
+     ]
+    },
+    {
+     "h": "Combinações comuns e as que pedem cuidado",
+     "p": [
+      "Algumas pessoas combinam o Reishi com magnésio, L-teanina ou glicina. São combinações populares, mas não há prova de que funcionem melhor.",
+      "Cuidado com kava, ashwagandha, 5-HTP, L-triptofano e erva-de-são-joão."
+     ]
+    },
+    {
+     "h": "Quem não deve tomar Reishi para dormir",
+     "list": [
+      "Quem toma anticoagulantes, inclusive aspirina ou clopidogrel.",
+      "Quem vai fazer cirurgia: pare duas semanas antes.",
+      "Quem toma remédio para pressão, diabetes ou imunossupressor, a não ser que o médico aprove.",
+      "Grávidas, mulheres que amamentam e menores de 18 anos, sem orientação médica."
+     ]
+    },
+    {
+     "h": "Quando procurar um médico",
+     "p": [
+      "Insônia que dura semanas, ronco com pausas na respiração ou muito cansaço durante o dia precisam de avaliação médica. Um cogumelo não substitui isso."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Qual é o melhor cogumelo para dormir?",
+     "O Reishi. É o cogumelo associado à calma e ao sono, e se toma à noite."
+    ],
+    [
+     "Quanto tempo antes de dormir devo tomar Reishi?",
+     "Cerca de uma hora antes."
+    ],
+    [
+     "Posso tomar Reishi com remédio para dormir?",
+     "Só se um médico ou farmacêutico aprovar. Não temos informação confirmada de que essa combinação seja segura."
+    ]
+   ]
+  },
+  "mushrooms-for-focus": {
+   "title": "Cogumelo para foco e memória: Juba de Leão",
+   "description": "Por que a Juba de Leão é chamada de cogumelo do cérebro, quanto tomar e quando, com quais remédios não combinar e quem deve falar antes com um médico.",
+   "intro": "A Juba de Leão (Lion's Mane) é o cogumelo mais conhecido para foco e memória. Toma-se de manhã. Se você usa antidepressivos ou anticoagulantes, não combine.",
+   "sections": [
+    {
+     "h": "Por que a Juba de Leão?",
+     "link": "lions_mane",
+     "p": [
+      "A Juba de Leão é conhecida como \"cogumelo do cérebro\" e é usada para apoiar a memória, o foco e a clareza mental."
+     ]
+    },
+    {
+     "h": "Como tomar",
+     "list": [
+      "Cápsulas: 500–1500 mg por dia. Extrato: 1–3 ml por dia.",
+      "De manhã, em jejum.",
+      "Não coma por uma ou duas horas depois.",
+      "Comece pela dose mais baixa."
+     ]
+    },
+    {
+     "h": "Com o que não combinar",
+     "list": [
+      "Antidepressivos ISRS, IRSN, tricíclicos e IMAO: combinação perigosa, com pouca pesquisa.",
+      "Anticoagulantes: o cogumelo pode deixar a coagulação mais lenta.",
+      "Remédios para diabetes: cuidado, porque o açúcar no sangue pode cair.",
+      "Ginkgo e ginseng: combinações comuns para o foco, mas aumentam o risco de sangramento ou de alteração do açúcar no sangue."
+     ]
+    },
+    {
+     "h": "Quem deve falar antes com um médico",
+     "p": [
+      "Quem toma remédios psiquiátricos ou já teve um transtorno mental grave, grávidas, mulheres que amamentam e menores de 18 anos. Pare duas semanas antes de uma cirurgia.",
+      "Perda de memória que piora ou atrapalha o dia a dia precisa de avaliação médica."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Qual cogumelo é bom para o foco?",
+     "A Juba de Leão é o cogumelo associado ao foco e à memória."
+    ],
+    [
+     "Quando devo tomar Juba de Leão?",
+     "De manhã, em jejum."
+    ],
+    [
+     "Posso tomar Juba de Leão com Prozac?",
+     "Não. O Prozac é um ISRS, e este site classifica a combinação como perigosa. Não pare seu remédio sem falar com o médico."
+    ]
+   ]
+  },
+  "mushrooms-for-energy": {
+   "title": "Cogumelo para energia e treino: Cordyceps",
+   "description": "Por que o Cordyceps é conhecido como o cogumelo da energia, quanto tomar e quando, e o café e o treino, e quem não deve tomar.",
+   "intro": "O Cordyceps é o cogumelo mais conhecido para energia e resistência. Toma-se de manhã, em jejum. Não é indicado para quem usa anticoagulantes ou IMAO.",
+   "sections": [
+    {
+     "h": "Por que o Cordyceps?",
+     "link": "cordyceps",
+     "p": [
+      "O Cordyceps é conhecido como \"cogumelo da energia\". É usado para vitalidade, resistência no esporte e apoio à respiração."
+     ]
+    },
+    {
+     "h": "Como tomar",
+     "list": [
+      "Cápsulas: 500–1500 mg por dia. Extrato: 1–3 ml por dia.",
+      "De manhã, em jejum.",
+      "Não coma por uma ou duas horas depois.",
+      "Comece pela dose mais baixa."
+     ]
+    },
+    {
+     "h": "Café, creatina e suplementos de treino",
+     "p": [
+      "Combinar com cafeína é comum, mas estimula demais algumas pessoas. Experimente primeiro cada um separado.",
+      "Algumas pessoas combinam o Cordyceps com creatina, rhodiola ou CoQ10. São combinações populares, mas não há prova de que funcionem melhor."
+     ]
+    },
+    {
+     "h": "Quem não deve tomar",
+     "list": [
+      "Quem toma anticoagulantes ou IMAO.",
+      "Pessoas com câncer mieloide.",
+      "Quem tem uma doença autoimune ativa.",
+      "Quem toma remédio para diabetes, lítio, teofilina ou imunossupressores, a não ser que o médico aprove.",
+      "Quem vai fazer cirurgia: pare duas semanas antes."
+     ]
+    },
+    {
+     "h": "Cansaço que não passa",
+     "p": [
+      "Um cansaço que dura semanas pode vir de anemia, de um problema de tireoide ou de outra causa. Faça exames antes de procurar um suplemento."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Qual cogumelo dá energia?",
+     "O Cordyceps é o cogumelo associado à energia e à resistência."
+    ],
+    [
+     "Quando devo tomar Cordyceps?",
+     "De manhã, em jejum."
+    ],
+    [
+     "Posso tomar Cordyceps com café?",
+     "É uma combinação comum, mas pode estimular demais. Comece com pouco."
+    ]
+   ]
+  },
+  "antidepressants": {
+   "title": "Cogumelos e antidepressivos: o que evitar",
+   "description": "Juba de Leão com Prozac, Lexapro e outros antidepressivos, Cordyceps com IMAO, e o que se sabe sobre os outros cogumelos. Com tabela completa.",
+   "intro": "Não combine a Juba de Leão com antidepressivos ISRS, IRSN, tricíclicos ou IMAO. A combinação é perigosa e há pouca pesquisa sobre ela. O Cordyceps também não deve ser tomado com IMAO. Nunca pare um remédio para tomar um cogumelo.",
+   "sections": [
+    {
+     "h": "O que se sabe sobre cada cogumelo",
+     "table": "med:psych"
+    },
+    {
+     "h": "O que são ISRS, IRSN, tricíclicos e IMAO?",
+     "p": [
+      "São quatro grupos de antidepressivos. Prozac e Lexapro, por exemplo, são ISRS. Se você não sabe a que grupo seu remédio pertence, pergunte a um farmacêutico."
+     ]
+    },
+    {
+     "h": "Outros suplementos também contam",
+     "p": [
+      "Erva-de-são-joão, 5-HTP e SAMe às vezes são vendidos junto com cogumelos em fórmulas para o humor. Podem ser perigosos com antidepressivos, então leia a lista completa de ingredientes."
+     ]
+    },
+    {
+     "h": "Já tomou os dois juntos?",
+     "p": [
+      "Fale com seu médico ou farmacêutico e diga o que tomou e quanto. Agitação fora do normal, tremores, febre, coração acelerado ou confusão precisam de atendimento médico imediato."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Posso tomar Juba de Leão com Prozac ou Lexapro?",
+     "Não. Este site classifica a combinação como perigosa, e há pouca pesquisa sobre ela."
+    ],
+    [
+     "Um cogumelo medicinal pode substituir um antidepressivo?",
+     "Não. Parar um remédio de repente pode fazer mal. Só mude algo junto com seu médico."
+    ],
+    [
+     "E o Reishi com antidepressivos?",
+     "Não há dados suficientes sobre essa combinação. Isso não quer dizer que seja segura, então fale antes com um médico."
+    ]
+   ]
+  },
+  "who-should-avoid": {
+   "title": "Quem não deve tomar cogumelos medicinais?",
+   "description": "Contraindicações de Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella: remédios, gravidez, cirurgia, doença renal e autoimune.",
+   "intro": "Cogumelos medicinais não são para todo mundo. Anticoagulantes, remédios para diabetes, antidepressivos, cirurgia marcada, gravidez e doença renal são os principais motivos para parar e falar com um médico.",
+   "sections": [
+    {
+     "h": "Contraindicações de cada cogumelo",
+     "table": "contra"
+    },
+    {
+     "h": "Regras que valem para todos",
+     "list": [
+      "Não tome se você tem sensibilidade a cogumelos.",
+      "Pare duas semanas antes de uma cirurgia.",
+      "Fale antes com um médico se você está grávida, amamentando ou planejando engravidar.",
+      "Menores de 18 anos, só com orientação médica."
+     ]
+    },
+    {
+     "h": "Quando parar na hora",
+     "p": [
+      "Manchas na pele, inchaço, falta de ar ou sangramento fora do normal: pare e procure atendimento médico."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Posso tomar cogumelos medicinais na gravidez?",
+     "Não sem um médico. Para os seis cogumelos, este site recomenda perguntar antes se você está grávida, amamentando ou planejando engravidar."
+    ],
+    [
+     "Qual cogumelo não é indicado para quem tem doença renal?",
+     "O Chaga. É rico em oxalatos e pode sobrecarregar os rins."
+    ],
+    [
+     "Crianças podem tomar cogumelos medicinais?",
+     "Menores de 18 anos, só depois de falar com um médico."
+    ]
+   ]
+  },
+  "medicinal-mushrooms": {
+   "title": "Cogumelos medicinais: guia completo para iniciantes",
+   "description": "O que são cogumelos medicinais, a diferença entre Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella, como tomar e quem deve ter cuidado.",
+   "intro": "Cogumelos medicinais são usados na medicina tradicional, principalmente na China e no Japão, para apoiar a saúde. Os seis mais comuns são Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella. Não são psicodélicos, e cada um é usado para uma coisa.",
+   "sections": [
+    {
+     "h": "Os seis cogumelos num relance",
+     "table": "overview"
+    },
+    {
+     "h": "Como tomar cogumelos medicinais?",
+     "p": [
+      "As formas comuns são extrato líquido e cápsulas. A maioria se toma de manhã, em jejum, esperando uma ou duas horas para comer. O Reishi é a exceção: costuma ser tomado à noite, cerca de uma hora antes de dormir.",
+      "Comece com um só cogumelo em dose baixa e veja como seu corpo reage antes de acrescentar outro."
+     ]
+    },
+    {
+     "h": "Quem deve ter cuidado?",
+     "list": [
+      "Quem toma anticoagulantes, remédios para diabetes ou pressão, ou imunossupressores.",
+      "Quem vai fazer cirurgia: pare duas semanas antes.",
+      "Quem está grávida, amamentando ou planejando engravidar.",
+      "Menores de 18 anos.",
+      "Quem tem sensibilidade a cogumelos.",
+      "Pessoas com doença renal: o Chaga é rico em oxalatos."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Cogumelos medicinais são psicodélicos?",
+     "Não. Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella não são psicoativos e não causam alucinações."
+    ],
+    [
+     "Por qual cogumelo medicinal começar?",
+     "Depende do seu objetivo. Em geral, começa-se com Reishi para sono e calma, Juba de Leão para foco e memória, e Cordyceps para energia."
+    ],
+    [
+     "Cogumelos medicinais podem substituir remédios?",
+     "Não. Eles são um complemento. Não pare nem mude um tratamento sem seu médico."
+    ]
+   ]
+  },
+  "which-mushroom": {
+   "title": "Qual cogumelo medicinal escolher para cada objetivo",
+   "description": "Como escolher um cogumelo medicinal pelo que você quer apoiar: sono, foco, energia, imunidade, intestino ou pele, e o que checar antes de começar.",
+   "intro": "Escolha pelo objetivo: Reishi para sono e calma, Juba de Leão para foco e memória, Cordyceps para energia, Cauda de Peru para imunidade e intestino, Chaga para antioxidantes e Tremella para a pele.",
+   "sections": [
+    {
+     "h": "Para sono e calma: Reishi",
+     "link": "reishi",
+     "p": [
+      "O Reishi é considerado o mais calmante dos seis e se toma à noite. É menos indicado se você usa anticoagulantes ou remédios para diabetes ou pressão."
+     ]
+    },
+    {
+     "h": "Para foco e memória: Juba de Leão",
+     "link": "lions_mane",
+     "p": [
+      "A Juba de Leão é conhecida como \"cogumelo do cérebro\" e se toma de manhã. Se você usa remédios psiquiátricos, fale antes com um médico."
+     ]
+    },
+    {
+     "h": "Para energia e resistência: Cordyceps",
+     "link": "cordyceps",
+     "p": [
+      "O Cordyceps é popular entre quem treina e quem anda cansado. Tome de manhã. Não é indicado para quem tem doença autoimune ativa."
+     ]
+    },
+    {
+     "h": "Para imunidade e intestino: Cauda de Peru",
+     "link": "turkey_tail",
+     "p": [
+      "A Cauda de Peru é usada para apoiar o sistema imunológico e a flora intestinal. Se você toma remédios que baixam a imunidade, não tome sem um médico."
+     ]
+    },
+    {
+     "h": "Para antioxidantes: Chaga",
+     "link": "chaga",
+     "p": [
+      "O Chaga é conhecido por ser rico em antioxidantes. Não é indicado para quem tem doença renal ou toma anticoagulantes."
+     ]
+    },
+    {
+     "h": "Para a pele: Tremella",
+     "link": "tremella",
+     "p": [
+      "A Tremella, o \"cogumelo da beleza\", é conhecida por reter água e é usada para apoiar a hidratação da pele. Tome de manhã ou à noite."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Qual cogumelo é bom para o sono?",
+     "O Reishi. Costuma ser tomado cerca de uma hora antes de dormir."
+    ],
+    [
+     "Qual cogumelo é bom para o foco?",
+     "A Juba de Leão. Costuma ser tomada de manhã, em jejum."
+    ],
+    [
+     "Qual cogumelo dá mais disposição?",
+     "O Cordyceps. Costuma ser tomado de manhã, e não à noite."
+    ],
+    [
+     "Posso tomar vários cogumelos juntos?",
+     "Comece com um e só acrescente outro depois de ver que seu corpo reage bem."
+    ]
+   ]
+  },
+  "dosage": {
+   "title": "Dose de cogumelos medicinais: quanto e quando",
+   "description": "Tabela de doses de Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella em cápsulas e extrato, com o melhor horário para cada um.",
+   "intro": "A tabela mostra a dose habitual de cada cogumelo, em cápsulas e em extrato líquido. São faixas gerais. Comece pela mais baixa e ajuste conforme seu corpo reage.",
+   "sections": [
+    {
+     "h": "Tabela de doses",
+     "table": "dosage"
+    },
+    {
+     "h": "Cápsulas ou extrato?",
+     "p": [
+      "As cápsulas são práticas e têm dose fixa. O extrato líquido é medido em mililitros, então fica fácil mudar a quantidade aos poucos. Leia sempre o rótulo, porque a concentração varia de marca para marca."
+     ]
+    },
+    {
+     "h": "Regras simples",
+     "list": [
+      "Comece pela dose menor.",
+      "Acrescente um cogumelo de cada vez.",
+      "Espere uma ou duas horas para comer.",
+      "Pare duas semanas antes de uma cirurgia.",
+      "Pare e fale com um médico se notar uma reação fora do normal."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Quando devo tomar Reishi?",
+     "À noite, cerca de uma hora antes de dormir."
+    ],
+    [
+     "Quando devo tomar Juba de Leão?",
+     "De manhã, em jejum."
+    ],
+    [
+     "Quanto tempo antes de uma cirurgia devo parar?",
+     "Duas semanas antes, e avise a equipe médica."
+    ]
+   ]
+  },
+  "drug-interactions": {
+   "title": "Cogumelos e remédios: tabela de interações",
+   "description": "Quais cogumelos medicinais não combinar com anticoagulantes, remédios para diabetes e pressão, imunossupressores, tratamento do câncer e psiquiátricos.",
+   "intro": "As combinações que pedem mais atenção são com anticoagulantes, remédios para diabetes e imunossupressores. Se você toma algum deles, não comece um cogumelo medicinal antes de falar com um médico ou farmacêutico.",
+   "sections": [
+    {
+     "h": "Tabela por tipo de remédio",
+     "table": "matrix"
+    },
+    {
+     "h": "Como ler a tabela",
+     "p": [
+      "\"Não combinar\" indica risco alto. \"Cuidado\" indica uma combinação que precisa de orientação e acompanhamento. \"Dados insuficientes\" não quer dizer que a combinação seja segura, só que não há informação confirmada."
+     ]
+    },
+    {
+     "h": "A lista completa de cada cogumelo",
+     "table": "interactionLinks"
+    }
+   ],
+   "faq": [
+    [
+     "Quais cogumelos são arriscados com anticoagulantes?",
+     "Reishi, Juba de Leão, Cordyceps e Chaga aparecem neste site como combinações a evitar com anticoagulantes como a varfarina."
+    ],
+    [
+     "Posso tomar cogumelos medicinais com remédio para diabetes?",
+     "Só com um médico. Vários cogumelos podem baixar o açúcar no sangue e, junto com o remédio, ele pode cair demais."
+    ],
+    [
+     "O que devo dizer ao médico?",
+     "Qual cogumelo, a dose e a forma, e todos os remédios e suplementos que você toma."
+    ]
+   ]
+  },
+  "blood-thinners": {
+   "title": "Cogumelos e anticoagulantes: o que não combinar",
+   "description": "Reishi, Juba de Leão, Cordyceps e Chaga com varfarina, aspirina ou clopidogrel: o risco, o que se sabe de cada um e o que fazer antes de uma cirurgia.",
+   "intro": "Reishi, Juba de Leão, Cordyceps e Chaga não devem ser combinados com remédios que afinam o sangue, como varfarina, aspirina ou clopidogrel. Eles podem aumentar o risco de sangramento.",
+   "sections": [
+    {
+     "h": "O que se sabe sobre cada cogumelo",
+     "table": "med:anticoagulants"
+    },
+    {
+     "h": "E se você já tomou os dois?",
+     "p": [
+      "Não pare seu remédio por conta própria. Pare o cogumelo e fale com seu médico ou farmacêutico. Sangramento que não para, fezes pretas ou uma pancada na cabeça precisam de atendimento urgente."
+     ]
+    },
+    {
+     "h": "Antes de cirurgia ou tratamento dentário",
+     "p": [
+      "Pare os cogumelos medicinais duas semanas antes da cirurgia e avise a equipe médica. Avise também o dentista antes de uma extração ou implante."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Posso tomar Reishi com aspirina?",
+     "Não é recomendado. O Reishi pode aumentar o risco de sangramento junto com antiplaquetários como a aspirina."
+    ],
+    [
+     "Algum cogumelo é seguro com varfarina?",
+     "Sem um médico, nenhum cogumelo pode ser considerado seguro com varfarina. Sobre a Cauda de Peru e a Tremella, simplesmente falta informação."
+    ]
+   ]
+  },
+  "diabetes-medication": {
+   "title": "Cogumelos e remédios para diabetes: o que observar",
+   "description": "Por que Reishi, Chaga, Cordyceps, Juba de Leão e Cauda de Peru pedem cuidado com insulina e metformina, e os sinais de açúcar baixo no sangue.",
+   "intro": "Vários cogumelos medicinais podem baixar o açúcar no sangue. Junto com insulina, metformina ou outro remédio para diabetes, ele pode cair demais. O Chaga aparece neste site como combinação a evitar, e os outros pedem cuidado.",
+   "sections": [
+    {
+     "h": "O que se sabe sobre cada cogumelo",
+     "table": "med:diabetes"
+    },
+    {
+     "h": "Sinais de açúcar baixo no sangue",
+     "p": [
+      "Tremor, suor, fome repentina, coração acelerado, confusão ou fraqueza. Se isso acontecer, meça a glicose e siga o plano que seu médico passou. Perda de consciência é uma emergência."
+     ]
+    },
+    {
+     "h": "Antes de começar",
+     "list": [
+      "Fale com seu médico ou com a equipe que cuida do seu diabetes.",
+      "Não mude a dose de um remédio por conta própria.",
+      "Se o médico concordar, comece com pouco e meça a glicose com mais frequência."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Cogumelos medicinais tratam diabetes?",
+     "Não. Eles não substituem o tratamento do diabetes, e você não deve parar o remédio por causa deles."
+    ],
+    [
+     "Posso tomar Reishi com metformina?",
+     "Só se o médico concordar e você acompanhar a glicose, porque a combinação pode baixá-la demais."
+    ]
+   ]
+  },
+  "reishi-vs-lions-mane": {
+   "title": "Reishi ou Juba de Leão: qual é a diferença?",
+   "description": "Comparação entre Reishi e Juba de Leão: para que serve cada um, quando tomar, dose, segurança e como escolher entre eles.",
+   "intro": "O Reishi é para quem busca sono e calma, e se toma à noite. A Juba de Leão é para quem busca foco e memória, e se toma de manhã.",
+   "sections": [
+    {
+     "h": "Comparação rápida",
+     "table": "compare:reishi,lions_mane"
+    },
+    {
+     "h": "Quando escolher o Reishi",
+     "link": "reishi",
+     "p": [
+      "Quando o maior problema é estresse, dificuldade para pegar no sono ou sono agitado, e você não toma anticoagulantes nem remédios para pressão ou diabetes."
+     ]
+    },
+    {
+     "h": "Quando escolher a Juba de Leão",
+     "link": "lions_mane",
+     "p": [
+      "Quando o objetivo é foco, memória ou clareza mental durante o dia, e você não toma anticoagulantes nem remédios psiquiátricos."
+     ]
+    },
+    {
+     "h": "Dá para combinar os dois?",
+     "p": [
+      "A lista de interações deste site não traz aviso contra tomar os dois juntos, mas ambos podem afetar a coagulação e o açúcar no sangue. Comece com um e só acrescente o outro depois de ver como seu corpo reage."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Reishi ou Juba de Leão para ansiedade?",
+     "O Reishi é mais associado à calma e ao sono. A Juba de Leão é citada neste site para ansiedade leve. Se a ansiedade não passa, procure um profissional."
+    ],
+    [
+     "Posso tomar os dois no mesmo dia?",
+     "Em geral, toma-se a Juba de Leão de manhã e o Reishi à noite, depois de testar cada um separado."
+    ]
+   ]
+  }
+ },
+ "about": {
+  "title": "Sobre o Wise Fungi",
+  "description": "Quem está por trás do Wise Fungi, por que o site foi criado, o que ele traz e como ler suas informações sobre cogumelos medicinais.",
+  "intro": "O Wise Fungi é um site de informação sobre cogumelos medicinais, criado para que esse conhecimento seja acessível a todos.",
+  "sections": [
+   {
+    "h": "Quem está por trás do site",
+    "p": [
+     "Eu respondo pelas informações deste site. Passei um ano estudando cogumelos medicinais e criei um site de informação aberto ao público."
+    ]
+   },
+   {
+    "h": "O que você encontra aqui",
+    "p": [
+     "Informações sobre seis cogumelos: Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella. Cada um tem uma página com usos, dose e contraindicações, e outra sobre a combinação com remédios e suplementos. O site está disponível em nove idiomas."
+    ]
+   },
+   {
+    "h": "Como ler as informações",
+    "list": [
+     "\"Não combinar\" indica risco alto.",
+     "\"Cuidado\" indica uma combinação que precisa de orientação e acompanhamento.",
+     "\"Dados insuficientes\" não quer dizer que a combinação seja segura."
+    ]
+   },
+   {
+    "h": "O que o site não faz",
+    "p": [
+     "O site não faz diagnóstico, não trata e não substitui médico ou farmacêutico. Não pare nem mude um remédio por causa de algo que leu aqui."
+    ]
+   }
+  ]
+ }
+}

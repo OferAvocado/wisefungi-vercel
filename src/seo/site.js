@@ -1,26 +1,37 @@
 // Names, URLs, page titles and structured data.
 // Shared by the React app and by scripts/prerender.mjs, so that the HTML a
 // crawler downloads and the page the app renders always say the same thing.
+import { EXTRA } from './translations.js';
+
 export const BASE_URL = 'https://wise-fungi.com';
-export const LANGS = ['he', 'en', 'es', 'ru'];
+// Languages kept in the database, and languages translated in code (api/_lib/i18n).
+export const DB_LANGS = ['he', 'en', 'es', 'ru'];
+export const EXTRA_LANGS = Object.keys(EXTRA);
+export const LANGS = [...DB_LANGS, ...EXTRA_LANGS];
+export const isRtl = (lang) => lang === 'he' || lang === 'ar';
+// The site's root address reads this cookie (middleware.js), so a language that the
+// visitor picked wins over the one of the country they are in.
+export const rememberLang = (lang) => { document.cookie = `wf_lang=${lang};path=/;max-age=31536000;samesite=lax`; };
+const extra = (field) => Object.fromEntries(EXTRA_LANGS.map((l) => [l, EXTRA[l][field]]));
 export const MUSHROOM_IDS = ['reishi', 'lions_mane', 'cordyceps', 'chaga', 'turkey_tail', 'tremella'];
-export const LANG_LABELS = { he: 'עברית', en: 'English', es: 'Español', ru: 'Русский' };
-const LOCALES = { he: 'he_IL', en: 'en_US', es: 'es_ES', ru: 'ru_RU' };
+export const LANG_LABELS = { he: 'עברית', en: 'English', es: 'Español', ru: 'Русский', ...extra('label') };
+const LOCALES = { he: 'he_IL', en: 'en_US', es: 'es_ES', ru: 'ru_RU', ...extra('locale') };
 
 export const NAMES = {
   he: { reishi: 'ריישי', lions_mane: 'רעמת האריה', cordyceps: 'קורדיספס', chaga: "צ'אגה", turkey_tail: 'זנב התרנגול', tremella: 'טרמלה' },
   en: { reishi: 'Reishi', lions_mane: "Lion's Mane", cordyceps: 'Cordyceps', chaga: 'Chaga', turkey_tail: 'Turkey Tail', tremella: 'Tremella' },
   es: { reishi: 'Reishi', lions_mane: 'Melena de León', cordyceps: 'Cordyceps', chaga: 'Chaga', turkey_tail: 'Cola de Pavo', tremella: 'Tremella' },
-  ru: { reishi: 'Рейши', lions_mane: 'Ежовик гребенчатый', cordyceps: 'Кордицепс', chaga: 'Чага', turkey_tail: 'Траметес разноцветный', tremella: 'Тремелла' }
+  ru: { reishi: 'Рейши', lions_mane: 'Ежовик гребенчатый', cordyceps: 'Кордицепс', chaga: 'Чага', turkey_tail: 'Траметес разноцветный', tremella: 'Тремелла' },
+  ...extra('names')
 };
 
 // Other names people search for. They go into structured data (alternateName).
 export const ALIASES = {
   reishi: ['Ganoderma lucidum', 'Reishi', 'Lingzhi', 'גנודרמה', 'ריישי'],
-  lions_mane: ['Hericium erinaceus', "Lion's Mane", 'Yamabushitake', 'הריסיום', 'רעמת האריה', 'Львиная грива'],
+  lions_mane: ['Hericium erinaceus', "Lion's Mane", 'Yamabushitake', 'הריסיום', 'רעמת האריה', 'Львиная грива', 'Crinière de lion', 'Löwenmähne', 'Igelstachelbart', 'Juba de Leão', 'Criniera di leone', 'عرف الأسد'],
   cordyceps: ['Cordyceps militaris', 'Cordyceps', 'קורדיספס'],
   chaga: ['Inonotus obliquus', 'Chaga', "צ'אגה"],
-  turkey_tail: ['Trametes versicolor', 'Coriolus versicolor', 'Turkey Tail', 'Yun Zhi', 'זנב התרנגול', 'טרמטס'],
+  turkey_tail: ['Trametes versicolor', 'Coriolus versicolor', 'Turkey Tail', 'Yun Zhi', 'זנב התרנגול', 'טרמטס', 'Schmetterlingstramete', 'ذيل الديك الرومي'],
   tremella: ['Tremella fuciformis', 'Snow mushroom', 'Silver ear', 'טרמלה', 'פטריית השלג']
 };
 
@@ -62,6 +73,11 @@ const T = {
     home: 'Главная', interactions: 'Взаимодействия', guides: 'Руководства', org: 'Образовательный справочник по лечебным грибам'
   }
 };
+// The text of the other languages uses {n} for the name and {l} for the scientific name.
+const fill = (template) => (n, l) => template.replaceAll('{n}', n).replaceAll('{l}', l);
+for (const l of EXTRA_LANGS) {
+  T[l] = Object.fromEntries(Object.entries(EXTRA[l].ui).map(([key, v]) => [key, v.includes('{n}') ? fill(v) : v]));
+}
 export const ui = (lang) => T[lang] || T.en;
 
 // Short link labels for the guides, used in the site's footer navigation.
@@ -79,11 +95,14 @@ export const GUIDES = {
   'antidepressants': { he: 'פטריות מרפא ונוגדי דיכאון', en: 'Mushrooms and antidepressants', es: 'Hongos y antidepresivos', ru: 'Грибы и антидепрессанты' },
   'who-should-avoid': { he: 'מי לא צריך לקחת?', en: 'Who should not take them?', es: '¿Quién no debe tomarlos?', ru: 'Кому нельзя?' }
 };
+for (const l of EXTRA_LANGS) {
+  for (const [slug, label] of Object.entries(EXTRA[l].guides)) GUIDES[slug][l] = label;
+}
 
 export const homePath = (lang) => `/${lang}`;
 export const mushroomPath = (lang, id, tab) => `/${lang}/mushrooms/${id}${tab === 'interactions' ? '/interactions' : ''}`;
 export const aboutPath = (lang) => `/${lang}/about`;
-export const ABOUT_LABEL = { he: 'אודות', en: 'About', es: 'Acerca de', ru: 'О сайте' };
+export const ABOUT_LABEL = { he: 'אודות', en: 'About', es: 'Acerca de', ru: 'О сайте', ...extra('about') };
 export const guidePath = (lang, slug) => `/${lang}/guides/${slug}`;
 
 export const nameOf = (lang, id, fallback) => (NAMES[lang] && NAMES[lang][id]) || fallback || id;

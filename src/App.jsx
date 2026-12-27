@@ -14,7 +14,7 @@ import termsData from './locales/terms.json';
 import { useAnalytics } from './hooks/useAnalytics';
 import SEO from './components/SEO';
 import SiteLinks from './components/SiteLinks';
-import { homeMeta, homePath, mushroomMeta, mushroomPath } from './seo/site';
+import { DB_LANGS, EXTRA_LANGS, LANGS, LANG_LABELS, NAMES, homeMeta, homePath, isRtl, mushroomMeta, mushroomPath, rememberLang } from './seo/site';
 import CursorParticles from './components/CursorParticles';
 import './App.css';
 
@@ -52,6 +52,8 @@ const defaultLocalReviews = [
 
 
 const AccessibilityWidget = () => {
+  const { t, i18n } = useTranslation();
+  const dir = isRtl((i18n.language || 'he').split('-')[0]) ? 'rtl' : 'ltr';
   const [isOpen, setIsOpen] = useState(false);
   const [showStatement, setShowStatement] = useState(false);
   const widgetRef = useRef(null);
@@ -162,18 +164,18 @@ const AccessibilityWidget = () => {
       <button 
         className="accessibility-btn" 
         onClick={() => setIsOpen(!isOpen)}
-        title="נגישות"
-        aria-label="תפריט נגישות"
+        title={t('a11y.title')}
+        aria-label={t('a11y.menu')}
       >
-        <img src="/accessibility-icon.png" alt="נגישות" style={{ width: '100%', height: '100%', borderRadius: '50%', display: 'block' }} />
+        <img src="/accessibility-icon.png" alt={t('a11y.title')} style={{ width: '100%', height: '100%', borderRadius: '50%', display: 'block' }} />
       </button>
 
 
       {/* Accessibility Panel Menu */}
       {isOpen && (
-        <div className="accessibility-panel">
+        <div className="accessibility-panel" dir={dir}>
           <div className="accessibility-header">
-            <h3>תפריט נגישות</h3>
+            <h3>{t('a11y.menu')}</h3>
             <button className="accessibility-close-btn" onClick={() => setIsOpen(false)}>&times;</button>
           </div>
 
@@ -182,7 +184,7 @@ const AccessibilityWidget = () => {
               className={`accessibility-option-btn ${largeText ? 'active' : ''}`}
               onClick={() => setLargeText(!largeText)}
             >
-              <span>הגדלת גופן (+25%)</span>
+              <span>{t('a11y.large_text')}</span>
               <span className="status-indicator"></span>
             </button>
 
@@ -190,7 +192,7 @@ const AccessibilityWidget = () => {
               className={`accessibility-option-btn ${highContrast ? 'active' : ''}`}
               onClick={() => setHighContrast(!highContrast)}
             >
-              <span>ניגודיות גבוהה</span>
+              <span>{t('a11y.high_contrast')}</span>
               <span className="status-indicator"></span>
             </button>
 
@@ -198,7 +200,7 @@ const AccessibilityWidget = () => {
               className={`accessibility-option-btn ${grayscale ? 'active' : ''}`}
               onClick={() => setGrayscale(!grayscale)}
             >
-              <span>גווני אפור</span>
+              <span>{t('a11y.grayscale')}</span>
               <span className="status-indicator"></span>
             </button>
 
@@ -206,7 +208,7 @@ const AccessibilityWidget = () => {
               className={`accessibility-option-btn ${readableFont ? 'active' : ''}`}
               onClick={() => setReadableFont(!readableFont)}
             >
-              <span>פונט קריא (Arial)</span>
+              <span>{t('a11y.readable_font')}</span>
               <span className="status-indicator"></span>
             </button>
 
@@ -214,7 +216,7 @@ const AccessibilityWidget = () => {
               className={`accessibility-option-btn ${stopAnimations ? 'active' : ''}`}
               onClick={() => setStopAnimations(!stopAnimations)}
             >
-              <span>עצירת אנימציות</span>
+              <span>{t('a11y.stop_animations')}</span>
               <span className="status-indicator"></span>
             </button>
 
@@ -222,14 +224,14 @@ const AccessibilityWidget = () => {
               className={`accessibility-option-btn ${standardCursor ? 'active' : ''}`}
               onClick={() => setStandardCursor(!standardCursor)}
             >
-              <span>סמן עכבר רגיל</span>
+              <span>{t('a11y.default_cursor')}</span>
               <span className="status-indicator"></span>
             </button>
           </div>
 
           <div className="accessibility-actions">
-            <button className="accessibility-reset-btn" onClick={handleReset}>איפוס הגדרות</button>
-            <button className="accessibility-statement-btn" onClick={() => setShowStatement(true)}>הצהרת נגישות</button>
+            <button className="accessibility-reset-btn" onClick={handleReset}>{t('a11y.reset')}</button>
+            <button className="accessibility-statement-btn" onClick={() => setShowStatement(true)}>{t('a11y.statement')}</button>
           </div>
         </div>
       )}
@@ -237,24 +239,15 @@ const AccessibilityWidget = () => {
       {/* Accessibility Statement Modal */}
       {showStatement && (
         <div className="acc-statement-backdrop" onClick={() => setShowStatement(false)}>
-          <div className="acc-statement-modal" onClick={e => e.stopPropagation()}>
-            <h4 className="acc-statement-title">הצהרת נגישות</h4>
+          <div className="acc-statement-modal" dir={dir} onClick={e => e.stopPropagation()}>
+            <h4 className="acc-statement-title">{t('a11y.statement')}</h4>
             <div className="acc-statement-content">
-              <p>
-                אתר <strong>Wise Fungi</strong> מייחס חשיבות עליונה להנגשת שירותיו לכלל האוכלוסייה, ובפרט לאנשים עם מוגבלויות. אנו שואפים לספק חוויית גלישה שוויונית, נוחה ומכבדת לכל המבקרים באתר.
-              </p>
-              <p>
-                התאמות הנגישות באתר זה בוצעו בהתאם לסימן ג' לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות) התשע"ג-2013, ולתקן הישראלי ת"י 5568 ברמת התאמה AA (המתבסס על הנחיות WCAG 2.1 העולמיות).
-              </p>
-              <p>
-                <strong>פעולות שבוצעו במסגרת ההנגשה:</strong>
-                ניווט מקלדת מלא, תמיכה בניגודיות גבוהה, הגדלת תצוגת טקסטים, הדגשה חזותית של קישורים, אפשרות לשימוש בגופנים נטולי סריף קריאים (Arial), והקפאת רכיבים זזים/אנימציות למניעת הסחות דעת.
-              </p>
-              <p>
-                אם נתקלתם בקושי כלשהו במהלך הגלישה או שיש לכם משוב לשיפור הנגישות, נשמח לעמוד לרשותכם ולתקן בהקדם האפשרי דרך ערוצי התמיכה וצור הקשר באתר.
-              </p>
+              <p>{t('a11y.statement_intro')}</p>
+              <p>{t('a11y.statement_standard')}</p>
+              <p><strong>{t('a11y.statement_done')}</strong> {t('a11y.statement_list')}</p>
+              <p>{t('a11y.statement_contact')}</p>
             </div>
-            <button className="acc-statement-close" onClick={() => setShowStatement(false)}>סגור הצהרה</button>
+            <button className="acc-statement-close" onClick={() => setShowStatement(false)}>{t('a11y.statement_close')}</button>
           </div>
         </div>
       )}
@@ -323,6 +316,12 @@ const normalizeText = (text) => {
 
 const apiCache = { fungi: {}, ui: {} };
 
+// Mushroom names in every language, so that a search works in all of them.
+const nameSources = [
+  translationHE, translationEN, translationES, translationRU,
+  ...EXTRA_LANGS.map((l) => ({ mushrooms: Object.fromEntries(Object.entries(NAMES[l]).map(([id, name]) => [id, { name }])) }))
+];
+
 
 const intTrans = {
   he: {
@@ -375,7 +374,8 @@ function App() {
   const { i18n, t } = useTranslation();
   const rawLang = i18n.language || 'he';
   const detectedLang = rawLang.split('-')[0].toLowerCase();
-  const currentLang = ['he', 'en', 'es', 'ru'].includes(detectedLang) ? detectedLang : 'en';
+  const currentLang = LANGS.includes(detectedLang) ? detectedLang : 'en';
+  const rtl = isRtl(currentLang);
   const tInt = (key, query = '') => {
     const lang = currentLang || 'en';
     const str = (intTrans[lang] || intTrans['en'])[key] || '';
@@ -390,6 +390,8 @@ function App() {
   const [expandedCats, setExpandedCats] = useState({ do_not_combine: false, use_caution: false, potential_synergy: false, insufficient: false });
   const [isSticky, setIsSticky] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  // Only the languages that are kept in the database can be edited on the site.
+  const canEdit = isAdmin && DB_LANGS.includes(currentLang);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [isGlobalEditing, setIsGlobalEditing] = useState(false);
@@ -449,6 +451,10 @@ function App() {
 
   useEffect(() => {
     setIsReviewsTranslated(currentLang !== 'he');
+    if (EXTRA_LANGS.includes(currentLang)) {
+      setIsEditing(false);
+      setIsGlobalEditing(false);
+    }
   }, [currentLang]);
 
   const handleTranslateReviews = () => {
@@ -695,7 +701,7 @@ function App() {
         } else {
           // Fallback to local if DB is empty
           const dataMap = { 'he': translationHE, 'en': translationEN, 'es': translationES, 'ru': translationRU };
-          const localData = dataMap[currentLang] || translationHE;
+          const localData = dataMap[currentLang] || translationEN;
           finalData = localData.mushrooms;
         }
         
@@ -710,7 +716,7 @@ function App() {
         console.error("Fetch error, falling back to local JSON:", err);
         if (hasPreload) return;
         const dataMap = { 'he': translationHE, 'en': translationEN, 'es': translationES, 'ru': translationRU };
-        const localData = dataMap[currentLang] || translationHE;
+        const localData = dataMap[currentLang] || translationEN;
         setMushroomsData(localData.mushrooms);
         setInteractionsData(originalInteractions);
       } finally {
@@ -724,8 +730,7 @@ function App() {
 
   useEffect(() => {
     const preloadLanguages = async () => {
-      const langs = ['he', 'en', 'es', 'ru'];
-      for (const l of langs) {
+      for (const l of DB_LANGS) {
         if (l === currentLang || apiCache.fungi[l]) continue;
         try {
           const response = await fetch(`/api/fungi?lang=${l}&t=${Date.now()}`, { cache: 'no-store' });
@@ -753,7 +758,7 @@ function App() {
     // The global scrollbar position is determined by the `dir` of `html`.
     // By setting `html` to 'ltr' in Hebrew, the scrollbar goes to the right.
     // But we must set `body` to 'rtl' so the actual content is still right-to-left.
-    const isHe = currentLang === 'he';
+    const isHe = isRtl(currentLang);
     document.documentElement.dir = isHe ? 'rtl' : 'ltr';
     document.body.dir = isHe ? 'rtl' : 'ltr';
     document.documentElement.lang = currentLang;
@@ -1139,14 +1144,11 @@ function App() {
 
         // Collect all translated variants of this single word
         const qWordVariants = new Set([qWordLower]);
-        for (const lang of ['he', 'en', 'ru', 'es']) {
+        for (const lang of LANGS) {
           const langDict = termsData[lang] || {};
           for (const [key, val] of Object.entries(langDict)) {
             if (key.includes(qWordLower) || val.toLowerCase().includes(qWordLower)) {
-              if (termsData.en[key]) qWordVariants.add(termsData.en[key].toLowerCase());
-              if (termsData.he[key]) qWordVariants.add(termsData.he[key].toLowerCase());
-              if (termsData.ru[key]) qWordVariants.add(termsData.ru[key].toLowerCase());
-              if (termsData.es[key]) qWordVariants.add(termsData.es[key].toLowerCase());
+              for (const l of LANGS) if (termsData[l]?.[key]) qWordVariants.add(termsData[l][key].toLowerCase());
             }
           }
         }
@@ -1169,7 +1171,7 @@ function App() {
         };
 
         // 1. Check if name matches in any language
-        const locales = [translationHE, translationEN, translationES, translationRU];
+        const locales = nameSources;
         const nameMatch = locales.some(locale => {
           const lm = locale.mushrooms?.[m.id];
           return lm && lm.name && checkFieldMatch(lm.name);
@@ -1203,7 +1205,7 @@ function App() {
     if (searchQuery.length === 0) return [];
     
     const uniqueSuggestionsMap = new Map();
-    const locales = [translationHE, translationEN, translationES, translationRU];
+    const locales = nameSources;
     const rawTerms = new Set();
     const mushroomsObj = mushroomsData || {};
 
@@ -1231,7 +1233,8 @@ function App() {
         }
       }
       const kw = safeArray(m.keywords || m.search_keywords || []);
-      kw.forEach(k => k && rawTerms.add(JSON.stringify({ text: k, isMushroom: false })));
+      // Here the keywords are English and only help the search find the mushroom.
+      if (!EXTRA_LANGS.includes(currentLang)) kw.forEach(k => k && rawTerms.add(JSON.stringify({ text: k, isMushroom: false })));
     });
 
     // Helper to check if a specific term (including its translations) matches at least one mushroom
@@ -1245,7 +1248,7 @@ function App() {
       if (termsData.en[termLower]) {
         engKey = termLower;
       } else {
-        for (const lang of ['he', 'en', 'ru', 'es']) {
+        for (const lang of LANGS) {
           const langDict = termsData[lang] || {};
           for (const [key, val] of Object.entries(langDict)) {
             if (val.toLowerCase() === termLower) {
@@ -1258,10 +1261,7 @@ function App() {
       }
 
       if (engKey) {
-        if (termsData.en[engKey]) termVariants.add(termsData.en[engKey].toLowerCase());
-        if (termsData.he[engKey]) termVariants.add(termsData.he[engKey].toLowerCase());
-        if (termsData.ru[engKey]) termVariants.add(termsData.ru[engKey].toLowerCase());
-        if (termsData.es[engKey]) termVariants.add(termsData.es[engKey].toLowerCase());
+        for (const l of LANGS) if (termsData[l]?.[engKey]) termVariants.add(termsData[l][engKey].toLowerCase());
       }
 
       // Check if any variant is present in any text field of any mushroom
@@ -1318,7 +1318,7 @@ function App() {
         suggestionTerm = termsData[currentLang]?.[termLower] || termsData['en']?.[termLower] || text;
         
         if (suggestionTerm === text) {
-          for (const lang of ['he', 'en', 'ru', 'es']) {
+          for (const lang of LANGS) {
             const langDict = termsData[lang] || {};
             for (const [key, val] of Object.entries(langDict)) {
               if (val.toLowerCase() === termLower) {
@@ -1381,7 +1381,7 @@ function App() {
           if (termsData.en[termLower]) {
             engKey = termLower;
           } else {
-            for (const lang of ['he', 'en', 'ru', 'es']) {
+            for (const lang of LANGS) {
               const langDict = termsData[lang] || {};
               for (const [key, val] of Object.entries(langDict)) {
                 if (val.toLowerCase() === termLower) {
@@ -1407,10 +1407,7 @@ function App() {
             };
             if (
               checkEngMatch(engKey) ||
-              checkEngMatch(termsData.en[engKey]) ||
-              checkEngMatch(termsData.he[engKey]) ||
-              checkEngMatch(termsData.ru[engKey]) ||
-              checkEngMatch(termsData.es[engKey])
+              LANGS.some((l) => checkEngMatch(termsData[l]?.[engKey]))
             ) {
               return true;
             }
@@ -1623,7 +1620,7 @@ function App() {
         <div className="admin-status-bar">
           <Lock size={14} /> {currentLang === 'he' ? 'מצב מנהל פעיל' : 'Admin Mode Active'}
           
-          <button 
+          {canEdit && <button 
             onClick={() => isGlobalEditing ? handleGlobalSave() : setIsGlobalEditing(true)} 
             className="admin-logout-btn" 
             style={{ marginLeft: '1rem', background: isGlobalEditing ? 'white' : 'rgba(255,255,255,0.2)', color: isGlobalEditing ? '#16a34a' : 'white', fontWeight: 'bold' }}
@@ -1632,7 +1629,8 @@ function App() {
               (currentLang === 'he' ? 'שמור דף הבית' : 'Save Homepage') : 
               (currentLang === 'he' ? 'ערוך דף הבית' : 'Edit Homepage')
             }
-          </button>
+          </button>}
+          {!canEdit && <span>To edit, switch to Hebrew, English, Spanish or Russian</span>}
 
           <button 
             onClick={handleDeploySite} 
@@ -1751,7 +1749,7 @@ function App() {
             )}
 
             {/* Reviews Section */}
-            <section className="reviews-section" style={{ direction: currentLang === 'he' ? 'rtl' : 'ltr' }}>
+            <section className="reviews-section" style={{ direction: rtl ? 'rtl' : 'ltr' }}>
               <div className="reviews-container">
                 {/* Write Review Button */}
                 {!isReviewFormOpen && (
@@ -1773,7 +1771,7 @@ function App() {
                     <button
                       className="review-form-close"
                       onClick={() => setIsReviewFormOpen(false)}
-                      style={currentLang === 'he' ? { left: '1.2rem', right: 'auto' } : { right: '1.2rem', left: 'auto' }}
+                      style={rtl ? { left: '1.2rem', right: 'auto' } : { right: '1.2rem', left: 'auto' }}
                     >&times;</button>
                     <h3 className="review-form-title">{t('labels.review_form_title')}</h3>
                     
@@ -1879,7 +1877,7 @@ function App() {
                       return (
                         <div key={r.id || r.created_at} className={`review-card glass-panel ${isEditingThis ? 'editing' : ''}`}>
                           {isEditingThis ? (
-                            <div className="review-edit-form" style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', width: '100%', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
+                            <div className="review-edit-form" style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', width: '100%', textAlign: rtl ? 'right' : 'left' }}>
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <label className="review-form-label" style={{ fontSize: '0.85rem' }}>עריכת שם:</label>
                                 <button 
@@ -1964,7 +1962,7 @@ function App() {
                       );
                     })
                   ) : (
-                    <div className="reviews-loading">טוען ביקורות...</div>
+                    <div className="reviews-loading">{t('labels.loading_reviews')}</div>
                   )}
                 </div>
 
@@ -2019,8 +2017,8 @@ function App() {
         ) : (
           <div className={`modal-overlay ${selectedMushroom.id}`} data-editable="modal-overlay">
             <button className="back-home-btn floating-back-btn" onClick={handleBackHome} data-editable="back-home-btn">
-              <span>{t('labels.back_button') || (currentLang === 'he' ? 'חזור' : 'Back')}</span>
-              {currentLang === 'he' ? <ChevronRight size={20} /> : <ArrowLeft size={20} />}
+              <span>{t('labels.back_button')}</span>
+              {rtl ? <ChevronRight size={20} /> : <ArrowLeft size={20} />}
             </button>
 
             <div className="modal-lang-selector" ref={modalLangSelectorRef}>
@@ -2036,21 +2034,18 @@ function App() {
               </button>
               {isModalLangOpen && (
                 <div className="lang-dropdown modal-lang-dropdown animate-fade-in glass-panel">
-                  {[
-                    { code: 'en', label: 'English' },
-                    { code: 'he', label: 'עברית' },
-                    { code: 'es', label: 'Español' },
-                    { code: 'ru', label: 'Русский' }
-                  ].map((lang) => (
+                  {LANGS.map((code) => (
                     <button 
-                      key={lang.code}
-                      className={`lang-option lang-option-${lang.code} ${currentLang === lang.code ? 'active' : ''}`}
+                      key={code}
+                      lang={code}
+                      className={`lang-option lang-option-${code} ${currentLang === code ? 'active' : ''}`}
                       onClick={() => {
-                        i18n.changeLanguage(lang.code);
+                        rememberLang(code);
+                        i18n.changeLanguage(code);
                         setIsModalLangOpen(false);
                       }}
                     >
-                      {lang.label}
+                      {LANG_LABELS[code]}
                     </button>
                   ))}
                 </div>
@@ -2147,7 +2142,7 @@ function App() {
                     )}
                   </div>
                 </div>
-                {isAdmin && (
+                {canEdit && (
                   <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
                     <div className="admin-edit-badge" onClick={() => isEditing ? handleSave() : setIsEditing(true)}>
                       {isEditing ? <Save size={16} /> : <Edit3 size={16} />}
@@ -2385,7 +2380,7 @@ function App() {
                 <div className="tab-content" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', paddingTop: '1rem' }}>
                   
                   {/* Keywords button for this mushroom only */}
-                  {isAdmin && (
+                  {canEdit && (
                     <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.2rem' }}>
                       <button
                         type="button"
@@ -2551,9 +2546,9 @@ function App() {
                         };
 
                         return (
-                          <div className="interactions-editor" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', width: '100%', maxWidth: '850px', margin: '0 auto', direction: currentLang === 'he' ? 'rtl' : 'ltr' }}>
+                          <div className="interactions-editor" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', width: '100%', maxWidth: '850px', margin: '0 auto', direction: rtl ? 'rtl' : 'ltr' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid rgba(255,255,255,0.1)', paddingBottom: '0.8rem' }}>
-                              <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', color: 'var(--accent-primary)', margin: 0, textAlign: currentLang === 'he' ? 'right' : 'left' }}>
+                              <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', color: 'var(--accent-primary)', margin: 0, textAlign: rtl ? 'right' : 'left' }}>
                                 {currentLang === 'he' ? 'עריכת אינטראקציות תרופתיות' : 'Edit Drug Interactions'}
                               </h3>
                               <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', fontStyle: 'italic' }}>
@@ -2593,7 +2588,7 @@ function App() {
                                       border: 'none', 
                                       cursor: 'pointer', 
                                       color: 'inherit',
-                                      direction: currentLang === 'he' ? 'rtl' : 'ltr'
+                                      direction: rtl ? 'rtl' : 'ltr'
                                     }}
                                   >
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
@@ -2609,8 +2604,8 @@ function App() {
                                           background: theme.badgeBg, 
                                           padding: '0.2rem 0.60rem', 
                                           borderRadius: '99px',
-                                          marginLeft: currentLang === 'he' ? '0' : '0.5rem',
-                                          marginRight: currentLang === 'he' ? '0.5rem' : '0'
+                                          marginLeft: rtl ? '0' : '0.5rem',
+                                          marginRight: rtl ? '0.5rem' : '0'
                                         }}
                                       >
                                         {items.length} {currentLang === 'he' ? 'פריטים' : 'items'}
@@ -2675,7 +2670,7 @@ function App() {
                                               boxShadow: '0 4px 15px rgba(0, 0, 0, 0.25)'
                                             }}
                                           >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexDirection: currentLang === 'he' ? 'row-reverse' : 'row' }}>
+                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexDirection: rtl ? 'row-reverse' : 'row' }}>
                                               <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                                                 <span style={{ color: theme.color, fontWeight: '800', fontSize: '0.95rem' }}>
                                                   #${idx + 1} ${currentName ? `- ${currentName}` : ''}
@@ -2708,7 +2703,7 @@ function App() {
 
                                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
                                               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                                                <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
+                                                <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: rtl ? 'right' : 'left' }}>
                                                   {currentLang === 'he' ? 'שם החומר / תרופה' : 'Substance / Drug Name'}
                                                 </label>
                                                 <input 
@@ -2731,7 +2726,7 @@ function App() {
                                               </div>
 
                                               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                                                <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
+                                                <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: rtl ? 'right' : 'left' }}>
                                                   {currentLang === 'he' ? 'רמת ראיות קליניות' : 'Clinical Evidence Level'}
                                                 </label>
                                                 <select 
@@ -2758,7 +2753,7 @@ function App() {
                                             </div>
 
                                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                                              <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
+                                              <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: rtl ? 'right' : 'left' }}>
                                                 {currentLang === 'he' ? 'הסבר / למה לא לשלב' : 'Explanation / Why'}
                                               </label>
                                               <textarea 
@@ -2799,7 +2794,7 @@ function App() {
                                         }}
                                         className="admin-list-btn add"
                                         style={{ 
-                                          alignSelf: currentLang === 'he' ? 'flex-start' : 'flex-start', 
+                                          alignSelf: 'flex-start', 
                                           display: 'inline-flex', 
                                           alignItems: 'center', 
                                           gap: '0.5rem', 
@@ -2890,7 +2885,7 @@ function App() {
                         potential_synergy: { he: "סינרגיה פוטנציאלית — שילוב מועיל", en: "Potential Synergy — Helpful Combination", ru: "Потенциальная синергия — Полезное сочетание", es: "Sinergia Potencial — Combinación Útil" },
                         insufficient: { he: "מחקר לא מספיק", en: "Unknown / Insufficient Research", ru: "Недостаточно исследований", es: "Desconocido / Investigación Insuficiente" }
                       };
-                      return labels[key][currentLang] || labels[key]['en'];
+                      return labels[key][currentLang] || t(`interaction_categories.${key}`);
                     };
 
                     const evidenceLabels = {
@@ -2901,7 +2896,7 @@ function App() {
 
                     const EvidenceBadge = ({ type }) => {
                       if (!type) return null;
-                      const lbl = evidenceLabels[type]?.[currentLang] || type;
+                      const lbl = evidenceLabels[type]?.[currentLang] || t(`evidence.${type}`, type);
                       let bg = 'rgba(255,255,255,0.1)', border = 'rgba(255,255,255,0.3)', text = 'rgba(255,255,255,0.6)';
                       if (type === 'clinical') { bg = 'rgba(255,255,255,0.2)'; text = 'white'; }
                       else if (type === 'limited') { text = 'rgba(255,255,255,0.8)'; }
@@ -2919,7 +2914,7 @@ function App() {
                       const isExpanded = expandedCats[key] || interactionQuery.trim().length > 0;
 
                       return (
-                        <div className="interaction-category" style={{ background: colors.bg, border: `2px solid ${colors.border}`, borderRadius: '16px', marginBottom: '1rem', overflow: 'hidden', textAlign: currentLang === 'he' ? 'right' : 'left' }} dir={currentLang==='he'?'rtl':'ltr'}>
+                        <div className="interaction-category" style={{ background: colors.bg, border: `2px solid ${colors.border}`, borderRadius: '16px', marginBottom: '1rem', overflow: 'hidden', textAlign: rtl ? 'right' : 'left' }} dir={rtl ? 'rtl' : 'ltr'}>
                           <button 
                             onClick={() => setExpandedCats(prev => ({ [key]: !prev[key] }))}
                             style={{ display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', padding: '1.2rem', background: 'transparent', border: 'none', cursor: 'pointer', color: 'inherit' }}
@@ -2960,8 +2955,8 @@ function App() {
                     return (
                       <div style={{ width: '100%', maxWidth: '850px', margin: '0 auto' }}>
                         {interactionQuery.trim().length > 0 && interactionSuggestions.length > 0 && (
-                          <div className="interactions-completions-container" style={{ marginBottom: '1.5rem', textAlign: currentLang === 'he' ? 'right' : 'left' }}>
-                            <div className="suggestions-column" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', alignItems: currentLang === 'he' ? 'flex-start' : 'flex-start', direction: currentLang === 'he' ? 'rtl' : 'ltr' }}>
+                          <div className="interactions-completions-container" style={{ marginBottom: '1.5rem', textAlign: rtl ? 'right' : 'left' }}>
+                            <div className="suggestions-column" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', alignItems: 'flex-start', direction: rtl ? 'rtl' : 'ltr' }}>
                               {interactionSuggestions.map((s, idx) => (
                                 <button 
                                   key={idx} 
@@ -3048,7 +3043,7 @@ function App() {
 
       {/* Cookie Consent Banner */}
       {showCookieConsent && (
-        <div className="cookie-consent-banner animate-slide-up" dir={currentLang === 'he' ? 'rtl' : 'ltr'}>
+        <div className="cookie-consent-banner animate-slide-up" dir={rtl ? 'rtl' : 'ltr'}>
           <div className="cookie-consent-content">
             <img src="/assets/cookie.webp" alt="Cookie" className="cookie-consent-img" />
             <div className="cookie-consent-text">

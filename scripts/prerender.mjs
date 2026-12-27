@@ -3,10 +3,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ABOUT_LABEL, BASE_URL, GUIDES, LANGS, LANG_LABELS, MUSHROOM_IDS, guideMeta, guidePath, homeMeta, homePath, imageAlt, mushroomMeta, mushroomPath, nameOf, ui, aboutMeta, aboutPath } from '../src/seo/site.js';
+import { ABOUT_LABEL, BASE_URL, DB_LANGS, EXTRA_LANGS, GUIDES, LANGS, LANG_LABELS, MUSHROOM_IDS, guideMeta, guidePath, isRtl, homeMeta, homePath, imageAlt, mushroomMeta, mushroomPath, nameOf, ui, aboutMeta, aboutPath } from '../src/seo/site.js';
 import { ABOUT } from '../content/about.mjs';
 import { GUIDE_CONTENT, KNOWN_FOR, LABELS, MEDS, WHEN } from '../content/guides.mjs';
 import { correctAbout, correctBenefits, correctConditions, correctDosage, correctName, correctSubtitle, correctUi } from '../api/_lib/corrections.js';
+import { translateFungi, translateInteractions } from '../api/_lib/i18n/index.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -36,7 +37,7 @@ async function loadContent() {
   if (SOURCE === 'snapshot') return read('content/snapshot.json');
   try {
     const content = { fungi: {}, ui: {} };
-    for (const lang of LANGS) {
+    for (const lang of DB_LANGS) {
       content.fungi[lang] = await getJson(`${SOURCE}/api/fungi?lang=${lang}`);
       content.ui[lang] = await getJson(`${SOURCE}/api/ui?lang=${lang}`);
       for (const id of MUSHROOM_IDS) {
@@ -76,7 +77,7 @@ function webpSize(src) {
 }
 
 const content = await loadContent();
-for (const lang of LANGS) {
+for (const lang of DB_LANGS) {
   content.ui[lang] = correctUi(content.ui[lang]);
   for (const m of Object.values(content.fungi[lang])) {
     m.name = correctName(lang, m.name);
@@ -91,17 +92,30 @@ for (const lang of LANGS) {
 }
 
 const interactions = Object.fromEntries(MUSHROOM_IDS.map((id) => {
-  for (const l of LANGS) {
+  for (const l of DB_LANGS) {
     try { return [id, JSON.parse(content.ui[l][`int_${id}`])]; } catch { /* try the next language */ }
   }
   const bundled = read('src/assets/original_interactions.json');
   return [id, bundled[{ reishi: 'Reishi', lions_mane: "Lion's Mane", cordyceps: 'Cordyceps', chaga: 'Chaga', turkey_tail: 'Turkey Tail', tremella: 'Tremella' }[id]]];
 }));
 
+// The other languages are the English text, translated by the same code as the API.
+const original = { ...interactions };
+for (const lang of EXTRA_LANGS) {
+  content.fungi[lang] = translateFungi(lang, content.fungi.en);
+  content.ui[lang] = {};
+  for (const id of MUSHROOM_IDS) {
+    interactions[id] = translateInteractions(lang, interactions[id]);
+    content.ui[lang][`int_${id}`] = JSON.stringify(translateInteractions(lang, original[id]));
+  }
+  const missing = MUSHROOM_IDS.flatMap((id) => Object.values(interactions[id]).flat()).filter((x) => x.name?.en && !x.name[lang]).map((x) => x.name.en);
+  if (missing.length) console.warn(`No ${lang} translation for: ${missing.join('; ')}`);
+}
+
 // ---------- html ----------
 const shell = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 if (!shell.includes('<!--seo-->') || !shell.includes('<div id="root"></div>')) throw new Error('index.html is missing the prerender markers');
-const dirOf = (lang) => (lang === 'he' ? 'rtl' : 'ltr');
+const dirOf = (lang) => (isRtl(lang) ? 'rtl' : 'ltr');
 
 function headTags(meta) {
   const url = BASE_URL + meta.path;
@@ -171,6 +185,10 @@ const link = (lang, id, tab) => a(mushroomPath(lang, id, tab), nameOf(lang, id))
 
 function dose(lang, id) {
   const strip = (s) => (s || '').replace(/^[^:]*:\s*/, '').replace(/[.\s]+$/, '');
+  if (EXTRA_LANGS.includes(lang)) {
+    const [caps, extract] = lines(content.fungi[lang][id].detailed_data.dosage);
+    return { caps: strip(caps), extract: strip(extract) };
+  }
   const whole = lines(content.fungi[lang][id].detailed_data.dosage).join(' ').replace(/\*.*$/, '');
   const cut = whole.search(/בתמצית|תמצית|(in |en |в )?(extract|экстракт)/i);
   return cut > 0 ? { caps: strip(whole.slice(0, cut)), extract: strip(whole.slice(cut)) } : { caps: strip(whole), extract: '' };
@@ -245,7 +263,7 @@ function guidePage(lang, slug, meta, g = GUIDE_CONTENT[slug][lang]) {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800${lang === 'ar' ? '&family=Cairo:wght@400;700;800' : ''}&display=swap" />
     <style>${guideCss}</style>
   </head>
   <body>
@@ -321,7 +339,8 @@ ${pages.map((p) => `  <url><loc>${p.url}</loc><priority>${p.priority}</priority>
 const BOTS = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'CCBot', 'meta-externalagent', '*'];
 out('robots.txt', `${BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /admin\n\nSitemap: ${BASE_URL}/sitemap.xml\n`);
 out(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
-out('content-snapshot.json', JSON.stringify(content));
+const only = (o) => Object.fromEntries(DB_LANGS.map((l) => [l, o[l]]));
+out('content-snapshot.json', JSON.stringify({ fungi: only(content.fungi), ui: only(content.ui) }));
 
 const mdLinks = (lang) => [
   ...MUSHROOM_IDS.map((id) => `- [${nameOf(lang, id)}](${BASE_URL}${mushroomPath(lang, id)}): ${KNOWN_FOR[lang][id]}`),
@@ -331,7 +350,7 @@ const mdLinks = (lang) => [
 ].join('\n');
 out('llms.txt', `# Wise Fungi
 
-> ${ui('en').homeDesc} Available in Hebrew, English, Spanish and Russian. Educational information only, not medical advice.
+> ${ui('en').homeDesc} Available in Hebrew, English, Spanish, Russian, Arabic, French, German, Portuguese and Italian. Educational information only, not medical advice.
 
 Full text: [llms-full.txt](${BASE_URL}/llms-full.txt)
 

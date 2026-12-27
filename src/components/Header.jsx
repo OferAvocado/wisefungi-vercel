@@ -1,12 +1,13 @@
 import { useTranslation } from 'react-i18next';
 import { Globe, Search, ChevronDown, Share2, Link as LinkIcon, QrCode, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
+import { LANGS, LANG_LABELS, isRtl, rememberLang } from '../seo/site';
 
 export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoClick, selectedMushroom }) {
   const { t, i18n } = useTranslation();
   const rawLang = i18n.language || 'he';
   const detectedLang = rawLang.split('-')[0].toLowerCase();
-  const currentLang = ['he', 'en', 'es', 'ru'].includes(detectedLang) ? detectedLang : 'en';
+  const currentLang = LANGS.includes(detectedLang) ? detectedLang : 'en';
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const langSelectorRef = useRef(null);
@@ -17,14 +18,8 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
     img.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(window.location.href)}&bgcolor=ffffff&color=000000&ecc=H`;
   }, []);
 
-  const languages = [
-    { code: 'en', label: 'English' },
-    { code: 'he', label: 'עברית' },
-    { code: 'es', label: 'Español' },
-    { code: 'ru', label: 'Русский' }
-  ];
-
   const changeLanguage = (code) => {
+    rememberLang(code);
     i18n.changeLanguage(code);
     setIsLangOpen(false);
   };
@@ -56,7 +51,7 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
       className={`header glass-panel ${isSticky ? 'sticky-header' : ''}`}
       style={selectedMushroom ? { position: 'fixed', top: 0, left: 0, right: 0, zIndex: 2000, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.1)' } : {}}
     >
-      <div className="header-content" style={selectedMushroom ? { flexDirection: currentLang === 'he' ? 'row' : 'row-reverse' } : {}}>
+      <div className="header-content" style={selectedMushroom ? { flexDirection: isRtl(currentLang) ? 'row' : 'row-reverse' } : {}}>
         <div className="header-left">
           <div className="logo title-glow" style={{ cursor: 'pointer' }} onClick={() => { onLogoClick?.(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
             {t('title')}
@@ -70,7 +65,7 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
               <input 
                 type="text" 
                 className="header-search-input"
-                placeholder={currentLang === 'he' ? 'חיפוש מידע' : currentLang === 'es' ? 'Buscar' : currentLang === 'ru' ? 'Поиск' : 'Search'}
+                placeholder={currentLang === 'he' ? 'חיפוש מידע' : t('labels.search_short')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -108,13 +103,14 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
 
             {isLangOpen && (
               <div className="lang-dropdown animate-fade-in glass-panel">
-                {languages.map((lang) => (
+                {LANGS.map((code) => (
                   <button 
-                    key={lang.code}
-                    className={`lang-option lang-option-${lang.code} ${currentLang === lang.code ? 'active' : ''}`}
-                    onClick={() => changeLanguage(lang.code)}
+                    key={code}
+                    lang={code}
+                    className={`lang-option lang-option-${code} ${currentLang === code ? 'active' : ''}`}
+                    onClick={() => changeLanguage(code)}
                   >
-                    {lang.label}
+                    {LANG_LABELS[code]}
                   </button>
                 ))}
               </div>

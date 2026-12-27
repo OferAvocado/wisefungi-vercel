@@ -6,14 +6,21 @@ import translationEN from './locales/en.json';
 import translationHE from './locales/he.json';
 import translationRU from './locales/ru.json';
 import translationES from './locales/es.json';
+import translationAR from './locales/ar.json';
+import translationFR from './locales/fr.json';
+import translationDE from './locales/de.json';
+import translationPT from './locales/pt.json';
+import translationIT from './locales/it.json';
+import { LANGS } from './seo/site';
 import termsData from './locales/terms.json';
 
-const resources = {
-  en: { translation: { ...translationEN, terms: termsData.en || {} } },
-  he: { translation: { ...translationHE, terms: termsData.he || {} } },
-  ru: { translation: { ...translationRU, terms: termsData.ru || {} } },
-  es: { translation: { ...translationES, terms: termsData.es || {} } }
+const translations = {
+  en: translationEN, he: translationHE, ru: translationRU, es: translationES,
+  ar: translationAR, fr: translationFR, de: translationDE, pt: translationPT, it: translationIT
 };
+const resources = Object.fromEntries(
+  Object.entries(translations).map(([lang, text]) => [lang, { translation: { ...text, terms: termsData[lang] || {} } }])
+);
 
 i18n
   .use(LanguageDetector)
@@ -21,7 +28,7 @@ i18n
   .init({
     resources,
     fallbackLng: 'en',
-    supportedLngs: ['en', 'he', 'ru', 'es'],
+    supportedLngs: LANGS,
     nonExplicitSupportedLngs: true,
     load: 'languageOnly',
     detection: {

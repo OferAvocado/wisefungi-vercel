@@ -1,0 +1,637 @@
+{
+ "labels": {
+  "mushroom": "Champignon",
+  "latin": "Nom scientifique",
+  "known": "Surtout connu pour",
+  "when": "Quand le prendre",
+  "caps": "Gélules",
+  "extract": "Extrait",
+  "status": "Risque",
+  "substance": "Médicament ou substance",
+  "why": "Pourquoi",
+  "faq": "Questions fréquentes",
+  "updated": "Mis à jour",
+  "more": "Autres guides",
+  "mushrooms": "Les champignons",
+  "disclaimer": "Informations éducatives uniquement. Elles ne remplacent pas un avis médical. Si vous prenez des médicaments, si vous êtes enceinte ou si vous avez une maladie chronique, parlez-en à un médecin ou à un pharmacien avant de commencer.",
+  "do_not_combine": "Ne pas associer",
+  "use_caution": "Prudence",
+  "ask": "Seulement avec un médecin",
+  "potential_synergy": "Association possible",
+  "insufficient": "Données insuffisantes",
+  "none": "Non répertorié",
+  "noDataWhy": "Aucune information confirmée sur cette association. Cela ne veut pas dire qu'elle est sans danger.",
+  "medication": "Type de médicament",
+  "seeAll": "Toutes les interactions :",
+  "evening": "En bref"
+ },
+ "knownFor": {
+  "reishi": "Sommeil, calme et équilibre",
+  "lions_mane": "Mémoire, concentration et nerfs",
+  "cordyceps": "Énergie, endurance et respiration",
+  "chaga": "Antioxydants et soutien de la peau",
+  "turkey_tail": "Immunité et intestins",
+  "tremella": "Hydratation de la peau et articulations"
+ },
+ "meds": {
+  "anticoagulants": "Anticoagulants",
+  "diabetes": "Médicaments du diabète",
+  "pressure": "Médicaments de la tension",
+  "immuno": "Immunosuppresseurs",
+  "chemo": "Traitement du cancer",
+  "psych": "Antidépresseurs et médicaments psychiatriques"
+ },
+ "when": {
+  "reishi": "Le soir, environ une heure avant le coucher",
+  "lions_mane": "Le matin, à jeun",
+  "cordyceps": "Le matin, à jeun",
+  "chaga": "Le matin, à jeun",
+  "turkey_tail": "Le matin, à jeun",
+  "tremella": "Le matin ou le soir"
+ },
+ "guides": {
+  "mushrooms-for-sleep": {
+   "title": "Champignons pour le sommeil : dosage du reishi",
+   "description": "Quel champignon médicinal prendre pour dormir, pourquoi le reishi, quelle dose, à quelle heure, avec quoi ne pas l'associer et quand consulter.",
+   "intro": "Le reishi est le champignon médicinal le plus souvent associé au sommeil. Il est connu pour ses vertus apaisantes et se prend le soir, environ une heure avant le coucher.",
+   "sections": [
+    {
+     "h": "Pourquoi le reishi ?",
+     "link": "reishi",
+     "p": [
+      "Le reishi est utilisé en médecine traditionnelle chinoise depuis plus de 2 000 ans, surtout pour le calme, le sommeil et l'équilibre. Les autres champignons du site ont d'autres usages, et la plupart se prennent le matin."
+     ]
+    },
+    {
+     "h": "Comment prendre le reishi pour dormir",
+     "list": [
+      "Gélules : 500 à 1500 mg par jour. Extrait : 1 à 3 ml par jour.",
+      "Le soir, environ une heure avant le coucher.",
+      "Ne mangez rien pendant une à deux heures ensuite.",
+      "Commencez par la dose basse et observez comment votre corps réagit."
+     ]
+    },
+    {
+     "h": "Associations courantes, et celles qui demandent de la prudence",
+     "p": [
+      "Certaines personnes associent le reishi au magnésium, à la L-théanine ou à la glycine. Ce sont des associations populaires, mais rien ne prouve qu'elles marchent mieux.",
+      "Prudence avec le kava, l'ashwagandha, le 5-HTP, le L-tryptophane et le millepertuis."
+     ]
+    },
+    {
+     "h": "Qui ne devrait pas prendre de reishi pour dormir",
+     "list": [
+      "Les personnes sous anticoagulants ou antiplaquettaires, y compris l'aspirine et le clopidogrel.",
+      "Avant une opération : arrêtez deux semaines avant.",
+      "Les personnes qui prennent un traitement pour la tension, le diabète ou un immunosuppresseur, sauf accord du médecin.",
+      "Les femmes enceintes ou qui allaitent et les moins de 18 ans, sans avis médical."
+     ]
+    },
+    {
+     "h": "Quand consulter un médecin",
+     "p": [
+      "Une insomnie qui dure des semaines, des ronflements avec des pauses respiratoires ou une grosse fatigue dans la journée méritent une consultation. Un champignon ne la remplace pas."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Quel est le meilleur champignon pour dormir ?",
+     "Le reishi. C'est le champignon associé au calme et au sommeil, et il se prend le soir."
+    ],
+    [
+     "Combien de temps avant le coucher prendre le reishi ?",
+     "Environ une heure avant."
+    ],
+    [
+     "Peut-on prendre du reishi avec des somnifères ?",
+     "Seulement si un médecin ou un pharmacien est d'accord. Nous n'avons aucune information confirmée montrant que cette association est sans danger."
+    ]
+   ]
+  },
+  "mushrooms-for-focus": {
+   "title": "Concentration et mémoire : l'hydne hérisson",
+   "description": "Pourquoi l'hydne hérisson est surnommé le champignon du cerveau, quelle dose prendre et quand, avec quels médicaments ne pas l'associer et qui doit consulter.",
+   "intro": "L'hydne hérisson (Lion's Mane) est le champignon le plus connu pour la concentration et la mémoire. Il se prend le matin. Si vous prenez des antidépresseurs ou des anticoagulants, ne l'associez pas à ces traitements.",
+   "sections": [
+    {
+     "h": "Pourquoi l'hydne hérisson ?",
+     "link": "lions_mane",
+     "p": [
+      "L'hydne hérisson est surnommé le « champignon du cerveau ». On l'utilise pour soutenir la mémoire, la concentration et la clarté d'esprit."
+     ]
+    },
+    {
+     "h": "Comment le prendre",
+     "list": [
+      "Gélules : 500 à 1500 mg par jour. Extrait : 1 à 3 ml par jour.",
+      "Le matin, à jeun.",
+      "Ne mangez rien pendant une à deux heures ensuite.",
+      "Commencez par la dose basse."
+     ]
+    },
+    {
+     "h": "Avec quoi ne pas l'associer",
+     "list": [
+      "Antidépresseurs ISRS, IRSN, tricycliques et IMAO : association dangereuse, et les recherches sont limitées.",
+      "Anticoagulants : le champignon pourrait ralentir la coagulation du sang.",
+      "Médicaments du diabète : prudence, car la glycémie peut baisser.",
+      "Ginkgo et ginseng : souvent associés pour la concentration, mais ils ajoutent un risque de saignement ou de variation de la glycémie."
+     ]
+    },
+    {
+     "h": "Qui doit d'abord demander l'avis d'un médecin",
+     "p": [
+      "Les personnes qui prennent des médicaments psychiatriques ou qui ont des antécédents de trouble psychique grave, les femmes enceintes ou qui allaitent, et les moins de 18 ans. Arrêtez deux semaines avant une opération.",
+      "Des pertes de mémoire qui s'aggravent ou qui gênent la vie quotidienne doivent être examinées par un médecin."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Quel champignon pour la concentration ?",
+     "L'hydne hérisson est le champignon associé à la concentration et à la mémoire."
+    ],
+    [
+     "Quand prendre l'hydne hérisson ?",
+     "Le matin, à jeun."
+    ],
+    [
+     "Peut-on prendre l'hydne hérisson avec du Prozac ?",
+     "Non. Le Prozac est un ISRS, et ce site classe cette association comme dangereuse. N'arrêtez pas votre traitement sans votre médecin."
+    ]
+   ]
+  },
+  "mushrooms-for-energy": {
+   "title": "Champignons pour l'énergie et le sport : cordyceps",
+   "description": "Pourquoi le cordyceps est surnommé le champignon de l'énergie, quelle dose prendre et quand, café et sport, et qui ne devrait pas en prendre.",
+   "intro": "Le cordyceps est le champignon le plus connu pour l'énergie et l'endurance. Il se prend le matin à jeun. Il ne convient pas aux personnes sous anticoagulants ou sous IMAO.",
+   "sections": [
+    {
+     "h": "Pourquoi le cordyceps ?",
+     "link": "cordyceps",
+     "p": [
+      "Le cordyceps est surnommé le « champignon de l'énergie ». On l'utilise pour la vitalité, l'endurance sportive et le soutien de la respiration."
+     ]
+    },
+    {
+     "h": "Comment le prendre",
+     "list": [
+      "Gélules : 500 à 1500 mg par jour. Extrait : 1 à 3 ml par jour.",
+      "Le matin, à jeun.",
+      "Ne mangez rien pendant une à deux heures ensuite.",
+      "Commencez par la dose basse."
+     ]
+    },
+    {
+     "h": "Café, créatine et compléments pour le sport",
+     "p": [
+      "L'associer à la caféine est courant, mais c'est trop stimulant pour certaines personnes. Essayez d'abord chacun séparément.",
+      "Certaines personnes associent le cordyceps à la créatine, à la rhodiola ou à la CoQ10. Ce sont des associations populaires, mais rien ne prouve qu'elles marchent mieux."
+     ]
+    },
+    {
+     "h": "Qui ne devrait pas en prendre",
+     "list": [
+      "Les personnes sous anticoagulants ou sous IMAO.",
+      "Les personnes atteintes d'un cancer myéloïde.",
+      "Les personnes atteintes d'une maladie auto-immune active.",
+      "Les personnes qui prennent un traitement du diabète, du lithium, de la théophylline ou un immunosuppresseur, sauf accord du médecin.",
+      "Avant une opération : arrêtez deux semaines avant."
+     ]
+    },
+    {
+     "h": "Une fatigue qui ne passe pas",
+     "p": [
+      "Une fatigue qui dure des semaines peut venir d'une anémie, d'un problème de thyroïde ou d'une autre cause. Faites un bilan avant de chercher un complément."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Quel champignon donne de l'énergie ?",
+     "Le cordyceps est le champignon associé à l'énergie et à l'endurance."
+    ],
+    [
+     "Quand prendre le cordyceps ?",
+     "Le matin, à jeun."
+    ],
+    [
+     "Peut-on prendre le cordyceps avec du café ?",
+     "C'est une association courante, mais elle peut être trop stimulante. Commencez par une petite quantité."
+    ]
+   ]
+  },
+  "antidepressants": {
+   "title": "Champignons et antidépresseurs : ce qu'il faut éviter",
+   "description": "Hydne hérisson avec Prozac, Seroplex et autres antidépresseurs, cordyceps avec les IMAO, et ce que l'on sait des autres champignons. Tableau complet.",
+   "intro": "N'associez pas l'hydne hérisson aux antidépresseurs ISRS, IRSN, tricycliques ou IMAO. L'association est dangereuse et les recherches sont limitées. Le cordyceps ne doit pas non plus être pris avec les IMAO. N'arrêtez jamais un médicament pour prendre un champignon.",
+   "sections": [
+    {
+     "h": "Ce que l'on sait de chaque champignon",
+     "table": "med:psych"
+    },
+    {
+     "h": "ISRS, IRSN, tricycliques, IMAO : de quoi s'agit-il ?",
+     "p": [
+      "Ce sont quatre familles d'antidépresseurs. Le Prozac et le Seroplex, par exemple, sont des ISRS. Si vous ne savez pas à quelle famille appartient votre médicament, demandez à un pharmacien."
+     ]
+    },
+    {
+     "h": "Les autres compléments comptent aussi",
+     "p": [
+      "Le millepertuis, le 5-HTP et la SAMe sont parfois vendus avec des champignons dans des mélanges pour l'humeur. Ils peuvent être dangereux avec des antidépresseurs : lisez toute la liste des ingrédients."
+     ]
+    },
+    {
+     "h": "Vous les avez déjà pris ensemble ?",
+     "p": [
+      "Parlez-en à votre médecin ou à votre pharmacien en précisant ce que vous avez pris et en quelle quantité. Une agitation inhabituelle, des tremblements, de la fièvre, un cœur qui bat vite ou une confusion exigent des soins médicaux immédiats."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Peut-on prendre l'hydne hérisson avec du Prozac ou du Seroplex ?",
+     "Non. Ce site classe cette association comme dangereuse, et les recherches sont limitées."
+    ],
+    [
+     "Un champignon médicinal peut-il remplacer un antidépresseur ?",
+     "Non. Arrêter un médicament brusquement peut être dangereux. Ne changez rien sans votre médecin."
+    ],
+    [
+     "Et le reishi avec les antidépresseurs ?",
+     "Il n'y a pas assez de données sur cette association. Cela ne veut pas dire qu'elle est sans danger : demandez d'abord à un médecin."
+    ]
+   ]
+  },
+  "who-should-avoid": {
+   "title": "Qui ne devrait pas prendre de champignons médicinaux ?",
+   "description": "Contre-indications du reishi, de l'hydne hérisson, du cordyceps, du chaga, de la queue de dinde et du tremella : médicaments, grossesse, opération, reins.",
+   "intro": "Les champignons médicinaux ne conviennent pas à tout le monde. Anticoagulants, médicaments du diabète, antidépresseurs, opération prévue, grossesse et maladie rénale sont les principales raisons de s'arrêter et de demander l'avis d'un médecin.",
+   "sections": [
+    {
+     "h": "Contre-indications par champignon",
+     "table": "contra"
+    },
+    {
+     "h": "Les règles valables pour tous",
+     "list": [
+      "N'en prenez pas si vous êtes sensible aux champignons.",
+      "Arrêtez deux semaines avant une opération.",
+      "Demandez d'abord à un médecin si vous êtes enceinte, si vous allaitez ou si vous prévoyez une grossesse.",
+      "Avant 18 ans, seulement avec un avis médical."
+     ]
+    },
+    {
+     "h": "Quand arrêter tout de suite",
+     "p": [
+      "Une éruption cutanée, un gonflement, une gêne pour respirer ou un saignement inhabituel : arrêtez et consultez en urgence."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Peut-on prendre des champignons médicinaux pendant la grossesse ?",
+     "Pas sans l'avis d'un médecin. Pour les six champignons, ce site conseille de demander d'abord si vous êtes enceinte, si vous allaitez ou si vous prévoyez une grossesse."
+    ],
+    [
+     "Quel champignon est déconseillé en cas de maladie rénale ?",
+     "Le chaga. Il est riche en oxalates et peut surcharger les reins."
+    ],
+    [
+     "Les enfants peuvent-ils prendre des champignons médicinaux ?",
+     "Avant 18 ans, seulement après en avoir parlé à un médecin."
+    ]
+   ]
+  },
+  "medicinal-mushrooms": {
+   "title": "Champignons médicinaux : le guide complet du débutant",
+   "description": "Que sont les champignons médicinaux, en quoi diffèrent reishi, hydne hérisson, cordyceps, chaga, queue de dinde et tremella, comment les prendre et qui doit être prudent.",
+   "intro": "Les champignons médicinaux sont utilisés en médecine traditionnelle, surtout en Chine et au Japon, pour soutenir la santé. Les six plus courants sont le reishi, l'hydne hérisson, le cordyceps, le chaga, la queue de dinde et le tremella. Ils ne sont pas psychédéliques, et chacun a son propre usage.",
+   "sections": [
+    {
+     "h": "Les six champignons en un coup d'œil",
+     "table": "overview"
+    },
+    {
+     "h": "Comment prendre les champignons médicinaux ?",
+     "p": [
+      "Les formes courantes sont l'extrait liquide et les gélules. La plupart se prennent le matin à jeun, en attendant une à deux heures avant de manger. Le reishi fait exception : il se prend plutôt le soir, environ une heure avant le coucher.",
+      "Commencez par un seul champignon à faible dose et observez comment votre corps réagit avant d'en ajouter un autre."
+     ]
+    },
+    {
+     "h": "Qui doit être prudent ?",
+     "list": [
+      "Les personnes qui prennent des anticoagulants, un traitement du diabète ou de la tension, ou des immunosuppresseurs.",
+      "Avant une opération : arrêtez deux semaines avant.",
+      "Les femmes enceintes, qui allaitent ou qui prévoient une grossesse.",
+      "Les moins de 18 ans.",
+      "Les personnes sensibles aux champignons.",
+      "Les personnes atteintes d'une maladie rénale : le chaga est riche en oxalates."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Les champignons médicinaux sont-ils psychédéliques ?",
+     "Non. Le reishi, l'hydne hérisson, le cordyceps, le chaga, la queue de dinde et le tremella ne sont pas psychoactifs et ne provoquent pas d'hallucinations."
+    ],
+    [
+     "Par quel champignon médicinal commencer ?",
+     "Tout dépend de votre objectif. On commence en général par le reishi pour le sommeil et le calme, l'hydne hérisson pour la concentration et la mémoire, et le cordyceps pour l'énergie."
+    ],
+    [
+     "Les champignons médicinaux peuvent-ils remplacer un médicament ?",
+     "Non. Ce sont des compléments. N'arrêtez et ne changez aucun traitement sans votre médecin."
+    ]
+   ]
+  },
+  "which-mushroom": {
+   "title": "Quel champignon médicinal choisir selon votre objectif ?",
+   "description": "Comment choisir un champignon médicinal selon ce que vous voulez soutenir : sommeil, concentration, énergie, immunité, intestins ou peau, et que vérifier avant.",
+   "intro": "Choisissez selon votre objectif : reishi pour le sommeil et le calme, hydne hérisson pour la concentration et la mémoire, cordyceps pour l'énergie, queue de dinde pour l'immunité et les intestins, chaga pour les antioxydants et tremella pour la peau.",
+   "sections": [
+    {
+     "h": "Pour le sommeil et le calme : le reishi",
+     "link": "reishi",
+     "p": [
+      "Le reishi est considéré comme le plus apaisant des six et se prend le soir. Il convient moins si vous prenez des anticoagulants ou un traitement du diabète ou de la tension."
+     ]
+    },
+    {
+     "h": "Pour la concentration et la mémoire : l'hydne hérisson",
+     "link": "lions_mane",
+     "p": [
+      "L'hydne hérisson est surnommé le « champignon du cerveau » et se prend le matin. Si vous prenez des médicaments psychiatriques, demandez d'abord à un médecin."
+     ]
+    },
+    {
+     "h": "Pour l'énergie et l'endurance : le cordyceps",
+     "link": "cordyceps",
+     "p": [
+      "Le cordyceps plaît aux sportifs et aux personnes fatiguées. Prenez-le le matin. Il ne convient pas en cas de maladie auto-immune active."
+     ]
+    },
+    {
+     "h": "Pour l'immunité et les intestins : la queue de dinde",
+     "link": "turkey_tail",
+     "p": [
+      "La queue de dinde est utilisée pour soutenir le système immunitaire et le microbiote intestinal. Si vous prenez des médicaments qui freinent l'immunité, n'en prenez pas sans médecin."
+     ]
+    },
+    {
+     "h": "Pour les antioxydants : le chaga",
+     "link": "chaga",
+     "p": [
+      "Le chaga est connu pour sa richesse en antioxydants. Il ne convient pas aux personnes atteintes d'une maladie rénale ou sous anticoagulants."
+     ]
+    },
+    {
+     "h": "Pour la peau : le tremella",
+     "link": "tremella",
+     "p": [
+      "Le tremella, le « champignon de la beauté », est connu pour retenir l'eau et sert à soutenir l'hydratation de la peau. Il se prend le matin ou le soir."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Quel champignon est bon pour le sommeil ?",
+     "Le reishi. Il se prend en général environ une heure avant le coucher."
+    ],
+    [
+     "Quel champignon pour la concentration ?",
+     "L'hydne hérisson. Il se prend en général le matin, à jeun."
+    ],
+    [
+     "Quel champignon donne un coup de fouet ?",
+     "Le cordyceps. Il se prend en général le matin plutôt que le soir."
+    ],
+    [
+     "Peut-on prendre plusieurs champignons ensemble ?",
+     "Commencez par un seul, et n'en ajoutez un autre qu'après avoir vu que votre corps réagit bien."
+    ]
+   ]
+  },
+  "dosage": {
+   "title": "Dosage des champignons médicinaux : combien et quand",
+   "description": "Tableau de dosage du reishi, de l'hydne hérisson, du cordyceps, du chaga, de la queue de dinde et du tremella, en gélules et en extrait, avec le bon moment.",
+   "intro": "Le tableau indique la dose habituelle de chaque champignon, en gélules et en extrait liquide. Ce sont des fourchettes générales. Commencez par le bas et adaptez selon la réaction de votre corps.",
+   "sections": [
+    {
+     "h": "Tableau de dosage",
+     "table": "dosage"
+    },
+    {
+     "h": "Gélules ou extrait ?",
+     "p": [
+      "Les gélules sont pratiques et donnent une dose fixe. L'extrait liquide se mesure en millilitres, ce qui permet de changer la quantité petit à petit. Lisez toujours l'étiquette du produit, car la concentration varie d'un fabricant à l'autre."
+     ]
+    },
+    {
+     "h": "Des règles simples",
+     "list": [
+      "Commencez par la dose la plus faible.",
+      "Ajoutez un seul champignon à la fois.",
+      "Attendez une à deux heures avant de manger.",
+      "Arrêtez deux semaines avant une opération.",
+      "Arrêtez et demandez à un médecin en cas de réaction inhabituelle."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Quand prendre le reishi ?",
+     "Le soir, environ une heure avant le coucher."
+    ],
+    [
+     "Quand prendre l'hydne hérisson ?",
+     "Le matin, à jeun."
+    ],
+    [
+     "Combien de temps avant une opération faut-il arrêter ?",
+     "Deux semaines avant, et prévenez l'équipe médicale."
+    ]
+   ]
+  },
+  "drug-interactions": {
+   "title": "Champignons médicinaux et médicaments : le tableau",
+   "description": "Quels champignons médicinaux ne pas associer aux anticoagulants, aux traitements du diabète, de la tension ou du cancer, aux immunosuppresseurs et aux psychotropes.",
+   "intro": "Les associations qui demandent le plus d'attention concernent les anticoagulants, les médicaments du diabète et les immunosuppresseurs. Si vous en prenez, ne commencez pas un champignon médicinal avant d'en avoir parlé à un médecin ou à un pharmacien.",
+   "sections": [
+    {
+     "h": "Tableau par type de médicament",
+     "table": "matrix"
+    },
+    {
+     "h": "Comment lire le tableau",
+     "p": [
+      "« Ne pas associer » signale un risque élevé. « Prudence » signale une association qui demande un suivi et un avis médical. « Données insuffisantes » ne veut pas dire que l'association est sans danger, seulement qu'il n'y a pas d'information confirmée."
+     ]
+    },
+    {
+     "h": "La liste complète pour chaque champignon",
+     "table": "interactionLinks"
+    }
+   ],
+   "faq": [
+    [
+     "Quels champignons sont risqués avec les anticoagulants ?",
+     "Le reishi, l'hydne hérisson, le cordyceps et le chaga sont signalés sur ce site comme à éviter avec les anticoagulants tels que la warfarine."
+    ],
+    [
+     "Peut-on prendre des champignons médicinaux avec un traitement du diabète ?",
+     "Seulement avec un médecin. Plusieurs champignons peuvent faire baisser la glycémie et, avec le médicament, elle peut descendre trop bas."
+    ],
+    [
+     "Que dire à mon médecin ?",
+     "Quel champignon, la dose et la forme, et tous les médicaments et compléments que vous prenez."
+    ]
+   ]
+  },
+  "blood-thinners": {
+   "title": "Champignons médicinaux et anticoagulants : les risques",
+   "description": "Reishi, hydne hérisson, cordyceps et chaga avec warfarine, aspirine ou clopidogrel : le risque, ce que l'on sait de chacun et que faire avant une opération.",
+   "intro": "Le reishi, l'hydne hérisson, le cordyceps et le chaga ne doivent pas être associés aux médicaments qui fluidifient le sang, comme la warfarine, l'aspirine ou le clopidogrel. Ils peuvent augmenter le risque de saignement.",
+   "sections": [
+    {
+     "h": "Ce que l'on sait de chaque champignon",
+     "table": "med:anticoagulants"
+    },
+    {
+     "h": "Et si vous avez déjà pris les deux ?",
+     "p": [
+      "N'arrêtez pas votre médicament de vous-même. Arrêtez le champignon et parlez-en à votre médecin ou à votre pharmacien. Un saignement qui ne s'arrête pas, des selles noires ou un coup à la tête exigent des soins urgents."
+     ]
+    },
+    {
+     "h": "Avant une opération ou des soins dentaires",
+     "p": [
+      "Arrêtez les champignons médicinaux deux semaines avant une opération et prévenez l'équipe médicale. Prévenez aussi votre dentiste avant une extraction ou un implant."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Peut-on prendre du reishi avec de l'aspirine ?",
+     "Ce n'est pas conseillé. Le reishi peut augmenter le risque de saignement avec les antiplaquettaires comme l'aspirine."
+    ],
+    [
+     "Existe-t-il un champignon sans risque avec la warfarine ?",
+     "Sans avis médical, aucun champignon ne peut être considéré comme sûr avec la warfarine. Pour la queue de dinde et le tremella, on manque simplement d'informations."
+    ]
+   ]
+  },
+  "diabetes-medication": {
+   "title": "Champignons médicinaux et diabète : à surveiller",
+   "description": "Pourquoi le reishi, le chaga, le cordyceps, l'hydne hérisson et la queue de dinde demandent de la prudence avec l'insuline et la metformine. Signes d'hypoglycémie.",
+   "intro": "Plusieurs champignons médicinaux peuvent faire baisser la glycémie. Avec l'insuline, la metformine ou un autre antidiabétique, elle peut descendre trop bas. Sur ce site, le chaga est classé « à éviter », et les autres demandent de la prudence.",
+   "sections": [
+    {
+     "h": "Ce que l'on sait de chaque champignon",
+     "table": "med:diabetes"
+    },
+    {
+     "h": "Les signes d'une hypoglycémie",
+     "p": [
+      "Tremblements, sueurs, faim soudaine, cœur qui bat vite, confusion ou faiblesse. Si cela arrive, mesurez votre glycémie et suivez le plan donné par votre médecin. Une perte de connaissance est une urgence."
+     ]
+    },
+    {
+     "h": "Avant de commencer",
+     "list": [
+      "Parlez-en à votre médecin ou à l'équipe qui suit votre diabète.",
+      "Ne changez pas la dose d'un médicament de vous-même.",
+      "Si votre médecin est d'accord, commencez par une petite dose et mesurez votre glycémie plus souvent."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Les champignons médicinaux soignent-ils le diabète ?",
+     "Non. Ils ne remplacent pas le traitement du diabète, et il ne faut pas arrêter un médicament à cause d'eux."
+    ],
+    [
+     "Peut-on prendre du reishi avec de la metformine ?",
+     "Seulement si votre médecin est d'accord et si vous surveillez votre glycémie, car l'association peut trop la faire baisser."
+    ]
+   ]
+  },
+  "reishi-vs-lions-mane": {
+   "title": "Reishi ou hydne hérisson : quelle différence ?",
+   "description": "Reishi et hydne hérisson comparés : à quoi sert chacun, quand le prendre, dosage, sécurité et comment choisir entre les deux.",
+   "intro": "Le reishi convient à ceux qui cherchent le sommeil et le calme, et se prend le soir. L'hydne hérisson convient à ceux qui cherchent la concentration et la mémoire, et se prend le matin.",
+   "sections": [
+    {
+     "h": "Comparaison rapide",
+     "table": "compare:reishi,lions_mane"
+    },
+    {
+     "h": "Quand choisir le reishi",
+     "link": "reishi",
+     "p": [
+      "Quand le souci principal est le stress, l'endormissement ou un sommeil agité, et que vous ne prenez ni anticoagulants ni traitement de la tension ou du diabète."
+     ]
+    },
+    {
+     "h": "Quand choisir l'hydne hérisson",
+     "link": "lions_mane",
+     "p": [
+      "Quand l'objectif est la concentration, la mémoire ou la clarté d'esprit dans la journée, et que vous ne prenez ni anticoagulants ni médicaments psychiatriques."
+     ]
+    },
+    {
+     "h": "Peut-on les associer ?",
+     "p": [
+      "La liste d'interactions du site ne contient pas de mise en garde contre la prise des deux ensemble, mais chacun peut agir sur la coagulation et la glycémie. Commencez par un seul, et n'ajoutez l'autre qu'après avoir vu comment votre corps réagit."
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Reishi ou hydne hérisson contre l'anxiété ?",
+     "Le reishi est davantage associé au calme et au sommeil. L'hydne hérisson est cité sur ce site pour l'anxiété légère. Une anxiété qui dure mérite de consulter un professionnel."
+    ],
+    [
+     "Peut-on prendre les deux le même jour ?",
+     "En général, on prend l'hydne hérisson le matin et le reishi le soir, après avoir essayé chacun séparément."
+    ]
+   ]
+  }
+ },
+ "about": {
+  "title": "À propos de Wise Fungi",
+  "description": "Qui est derrière Wise Fungi, pourquoi le site a été créé, ce qu'il contient et comment lire ses informations sur les champignons médicinaux.",
+  "intro": "Wise Fungi est un site d'information sur les champignons médicinaux, créé pour rendre ces informations accessibles à tous.",
+  "sections": [
+   {
+    "h": "Qui est derrière le site",
+    "p": [
+     "Je réponds des informations de ce site. J'ai passé un an à me former sur les champignons médicinaux et j'ai créé un site d'information ouvert à tous."
+    ]
+   },
+   {
+    "h": "Ce que vous trouverez ici",
+    "p": [
+     "Des informations sur six champignons : reishi, hydne hérisson, cordyceps, chaga, queue de dinde et tremella. Chacun a une page sur ses usages, son dosage et ses contre-indications, et une autre sur son association avec des médicaments et des compléments. Le site est disponible en neuf langues."
+    ]
+   },
+   {
+    "h": "Comment lire ces informations",
+    "list": [
+     "« Ne pas associer » signale un risque élevé.",
+     "« Prudence » signale une association qui demande un avis médical et un suivi.",
+     "« Données insuffisantes » ne veut pas dire que l'association est sans danger."
+    ]
+   },
+   {
+    "h": "Ce que le site ne fait pas",
+    "p": [
+     "Le site ne pose pas de diagnostic, ne soigne pas et ne remplace ni un médecin ni un pharmacien. N'arrêtez et ne changez aucun médicament à cause de ce que vous avez lu ici."
+    ]
+   }
+  ]
+ }
+}

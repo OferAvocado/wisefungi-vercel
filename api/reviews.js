@@ -6,6 +6,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const hasHebrew = (text) => /[\u0590-\u05FF]/.test(text);
 const hasCyrillic = (text) => /[\u0400-\u04FF]/.test(text);
+const hasArabic = (text) => /[\u0600-\u06FF]/.test(text);
+const latinLangs = ['en', 'es', 'fr', 'de', 'pt', 'it'];
 const hasLatinOnly = (text) => /^[a-zA-Z0-9\s.,\/#!$%\^&\*;:{}=\-_`~()?"'’\n\r]*$/.test(text);
 
 const nameOverrides = {
@@ -39,20 +41,21 @@ function getOverrideName(name, lang) {
   if (!name) return null;
   const normalized = name.trim();
   const lower = normalized.toLowerCase();
-  if (nameOverrides[normalized]) {
-    return nameOverrides[normalized][lang] || null;
-  }
-  if (nameOverrides[lower]) {
-    return nameOverrides[lower][lang] || null;
-  }
-  return null;
+  const names = nameOverrides[normalized] || nameOverrides[lower];
+  if (!names) return null;
+  return names[lang] || (latinLangs.includes(lang) ? names.en : null);
 }
 
 const anonymousTranslations = {
   he: 'אנונימי',
   en: 'Anonymous',
   es: 'Anónimo',
-  ru: 'Аноним'
+  ru: 'Аноним',
+  ar: 'مجهول',
+  fr: 'Anonyme',
+  de: 'Anonym',
+  pt: 'Anônimo',
+  it: 'Anonimo'
 };
 
 function getAnonymousName(name, lang) {
@@ -80,23 +83,18 @@ function cleanName(translated, lang) {
   return cleaned;
 }
 
-async function translateString(text, targetLang) {
+// Throws when the service is unavailable, so that a failure is never saved as a translation.
+async function translateString(text, targetLang, attempt = 1) {
   if (!text) return text;
-  try {
-    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
-    const res = await fetchApi(url);
-    if (!res.ok) {
-      if (res.status === 429) {
-        await sleep(1000);
-        return translateString(text, targetLang);
-      }
-      return text;
-    }
-    const json = await res.json();
-    return json[0].map(x => x[0]).join('');
-  } catch(e) {
-    return text;
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
+  const res = await fetchApi(url, { signal: AbortSignal.timeout(5000) });
+  if (res.status === 429 && attempt < 3) {
+    await sleep(1000);
+    return translateString(text, targetLang, attempt + 1);
   }
+  if (!res.ok) throw new Error(`Translation failed: HTTP ${res.status}`);
+  const json = await res.json();
+  return json[0].map(x => x[0]).join('');
 }
 
 async function translateName(name, targetLang) {
@@ -108,10 +106,11 @@ async function translateName(name, targetLang) {
 
   if (targetLang === 'he' && hasHebrew(name)) return name;
   if (targetLang === 'ru' && hasCyrillic(name)) return name;
-  if ((targetLang === 'en' || targetLang === 'es') && hasLatinOnly(name)) return name;
+  if (targetLang === 'ar' && hasArabic(name)) return name;
+  if (latinLangs.includes(targetLang) && hasLatinOnly(name)) return name;
 
   // Only use prefix if translating a Hebrew name to a non-Hebrew language
-  if (hasHebrew(name) && targetLang !== 'he') {
+  if (hasHebrew(name) && ['en', 'es', 'ru'].includes(targetLang)) {
     const query = `האדם בשם ${name}`;
     const translated = await translateString(query, targetLang);
     return cleanName(translated, targetLang);
@@ -125,6 +124,7 @@ async function translateComment(comment, targetLang) {
   if (!comment) return comment;
   if (targetLang === 'he' && hasHebrew(comment)) return comment;
   if (targetLang === 'ru' && hasCyrillic(comment)) return comment;
+  if (targetLang === 'ar' && hasArabic(comment)) return comment;
   if (targetLang === 'en' && hasLatinOnly(comment)) return comment;
   return await translateString(comment, targetLang);
 }
@@ -184,14 +184,17 @@ export default async function handler(req, res) {
       for (let r of rows) {
         const trans = r.translations || {};
         let rowUpdated = false;
-        for (let lang of ['en', 'es', 'ru', 'he']) {
-          if (!trans[lang]) {
-             trans[lang] = {
-               name: await translateName(r.name, lang),
-               comment: await translateComment(r.comment, lang)
-             };
-             rowUpdated = true;
-          }
+        const missing = ['en', 'es', 'ru', 'he', 'ar', 'fr', 'de', 'pt', 'it'].filter((lang) => !trans[lang]);
+        if (missing.length) {
+          await Promise.all(missing.map(async (lang) => {
+            try {
+              const [name, comment] = await Promise.all([translateName(r.name, lang), translateComment(r.comment, lang)]);
+              trans[lang] = { name, comment };
+              rowUpdated = true;
+            } catch (err) {
+              console.warn(`Review ${r.id} (${lang}): ${err.message}`); // tried again on the next request
+            }
+          }));
         }
         if (rowUpdated) {
           await sql`UPDATE reviews SET translations = ${JSON.stringify(trans)}::jsonb WHERE id = ${r.id}`;

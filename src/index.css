@@ -12,7 +12,7 @@
   --accent-glow: rgba(34, 197, 94, 0.5);
 
   /* Font settings - Premium Typography */
-  font-family: 'Assistant', 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Assistant', 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
   color-scheme: dark;
   color: var(--text-primary);
   background-color: var(--bg-primary);

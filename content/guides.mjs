@@ -1,6 +1,7 @@
 // Text of the guide pages. Facts come from the mushroom pages of the site;
 // tables marked { table: ... } are filled from the site's own data at build time.
 import { MORE_GUIDES } from './guides-more.mjs';
+import { EXTRA_GUIDES } from './i18n/index.mjs';
 
 export const KNOWN_FOR = {
   he: { reishi: 'שינה, רוגע ואיזון', lions_mane: 'זיכרון, ריכוז ומערכת העצבים', cordyceps: 'אנרגיה, סיבולת ונשימה', chaga: 'נוגדי חמצון ותמיכה בעור', turkey_tail: 'מערכת החיסון והמעיים', tremella: 'לחות העור והמפרקים' },
@@ -11,7 +12,8 @@ export const KNOWN_FOR = {
 const M = { he: 'בבוקר, על קיבה ריקה', en: 'Morning, on an empty stomach', es: 'Por la mañana, en ayunas', ru: 'Утром, натощак' };
 const EV = { he: 'בערב, כשעה לפני השינה', en: 'Evening, about an hour before bed', es: 'Por la noche, una hora antes de dormir', ru: 'Вечером, примерно за час до сна' };
 const ANY = { he: 'בבוקר או בערב', en: 'Morning or evening', es: 'Por la mañana o por la noche', ru: 'Утром или вечером' };
-export const WHEN = (l) => ({ reishi: EV[l], lions_mane: M[l], cordyceps: M[l], chaga: M[l], turkey_tail: M[l], tremella: ANY[l] });
+const WHENS = {};
+export const WHEN = (l) => (WHENS[l] || { reishi: EV[l], lions_mane: M[l], cordyceps: M[l], chaga: M[l], turkey_tail: M[l], tremella: ANY[l] });
 
 export const LABELS = {
   he: { mushroom: 'פטרייה', latin: 'שם מדעי', known: 'ידועה בעיקר בזכות', when: 'מתי לוקחים', caps: 'קפסולות', extract: 'תמצית', status: 'סיכון', substance: 'תרופה או חומר', why: 'למה', faq: 'שאלות נפוצות', updated: 'עודכן', more: 'עוד מדריכים', mushrooms: 'הפטריות', disclaimer: 'מידע חינוכי בלבד. הוא אינו מחליף ייעוץ רפואי. אם אתם נוטלים תרופות, בהריון או חולים במחלה כרונית, דברו עם רופא או רוקח לפני שמתחילים.', do_not_combine: 'לא לשלב', use_caution: 'זהירות', ask: 'רק באישור רופא', potential_synergy: 'שילוב אפשרי', insufficient: 'אין מספיק מידע', none: 'לא מופיע במאגר', noDataWhy: 'אין מידע מאושר על השילוב. זה לא אומר שהוא בטוח.', medication: 'סוג תרופה', seeAll: 'כל האינטראקציות של', evening: 'סיכום קצר' },
@@ -372,3 +374,12 @@ export const GUIDE_CONTENT = {
     }
   }
 };
+
+// The languages that are not written above come from content/i18n/<lang>.json.
+for (const [lang, x] of Object.entries(EXTRA_GUIDES)) {
+  LABELS[lang] = x.labels;
+  KNOWN_FOR[lang] = x.knownFor;
+  WHENS[lang] = x.when;
+  for (const [key, name] of Object.entries(x.meds)) MEDS[key][lang] = name;
+  for (const [slug, guide] of Object.entries(x.guides)) GUIDE_CONTENT[slug][lang] = guide;
+}

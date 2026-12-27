@@ -16,85 +16,28 @@
       "permanent": true
     },
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept-language",
-          "value": "(?:he|iw).*"
-        }
-      ],
-      "destination": "/he",
-      "permanent": false
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept-language",
-          "value": "es.*"
-        }
-      ],
-      "destination": "/es",
-      "permanent": false
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept-language",
-          "value": "ru.*"
-        }
-      ],
-      "destination": "/ru",
-      "permanent": false
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept-language"
-        }
-      ],
-      "destination": "/en",
-      "permanent": false
-    },
-    {
-      "source": "/",
-      "destination": "/he",
-      "permanent": false
-    },
-    {
-      "source": "/:lang(he|en|es|ru)/mushroom/:id",
+      "source": "/:lang(he|en|es|ru|ar|fr|de|pt|it)/mushroom/:id",
       "destination": "/:lang/mushrooms/:id",
       "permanent": true
     },
     {
-      "source": "/:lang(he|en|es|ru)/mushrooms/:id/info",
+      "source": "/:lang(he|en|es|ru|ar|fr|de|pt|it)/mushrooms/:id/info",
       "destination": "/:lang/mushrooms/:id",
       "permanent": true
     },
     {
-      "source": "/:lang(he|en|es|ru)/interactions/lions-mane/:rest*",
+      "source": "/:lang(he|en|es|ru|ar|fr|de|pt|it)/interactions/lions-mane/:rest*",
       "destination": "/:lang/mushrooms/lions_mane/interactions",
       "permanent": true
     },
     {
-      "source": "/:lang(he|en|es|ru)/interactions/turkey-tail/:rest*",
+      "source": "/:lang(he|en|es|ru|ar|fr|de|pt|it)/interactions/turkey-tail/:rest*",
       "destination": "/:lang/mushrooms/turkey_tail/interactions",
       "permanent": true
     },
     {
-      "source": "/:lang(he|en|es|ru)/interactions/:id/:rest*",
+      "source": "/:lang(he|en|es|ru|ar|fr|de|pt|it)/interactions/:id/:rest*",
       "destination": "/:lang/mushrooms/:id/interactions",
-      "permanent": true
-    },
-    {
-      "source": "/fr/:path*",
-      "destination": "/en",
       "permanent": true
     }
   ],
@@ -108,7 +51,7 @@
       "destination": "/index.html"
     },
     {
-      "source": "/:lang(he|en|es|ru)/mushrooms/:path*",
+      "source": "/:lang(he|en|es|ru|ar|fr|de|pt|it)/mushrooms/:path*",
       "destination": "/index.html"
     }
   ],
