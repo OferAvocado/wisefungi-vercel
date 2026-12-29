@@ -42,17 +42,17 @@ html, body {
   max-width: 100%;
 }
 
-/* Custom arrow cursor, same artwork as The Organized Chaos Project.
-   Elements with a `cursor: pointer` class use --cursor-pointer. */
+/* Custom arrow cursor, same artwork as The Organized Chaos Project,
+   plus a thin white outline. Elements with a `cursor: pointer` class use --cursor-pointer. */
 @media (hover: hover) and (pointer: fine) {
   html:not(.acc-standard-cursor) {
-    --cursor-pointer: url('./assets/cursors/pointer.png') 14 13, pointer;
-    cursor: url('./assets/cursors/cursor.png') 1 1, auto;
+    --cursor-pointer: url('./assets/cursors/pointer.png') 16 15, pointer;
+    cursor: url('./assets/cursors/cursor.png') 3 3, auto;
   }
 
   html:not(.acc-standard-cursor):active {
-    --cursor-pointer: url('./assets/cursors/pointer-active.png') 14 13, pointer;
-    cursor: url('./assets/cursors/cursor-active.png') 1 1, auto;
+    --cursor-pointer: url('./assets/cursors/pointer-active.png') 16 15, pointer;
+    cursor: url('./assets/cursors/cursor-active.png') 3 3, auto;
   }
 
   html:not(.acc-standard-cursor) :is(button:not(:disabled), a, input:not(:disabled), select:not(:disabled), textarea:not(:disabled), label, summary, [role="button"], [style*="cursor: pointer"]),
