@@ -15,7 +15,6 @@ import { useAnalytics } from './hooks/useAnalytics';
 import SEO from './components/SEO';
 import SiteLinks from './components/SiteLinks';
 import { DB_LANGS, EXTRA_LANGS, LANGS, LANG_LABELS, NAMES, homeMeta, homePath, isRtl, mushroomMeta, mushroomPath, rememberLang } from './seo/site';
-import CursorParticles from './components/CursorParticles';
 import './App.css';
 
 // Admin tools: visitors never download them.
@@ -1577,7 +1576,6 @@ function App() {
       // Force admin login if trying to view analytics without token
       return (
         <div style={{ background: '#111', minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-          <CursorParticles />
           <AdminAuthModal 
             isOpen={true} 
             onClose={() => window.location.href = '/'} 
@@ -1593,7 +1591,6 @@ function App() {
     }
     return (
       <>
-        <CursorParticles />
         <AnalyticsDashboard onBack={() => window.location.href = '/'} />
       </>
     );
@@ -1601,7 +1598,6 @@ function App() {
 
   return (
     <div className={`app-container ${isAdmin ? 'is-admin' : ''} ${isAdmin && !isVisualEditorOpen ? 'is-admin-bar-visible' : ''}`}>
-      <CursorParticles />
       <SEO meta={pageMeta} />
       
       <style dangerouslySetInnerHTML={{__html: `

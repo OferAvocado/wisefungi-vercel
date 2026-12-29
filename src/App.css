@@ -29,12 +29,6 @@ html,body {
   overflow-x:hidden;
   max-width:100%}
 
-@media (pointer: fine) {
-  html:not(.acc-standard-cursor) *,html:not(.acc-standard-cursor) *:before,html:not(.acc-standard-cursor) *:after {
-  cursor:none!important}
-
-}
-
 body {
   min-height:100vh;
   width:100%;
@@ -167,7 +161,7 @@ to {
   font-weight:800;
   letter-spacing:-.06em;
   color:#fff;
-  cursor:pointer}
+  cursor:var(--cursor-pointer,pointer)}
 
 .lang-selector {
   position:relative}
@@ -183,7 +177,7 @@ to {
   gap:.6rem;
   padding:.5rem 1rem;
   border-radius:99px;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   transition:all .3s cubic-bezier(.16,1,.3,1);
   font-weight:700;
   font-size:.85rem;
@@ -225,7 +219,7 @@ to {
   display:flex;
   align-items:center;
   border-radius:12px;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   font-weight:600;
   transition:all .2s ease;
   font-size:.95rem;
@@ -479,7 +473,7 @@ to {
   border-radius:99px;
   font-size:1.1rem;
   font-weight:700;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   transition:all .3s cubic-bezier(.16,1,.3,1);
   box-shadow:0 4px 20px -5px #0000004d}
 
@@ -556,7 +550,7 @@ to {
   align-items:center;
   justify-content:center;
   gap:1rem;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   transition:all .4s cubic-bezier(.16,1,.3,1)}
 
 .primary-btn:hover {
@@ -662,7 +656,7 @@ to {
   text-align:center;
   position:relative;
   overflow:hidden;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   transition:all .4s cubic-bezier(.16,1,.3,1);
   border-radius:16px;
   background:var(--mush-bottom, var(--bg-glass));
@@ -830,7 +824,7 @@ to {
   gap:.5rem!important;
   color:#fff!important;
   text-decoration:none!important;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   transition:all .3s ease;
   font-size:1.02rem!important;
   font-weight:700!important}
@@ -882,7 +876,7 @@ to {
   background:transparent;
   border:none;
   color:#fff9;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -1003,7 +997,7 @@ to {
   padding:.6rem 1.2rem;
   font-size:1.1rem;
   font-weight:700;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   border-radius:12px;
   transition:all .3s cubic-bezier(.16,1,.3,1);
   text-shadow:none!important;
@@ -1037,7 +1031,7 @@ to {
   align-items:center;
   justify-content:center;
   font-size:1.8rem;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   z-index:10;
   transition:background .3s}
 
@@ -1162,7 +1156,7 @@ to {
   color:#6ee7b7;
   padding:.35rem .9rem;
   border-radius:8px;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   transition:all .25s cubic-bezier(.16,1,.3,1);
   font-size:.82rem;
   font-weight:600;
@@ -1216,7 +1210,7 @@ to {
   border-radius:12px;
   color:#fff;
   font-weight:800;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   transition:transform .2s,box-shadow .2s}
 
 .login-submit:hover {
@@ -1234,7 +1228,7 @@ to {
   display:flex;
   align-items:center;
   gap:.5rem;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   z-index:10;
   box-shadow:0 4px 15px #0000004d,inset 0 1px #10b98126;
   margin-right:auto;
@@ -1299,7 +1293,7 @@ to {
   color:#6ee7b7;
   padding:.4rem .7rem;
   border-radius:8px;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   transition:all .2s ease;
   display:inline-flex;
   align-items:center;
@@ -1413,7 +1407,7 @@ to {
   border:1px solid rgba(16,185,129,.3);
   color:#6ee7b7;
   border-radius:8px;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   transition:all .25s cubic-bezier(.16,1,.3,1);
   display:flex;
   align-items:center;
@@ -1681,7 +1675,7 @@ html,body {
   font-size:1.15rem;
   font-weight:700;
   border-radius:16px;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   box-shadow:0 0 20px #22c55e40;
   transition:all .3s cubic-bezier(.16,1,.3,1)}
 
@@ -1788,7 +1782,7 @@ html,body {
   font-size:2.4rem!important;
   font-weight:300!important;
   line-height:1!important;
-  cursor:pointer!important;
+  cursor:var(--cursor-pointer,pointer)!important;
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
@@ -1857,7 +1851,7 @@ html,body {
 
 .star-icon-clickable {
   font-size:1.8rem;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   color:#fff3;
   transition:all .2s ease}
 
@@ -1882,7 +1876,7 @@ html,body {
   font-weight:700;
   padding:.8rem 2rem;
   border-radius:12px;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   display:flex;
   align-items:center;
   font-size:1rem;
@@ -1900,7 +1894,7 @@ html,body {
   font-weight:600;
   padding:.8rem 2rem;
   border-radius:12px;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   font-size:1rem;
   transition:all .3s ease}
 
@@ -1915,7 +1909,7 @@ html,body {
   font-size:.95rem;
   font-weight:700;
   border-radius:12px;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   display:flex;
   align-items:center;
   gap:.5rem;
@@ -1956,7 +1950,7 @@ html,body {
   background:transparent;
   border:none;
   outline:none;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -2030,7 +2024,7 @@ to {
   font-size:2.4rem!important;
   font-weight:300!important;
   line-height:1!important;
-  cursor:pointer!important;
+  cursor:var(--cursor-pointer,pointer)!important;
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
@@ -2065,7 +2059,7 @@ to {
   color:#fff;
   padding:.65rem .9rem;
   border-radius:12px;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -2110,7 +2104,7 @@ to {
   padding:.65rem;
   border-radius:12px;
   font-weight:700;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   text-align:center;
   transition:all .2s ease;
   font-size:.9rem}
@@ -2127,7 +2121,7 @@ to {
   padding:.65rem;
   border-radius:12px;
   font-weight:700;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   text-align:center;
   transition:all .2s ease;
   font-size:.9rem}
@@ -2189,7 +2183,7 @@ to {
   border-radius:14px;
   font-weight:700;
   font-size:1rem;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   margin-top:1.5rem;
   transition:all .2s ease}
 
@@ -2862,7 +2856,7 @@ to {
   border-radius:12px;
   font-size:.95rem;
   font-weight:700;
-  cursor:pointer;
+  cursor:var(--cursor-pointer,pointer);
   transition:all .3s cubic-bezier(.16,1,.3,1);
   border:none;
   font-family:inherit}
