@@ -88,10 +88,8 @@ const AccessibilityWidget = () => {
   const [grayscale, setGrayscale] = useState(() => localStorage.getItem('acc_grayscale') === 'true');
   const [readableFont, setReadableFont] = useState(() => localStorage.getItem('acc_readableFont') === 'true');
   const [stopAnimations, setStopAnimations] = useState(() => localStorage.getItem('acc_stopAnimations') === 'true');
-  const [standardCursor, setStandardCursor] = useState(() => {
-    const saved = localStorage.getItem('acc_standardCursor');
-    return saved !== null ? saved === 'true' : true;
-  });
+  // The old acc_standardCursor key was auto-saved as true for every visitor, so it is ignored.
+  const [standardCursor, setStandardCursor] = useState(() => localStorage.getItem('acc_regularCursor') === 'true');
 
 
   // Synchronize state with DOM body/html classes
@@ -141,7 +139,7 @@ const AccessibilityWidget = () => {
     localStorage.setItem('acc_grayscale', grayscale);
     localStorage.setItem('acc_readableFont', readableFont);
     localStorage.setItem('acc_stopAnimations', stopAnimations);
-    localStorage.setItem('acc_standardCursor', standardCursor);
+    localStorage.setItem('acc_regularCursor', standardCursor);
 
     return () => {
       const tag = document.getElementById('acc-font-override');
@@ -155,7 +153,7 @@ const AccessibilityWidget = () => {
     setGrayscale(false);
     setReadableFont(false);
     setStopAnimations(false);
-    setStandardCursor(true);
+    setStandardCursor(false);
   };
 
   return (
