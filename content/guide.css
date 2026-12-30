@@ -35,7 +35,7 @@ td ul{margin:0;padding-inline-start:1.1rem}
 .acc-high-contrast body *{color:#fff;border-color:#fff}
 .acc-high-contrast a,.acc-high-contrast a *{color:#ff0!important;text-decoration:underline!important}
 .acc-grayscale{filter:grayscale(1)}
-.acc-highlight-links a{text-decoration:underline!important;outline:2px solid #fd0;outline-offset:2px}
+.acc-highlight-links a:not(.logo){text-decoration:underline!important;outline:2px solid #fd0;outline-offset:2px}
 .acc-readable-font *{font-family:Arial,'Arial Hebrew',Helvetica,sans-serif!important}
 .acc-text-spacing body *{line-height:1.8!important;word-spacing:.16em!important}
 .acc-text-spacing:not([lang=ar]) body *{letter-spacing:.08em!important}

@@ -2457,7 +2457,7 @@ body.acc-high-contrast :is(.accessibility-size,.accessibility-option-btn,.access
   border-color:#fff;
   color:#fff}
 
-html.acc-highlight-links a {
+html.acc-highlight-links a:not(.logo) {
   text-decoration:underline!important;
   outline:2px solid #ffdd00;
   outline-offset:2px}
