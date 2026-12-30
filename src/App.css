@@ -399,14 +399,17 @@ to {
   padding:0;
   background:none;
   border:none;
-  border-radius:50%;
-  color:#ffffffb3;
+  color:#fff9;
+  font-size:2.4rem;
+  font-weight:300;
+  line-height:1;
   cursor:var(--cursor-pointer,pointer);
-  transition:color .2s ease,background .2s ease}
+  transition:all .2s ease-in-out}
 
 .search-clear-btn:hover {
-  color:#fff;
-  background:#ffffff1a}
+  color:#f33;
+  font-weight:900;
+  text-shadow:0 0 1px #f33,0 0 1px #f33}
 
 .search-clear-btn:focus-visible {
   outline:2px solid var(--accent-primary);
@@ -414,7 +417,8 @@ to {
 
 .header-search .search-clear-btn {
   width:32px;
-  height:32px}
+  height:32px;
+  font-size:1.7rem}
 
 /* The bar in the top header is narrow on phones: keep room for the typed text. */
 @media (max-width: 400px) {

@@ -100,7 +100,7 @@ export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestion
             )}
           </div>
           {!isGlobalEditing && searchQuery.length > 0 && (
-            <ClearSearchButton inputRef={inputRef} onClear={() => setSearchQuery('')} size={24} />
+            <ClearSearchButton inputRef={inputRef} onClear={() => setSearchQuery('')} />
           )}
         </div>
 

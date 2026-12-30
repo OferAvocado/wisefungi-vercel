@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import { X } from 'lucide-react';
 
 // Sits at the end of a search bar, opposite the magnifying glass.
-export default function ClearSearchButton({ inputRef, onClear, size = 18 }) {
+// Looks like the close button of the accessibility menu (.accessibility-close-btn).
+export default function ClearSearchButton({ inputRef, onClear }) {
   const { t } = useTranslation();
 
   return (
@@ -16,7 +16,7 @@ export default function ClearSearchButton({ inputRef, onClear, size = 18 }) {
         inputRef.current?.focus();
       }}
     >
-      <X size={size} aria-hidden="true" />
+      <span aria-hidden="true">&times;</span>
     </button>
   );
 }
