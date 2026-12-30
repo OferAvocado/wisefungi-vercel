@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Globe, Search, ChevronDown, Share2, Link as LinkIcon, QrCode, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import ClearSearchButton from './ClearSearchButton';
+import { scrollBehavior } from '../motion';
 import { LANGS, LANG_LABELS, isRtl, rememberLang } from '../seo/site';
 
 export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoClick, selectedMushroom }) {
@@ -55,7 +56,7 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
     >
       <div className="header-content" style={selectedMushroom ? { flexDirection: isRtl(currentLang) ? 'row' : 'row-reverse' } : {}}>
         <div className="header-left">
-          <div className="logo title-glow" style={{ cursor: 'pointer' }} onClick={() => { onLogoClick?.(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+          <div className="logo title-glow" style={{ cursor: 'pointer' }} onClick={() => { onLogoClick?.(); window.scrollTo({ top: 0, behavior: scrollBehavior() }); }}>
             {t('title')}
           </div>
         </div>

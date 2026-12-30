@@ -1652,14 +1652,6 @@ to {
   font-size:1.2rem!important;
   text-align:center!important}
 
-.accessibility-widget {
-  bottom:16px!important;
-  left:16px!important}
-
-.accessibility-btn {
-  width:48px!important;
-  height:48px!important}
-
 }
 
 html {
@@ -1989,20 +1981,26 @@ html,body {
   background:#0a190fbf}
 
 .accessibility-widget {
+  --acc-edge:24px;
   position:fixed;
-  bottom:24px;
-  left:24px;
-  z-index:99999;
-  direction:rtl;
+  bottom:var(--acc-edge);
+  left:var(--acc-edge);
+  z-index:100000;
   font-family:Assistant,Inter,Cairo,system-ui,-apple-system,sans-serif}
 
+.accessibility-widget :focus-visible {
+  outline:3px solid #ffdd00!important;
+  outline-offset:2px}
+
+.accessibility-panel:focus-visible {
+  outline:none!important}
+
 .accessibility-btn {
-  width:54px!important;
-  height:54px!important;
+  width:54px;
+  height:54px;
   border-radius:50%;
   background:transparent;
   border:none;
-  outline:none;
   cursor:var(--cursor-pointer,pointer);
   display:flex;
   align-items:center;
@@ -2016,33 +2014,44 @@ html,body {
   box-shadow:0 6px 20px #00000080}
 
 .accessibility-btn img {
+  display:block;
   width:100%;
   height:100%;
   object-fit:cover;
   border-radius:50%}
 
+/* Never larger than the screen: the list in the middle scrolls, the X stays in view. */
 .accessibility-panel {
   position:absolute;
   bottom:68px;
   left:0;
-  width:20rem;
-  background:#060f0afa;
-  border:1px solid rgba(255,255,255,.2);
+  width:min(21rem,calc(100vw - 2*var(--acc-edge)));
+  max-height:calc(100vh - 68px - var(--acc-edge) - 12px);
+  max-height:calc(100dvh - 68px - var(--acc-edge) - 12px);
+  background:#060f0a;
+  border:1px solid rgba(255,255,255,.35);
   border-radius:24px;
-  padding:1.25rem;
+  padding:1.1rem;
   box-shadow:0 15px 35px #000000b3;
-  backdrop-filter:none;
-  -webkit-backdrop-filter:none;
   color:#fff;
   display:flex;
   flex-direction:column;
-  gap:.75rem;
-  animation:widgetSlideUp .3s cubic-bezier(.16,1,.3,1) forwards;
-  overflow:hidden!important;
-  scrollbar-width:none!important}
+  gap:.6rem;
+  overflow:hidden;
+  animation:widgetSlideUp .3s cubic-bezier(.16,1,.3,1) forwards}
 
-.accessibility-panel::-webkit-scrollbar {
-  display:none!important}
+@media (max-width: 768px) {
+  .accessibility-widget {
+  --acc-edge:16px}
+
+.accessibility-btn {
+  width:48px;
+  height:48px}
+
+.accessibility-panel {
+  bottom:58px}
+
+}
 
 @keyframes widgetSlideUp {
   0% {
@@ -2057,160 +2066,204 @@ to {
 
 .accessibility-header {
   display:flex;
+  flex-shrink:0;
   justify-content:space-between;
   align-items:center;
+  gap:.5rem;
   border-bottom:1px solid rgba(255,255,255,.15);
-  padding-bottom:.6rem;
-  margin-bottom:.25rem}
+  padding-bottom:.4rem}
 
-.accessibility-header h3 {
-  font-size:1.4rem;
+.accessibility-header h2 {
+  font-size:min(1.4rem,32px);
   font-weight:800;
+  line-height:1.2;
   color:var(--accent-primary, #22c55e);
-  margin:0;
-  font-family:Assistant,Inter,Cairo,system-ui,-apple-system,sans-serif}
+  margin:0}
 
 .accessibility-close-btn {
-  background:none!important;
-  border:none!important;
-  color:#fff9!important;
-  font-size:2.4rem!important;
-  font-weight:300!important;
-  line-height:1!important;
-  cursor:var(--cursor-pointer,pointer)!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:40px!important;
-  height:40px!important;
-  transition:all .2s ease-in-out!important;
-  box-shadow:none!important;
-  border-radius:0!important}
+  flex-shrink:0;
+  background:none;
+  border:none;
+  color:#fff9;
+  font-size:2.4rem;
+  font-weight:300;
+  line-height:1;
+  cursor:var(--cursor-pointer,pointer);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  transition:all .2s ease-in-out}
 
 .accessibility-close-btn:hover {
-  color:#f33!important;
-  font-weight:900!important;
-  text-shadow:0 0 1px #ff3333,0 0 1px #ff3333!important;
-  background:none!important}
+  color:#f33;
+  font-weight:900;
+  text-shadow:0 0 1px #f33,0 0 1px #f33}
 
 .accessibility-menu-list {
   display:flex;
   flex-direction:column;
-  gap:.5rem;
-  max-height:380px;
-  overflow-y:hidden!important;
-  padding-right:2px;
-  scrollbar-width:none!important;
-  -ms-overflow-style:none!important}
+  gap:.4rem;
+  flex:0 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  /* room for the focus ring */
+  padding:5px;
+  margin:0 -5px}
 
-.accessibility-menu-list::-webkit-scrollbar {
-  display:none!important}
-
-.accessibility-option-btn {
-  background:#ffffff0d;
-  border:1px solid rgba(255,255,255,.1);
-  color:#fff;
-  padding:.65rem .9rem;
-  border-radius:12px;
-  cursor:var(--cursor-pointer,pointer);
+.accessibility-size,.accessibility-option-btn {
+  flex-shrink:0;
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  font-size:.95rem;
+  gap:.7rem;
+  width:100%;
+  min-height:44px;
+  padding:.4rem .8rem;
+  background:#ffffff0d;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;
+  color:#fff;
+  font-size:1rem;
   font-weight:600;
-  transition:all .2s ease;
-  width:100%}
+  line-height:1.25;
+  text-align:start}
+
+.accessibility-size {
+  flex-wrap:wrap;
+  gap:.2rem .5rem;
+  padding-block:.2rem}
+
+.accessibility-size-label,.accessibility-option-label {
+  flex:1;
+  min-width:0}
+
+.accessibility-size output {
+  min-width:3.2em;
+  text-align:center;
+  font-variant-numeric:tabular-nums}
+
+.accessibility-size button {
+  width:44px;
+  height:44px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:10px;
+  background:#ffffff1a;
+  color:#fff;
+  font-size:1.5rem;
+  line-height:1;
+  cursor:var(--cursor-pointer,pointer)}
+
+.accessibility-size button:hover {
+  background:#ffffff33}
+
+.accessibility-size button[aria-disabled=true] {
+  opacity:.45}
+
+.accessibility-option-btn {
+  cursor:var(--cursor-pointer,pointer);
+  transition:background .2s ease,border-color .2s ease}
+
+.accessibility-option-btn svg {
+  flex-shrink:0}
 
 .accessibility-option-btn:hover {
-  background:#ffffff1a;
-  border-color:#ffffff40;
-  transform:translate(-2px)}
+  background:#ffffff1f;
+  border-color:#ffffff66}
 
 .accessibility-option-btn.active {
   background:#22c55e26;
-  border-color:var(--accent-primary, #22c55e);
-  color:#fff}
+  border-color:var(--accent-primary, #22c55e)}
 
-.accessibility-option-btn .status-indicator {
-  width:10px;
-  height:10px;
+/* The knob moves as well as changing color, so the state never depends on color. */
+.accessibility-switch {
+  flex-shrink:0;
+  width:40px;
+  height:22px;
+  padding:3px;
+  border:2px solid #ffffffb3;
+  border-radius:99px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start}
+
+.accessibility-switch::before {
+  content:"";
+  width:12px;
+  height:12px;
   border-radius:50%;
-  background-color:#fff3;
-  transition:all .2s ease}
+  background:#ffffffb3}
 
-.accessibility-option-btn.active .status-indicator {
-  background-color:var(--accent-primary, #22c55e);
-  box-shadow:0 0 8px var(--accent-primary, #22c55e)}
+.active .accessibility-switch {
+  justify-content:flex-end;
+  background:var(--accent-primary, #22c55e);
+  border-color:var(--accent-primary, #22c55e)}
+
+.active .accessibility-switch::before {
+  background:#040a06}
 
 .accessibility-actions {
-  display:grid;
-  grid-template-columns:1fr 1fr;
+  display:flex;
+  flex-shrink:0;
+  flex-wrap:wrap;
   gap:.5rem;
-  margin-top:.5rem;
-  border-top:1px solid rgba(255,255,255,.1);
-  padding-top:.75rem}
+  border-top:1px solid rgba(255,255,255,.15);
+  padding-top:.7rem}
+
+.accessibility-actions button {
+  flex:1 1 40%;
+  min-height:44px;
+  padding:.4rem .6rem;
+  border-radius:12px;
+  font-weight:700;
+  font-size:.95rem;
+  color:#fff;
+  cursor:var(--cursor-pointer,pointer);
+  transition:all .2s ease}
 
 .accessibility-reset-btn {
   background:#ef444433;
-  border:1px solid rgba(239,68,68,.4);
-  color:#f87171;
-  padding:.65rem;
-  border-radius:12px;
-  font-weight:700;
-  cursor:var(--cursor-pointer,pointer);
-  text-align:center;
-  transition:all .2s ease;
-  font-size:.9rem}
+  border:1px solid rgba(239,68,68,.7)}
 
 .accessibility-reset-btn:hover {
-  background:#ef444459;
-  border-color:#ef4444;
-  color:#fff}
+  background:#ef444473}
 
 .accessibility-statement-btn {
   background:#ffffff14;
-  border:1px solid rgba(255,255,255,.15);
-  color:#fff;
-  padding:.65rem;
-  border-radius:12px;
-  font-weight:700;
-  cursor:var(--cursor-pointer,pointer);
-  text-align:center;
-  transition:all .2s ease;
-  font-size:.9rem}
+  border:1px solid rgba(255,255,255,.35)}
 
 .accessibility-statement-btn:hover {
-  background:#ffffff26;
-  border-color:#ffffff4d}
+  background:#ffffff33}
 
-.acc-statement-backdrop {
-  position:fixed;
-  top:0;
-  left:0;
-  right:0;
-  bottom:0;
-  background:#000c;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  z-index:100000;
-  direction:rtl;
-  -webkit-backdrop-filter:none;
-  backdrop-filter:none;
-  padding:1rem}
+.accessibility-message {
+  margin:0;
+  text-align:center;
+  font-size:.95rem;
+  color:#86efac}
+
+.accessibility-message:empty {
+  margin-top:-.6rem}
 
 .acc-statement-modal {
-  width:100%;
-  max-width:500px;
+  width:min(34rem,calc(100vw - 2rem));
   max-height:85vh;
+  margin:auto;
   overflow-y:auto;
   background:#0d1e13;
   border:2px solid var(--accent-primary, #22c55e);
   border-radius:28px;
-  padding:2rem;
+  padding:0;
   color:#fff;
-  position:relative;
   box-shadow:0 20px 50px #000c}
+
+.acc-statement-modal::backdrop {
+  background:#000c}
+
+.acc-statement-body {
+  padding:clamp(1rem,5vw,2rem)}
 
 .acc-statement-title {
   color:var(--accent-primary, #22c55e);
@@ -2220,9 +2273,8 @@ to {
   text-align:center}
 
 .acc-statement-content {
-  font-size:.98rem;
+  font-size:1rem;
   line-height:1.6;
-  color:#ffffffe6;
   display:flex;
   flex-direction:column;
   gap:.8rem}
@@ -2232,6 +2284,7 @@ to {
   color:#040a06;
   border:none;
   width:100%;
+  min-height:44px;
   padding:.8rem;
   border-radius:14px;
   font-weight:700;
@@ -2241,11 +2294,41 @@ to {
   transition:all .2s ease}
 
 .acc-statement-close:hover {
-  opacity:.9;
-  transform:translateY(-1px)}
+  opacity:.9}
 
 html.acc-large-text {
-  font-size:125%!important}
+  font-size:var(--acc-text-size,125%)!important}
+
+html.acc-large-text .modal-tabs {
+  flex-wrap:wrap}
+
+html.acc-large-text .tab-btn {
+  max-width:100%;
+  flex:1 1 auto;
+  overflow-wrap:break-word}
+
+html.acc-large-text .bento-grid {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));
+  grid-auto-rows:auto}
+
+html.acc-large-text .bento-card {
+  height:auto}
+
+html.acc-large-text .accessibility-size-label {
+  flex-basis:100%}
+
+html.acc-large-text .accessibility-size {
+  justify-content:space-between}
+
+html.acc-large-text .cookie-consent-banner {
+  width:min(24rem,calc(100vw - 2rem));
+  max-width:none;
+  max-height:calc(100vh - 100px);
+  overflow-y:auto}
+
+html.acc-large-text .cookie-consent-img {
+  width:64px;
+  height:64px}
 
 body.acc-high-contrast {
   background-color:#000!important;
@@ -2322,6 +2405,41 @@ html.acc-stop-animations,html.acc-stop-animations *,html.acc-stop-animations *:b
   animation:none!important;
   transition:none!important;
   scroll-behavior:auto!important}
+
+/* The mushroom pages paint their own colors: make them black too. */
+body.acc-high-contrast .modal-overlay {
+  background:#000!important}
+
+body.acc-high-contrast .modal-content>div[style*="z-index: -"] {
+  display:none!important}
+
+body.acc-high-contrast .modal-overlay :is(div,p,i,b,em) {
+  color:#fff!important}
+
+body.acc-high-contrast :is(.interaction-search-input,.search-input,.header-search-input) {
+  border:none!important}
+
+body.acc-high-contrast .accessibility-panel {
+  background:#000;
+  border:2px solid #fff}
+
+body.acc-high-contrast :is(.accessibility-size,.accessibility-option-btn,.accessibility-actions button,.accessibility-close-btn) {
+  background:#000;
+  border-color:#fff;
+  color:#fff}
+
+html.acc-highlight-links a {
+  text-decoration:underline!important;
+  outline:2px solid #ffdd00;
+  outline-offset:2px}
+
+/* Letters of Arabic words are joined, so only the words are spaced there. */
+html.acc-text-spacing body * {
+  line-height:1.8!important;
+  word-spacing:.16em!important}
+
+html.acc-text-spacing:not([lang=ar]) body * {
+  letter-spacing:.08em!important}
 
 .review-divider {
   position:absolute;
@@ -3083,8 +3201,9 @@ to {
 }
 
 @media (max-width: 768px) {
+  /* above the accessibility button, which shares this corner */
   .cookie-consent-banner {
-  bottom:1rem;
+  bottom:76px;
   right:1rem;
   left:auto;
   width:calc(100vw - 2rem);

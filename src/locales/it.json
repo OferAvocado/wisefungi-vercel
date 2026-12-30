@@ -62,7 +62,13 @@
   "a11y": {
     "title": "Accessibilità",
     "menu": "Menu accessibilità",
-    "large_text": "Testo più grande (+25%)",
+    "close": "Chiudi il menu accessibilità",
+    "text_size": "Dimensione del testo",
+    "text_smaller": "Riduci il testo",
+    "text_larger": "Ingrandisci il testo",
+    "highlight_links": "Evidenzia i link",
+    "text_spacing": "Spaziatura del testo",
+    "reset_done": "Impostazioni ripristinate",
     "high_contrast": "Contrasto elevato",
     "grayscale": "Scala di grigi",
     "readable_font": "Carattere leggibile (Arial)",
@@ -71,9 +77,9 @@
     "reset": "Ripristina",
     "statement": "Dichiarazione di accessibilità",
     "statement_intro": "Per Wise Fungi è molto importante che il sito sia accessibile a tutti, in particolare alle persone con disabilità. Vogliamo offrire a ogni visitatore una navigazione equa, comoda e rispettosa.",
-    "statement_standard": "Gli adattamenti di questo sito seguono le norme israeliane sulla parità di diritti per le persone con disabilità (2013) e lo standard israeliano 5568, livello AA, basato sulle WCAG 2.1.",
+    "statement_standard": "Gli adattamenti di questo sito seguono le norme israeliane sulla parità di diritti per le persone con disabilità (2013) e lo standard israeliano 5568, livello AA, basato sulle WCAG 2.0.",
     "statement_done": "Cosa è stato fatto:",
-    "statement_list": "navigazione completa da tastiera, contrasto elevato, testo ingrandibile, link evidenziati, carattere leggibile senza grazie (Arial) e blocco delle animazioni.",
+    "statement_list": "un menu accessibilità utilizzabile anche da tastiera e con screen reader, con testo fino al 200%, contrasto elevato, scala di grigi, link evidenziati, carattere leggibile (Arial), spaziatura del testo, blocco delle animazioni e cursore normale.",
     "statement_contact": "Se trovi una difficoltà o hai un suggerimento, scrivici attraverso i contatti del sito e la correggeremo al più presto.",
     "statement_close": "Chiudi la dichiarazione"
   }

@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search } from 'lucide-react';
 import ClearSearchButton from './ClearSearchButton';
+import { scrollBehavior } from '../motion';
 
 export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestions, uiContent, setUiContent, isGlobalEditing }) {
   const { t } = useTranslation();
@@ -53,7 +54,7 @@ export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestion
             onClick={() => {
               const grid = document.getElementById('bento-grid');
               if (grid) {
-                grid.scrollIntoView({ behavior: 'smooth' });
+                grid.scrollIntoView({ behavior: scrollBehavior() });
               }
             }}
             className="search-submit-btn"

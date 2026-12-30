@@ -13,6 +13,7 @@ import originalInteractions from './assets/original_interactions.json';
 import termsData from './locales/terms.json';
 import { useAnalytics } from './hooks/useAnalytics';
 import { visitedBefore } from './cookieNotice';
+import AccessibilityMenu from './components/AccessibilityMenu';
 import SEO from './components/SEO';
 import SiteLinks from './components/SiteLinks';
 import { DB_LANGS, EXTRA_LANGS, LANGS, LANG_LABELS, NAMES, homeMeta, homePath, isRtl, mushroomMeta, mushroomPath, rememberLang } from './seo/site';
@@ -50,209 +51,6 @@ const defaultLocalReviews = [
   }
 ];
 
-
-
-const AccessibilityWidget = () => {
-  const { t, i18n } = useTranslation();
-  const dir = isRtl((i18n.language || 'he').split('-')[0]) ? 'rtl' : 'ltr';
-  const [isOpen, setIsOpen] = useState(false);
-  const [showStatement, setShowStatement] = useState(false);
-  const widgetRef = useRef(null);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleClickOutside = (event) => {
-      if (widgetRef.current && !widgetRef.current.contains(event.target)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('touchstart', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
-    };
-  }, [isOpen]);
-  
-  // Clear old accessibility settings if this is a new app version
-  // This prevents stale settings from causing issues
-  const ACC_VERSION = 'v3';
-  if (typeof window !== 'undefined' && localStorage.getItem('acc_version') !== ACC_VERSION) {
-    ['acc_largeText','acc_highContrast','acc_grayscale','acc_highlightLinks',
-     'acc_readableFont','acc_stopAnimations','acc_standardCursor'].forEach(k => localStorage.removeItem(k));
-    localStorage.setItem('acc_version', ACC_VERSION);
-  }
-  
-  // Accessibility features state
-  const [largeText, setLargeText] = useState(() => localStorage.getItem('acc_largeText') === 'true');
-  const [highContrast, setHighContrast] = useState(() => localStorage.getItem('acc_highContrast') === 'true');
-  const [grayscale, setGrayscale] = useState(() => localStorage.getItem('acc_grayscale') === 'true');
-  const [readableFont, setReadableFont] = useState(() => localStorage.getItem('acc_readableFont') === 'true');
-  const [stopAnimations, setStopAnimations] = useState(() => localStorage.getItem('acc_stopAnimations') === 'true');
-  // The old acc_standardCursor key was auto-saved as true for every visitor, so it is ignored.
-  const [standardCursor, setStandardCursor] = useState(() => localStorage.getItem('acc_regularCursor') === 'true');
-
-
-  // Synchronize state with DOM body/html classes
-  useEffect(() => {
-    const body = document.body;
-    const html = document.documentElement;
-    
-    const updateClass = (state, className) => {
-      if (state) {
-        body.classList.add(className);
-        html.classList.add(className);
-      } else {
-        body.classList.remove(className);
-        html.classList.remove(className);
-      }
-    };
-
-    updateClass(largeText, 'acc-large-text');
-    updateClass(highContrast, 'acc-high-contrast');
-    updateClass(grayscale, 'acc-grayscale');
-    updateClass(readableFont, 'acc-readable-font');
-    updateClass(stopAnimations, 'acc-stop-animations');
-    updateClass(standardCursor, 'acc-standard-cursor');
-
-    // Dynamic style tag for readable font override to ensure absolute coverage
-    let styleTag = document.getElementById('acc-font-override');
-    if (readableFont) {
-      if (!styleTag) {
-        styleTag = document.createElement('style');
-        styleTag.id = 'acc-font-override';
-        styleTag.innerHTML = `
-          .acc-readable-font, .acc-readable-font *, .acc-readable-font #root * {
-            font-family: Arial, "Arial Hebrew", Helvetica, sans-serif !important;
-          }
-        `;
-        document.head.appendChild(styleTag);
-      }
-    } else {
-      if (styleTag) {
-        styleTag.remove();
-      }
-    }
-
-    // Save to localStorage
-    localStorage.setItem('acc_largeText', largeText);
-    localStorage.setItem('acc_highContrast', highContrast);
-    localStorage.setItem('acc_grayscale', grayscale);
-    localStorage.setItem('acc_readableFont', readableFont);
-    localStorage.setItem('acc_stopAnimations', stopAnimations);
-    localStorage.setItem('acc_regularCursor', standardCursor);
-
-    return () => {
-      const tag = document.getElementById('acc-font-override');
-      if (tag) tag.remove();
-    };
-  }, [largeText, highContrast, grayscale, readableFont, stopAnimations, standardCursor]);
-
-  const handleReset = () => {
-    setLargeText(false);
-    setHighContrast(false);
-    setGrayscale(false);
-    setReadableFont(false);
-    setStopAnimations(false);
-    setStandardCursor(false);
-  };
-
-  return (
-    <div className="accessibility-widget" ref={widgetRef}>
-      {/* Floating Button */}
-      <button 
-        className="accessibility-btn" 
-        onClick={() => setIsOpen(!isOpen)}
-        title={t('a11y.title')}
-        aria-label={t('a11y.menu')}
-      >
-        <img src="/accessibility-icon.png" alt={t('a11y.title')} style={{ width: '100%', height: '100%', borderRadius: '50%', display: 'block' }} />
-      </button>
-
-
-      {/* Accessibility Panel Menu */}
-      {isOpen && (
-        <div className="accessibility-panel" dir={dir}>
-          <div className="accessibility-header">
-            <h3>{t('a11y.menu')}</h3>
-            <button className="accessibility-close-btn" onClick={() => setIsOpen(false)}>&times;</button>
-          </div>
-
-          <div className="accessibility-menu-list">
-            <button 
-              className={`accessibility-option-btn ${largeText ? 'active' : ''}`}
-              onClick={() => setLargeText(!largeText)}
-            >
-              <span>{t('a11y.large_text')}</span>
-              <span className="status-indicator"></span>
-            </button>
-
-            <button 
-              className={`accessibility-option-btn ${highContrast ? 'active' : ''}`}
-              onClick={() => setHighContrast(!highContrast)}
-            >
-              <span>{t('a11y.high_contrast')}</span>
-              <span className="status-indicator"></span>
-            </button>
-
-            <button 
-              className={`accessibility-option-btn ${grayscale ? 'active' : ''}`}
-              onClick={() => setGrayscale(!grayscale)}
-            >
-              <span>{t('a11y.grayscale')}</span>
-              <span className="status-indicator"></span>
-            </button>
-
-            <button 
-              className={`accessibility-option-btn ${readableFont ? 'active' : ''}`}
-              onClick={() => setReadableFont(!readableFont)}
-            >
-              <span>{t('a11y.readable_font')}</span>
-              <span className="status-indicator"></span>
-            </button>
-
-            <button 
-              className={`accessibility-option-btn ${stopAnimations ? 'active' : ''}`}
-              onClick={() => setStopAnimations(!stopAnimations)}
-            >
-              <span>{t('a11y.stop_animations')}</span>
-              <span className="status-indicator"></span>
-            </button>
-
-            <button 
-              className={`accessibility-option-btn ${standardCursor ? 'active' : ''}`}
-              onClick={() => setStandardCursor(!standardCursor)}
-            >
-              <span>{t('a11y.default_cursor')}</span>
-              <span className="status-indicator"></span>
-            </button>
-          </div>
-
-          <div className="accessibility-actions">
-            <button className="accessibility-reset-btn" onClick={handleReset}>{t('a11y.reset')}</button>
-            <button className="accessibility-statement-btn" onClick={() => setShowStatement(true)}>{t('a11y.statement')}</button>
-          </div>
-        </div>
-      )}
-
-      {/* Accessibility Statement Modal */}
-      {showStatement && (
-        <div className="acc-statement-backdrop" onClick={() => setShowStatement(false)}>
-          <div className="acc-statement-modal" dir={dir} onClick={e => e.stopPropagation()}>
-            <h4 className="acc-statement-title">{t('a11y.statement')}</h4>
-            <div className="acc-statement-content">
-              <p>{t('a11y.statement_intro')}</p>
-              <p>{t('a11y.statement_standard')}</p>
-              <p><strong>{t('a11y.statement_done')}</strong> {t('a11y.statement_list')}</p>
-              <p>{t('a11y.statement_contact')}</p>
-            </div>
-            <button className="acc-statement-close" onClick={() => setShowStatement(false)}>{t('a11y.statement_close')}</button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-};
 
 
 const safeArray = (val) => {
@@ -3073,7 +2871,7 @@ function App() {
       />}
 
        {/* Floating Accessibility Widget */}
-      <AccessibilityWidget />
+      <AccessibilityMenu />
 
       {/* Cookie Consent Banner */}
       {showCookieConsent && (

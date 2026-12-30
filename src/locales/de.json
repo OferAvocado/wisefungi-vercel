@@ -62,7 +62,13 @@
   "a11y": {
     "title": "Barrierefreiheit",
     "menu": "Menü zur Barrierefreiheit",
-    "large_text": "Text vergrößern (+25 %)",
+    "close": "Menü zur Barrierefreiheit schließen",
+    "text_size": "Textgröße",
+    "text_smaller": "Text verkleinern",
+    "text_larger": "Text vergrößern",
+    "highlight_links": "Links hervorheben",
+    "text_spacing": "Textabstand",
+    "reset_done": "Einstellungen zurückgesetzt",
     "high_contrast": "Hoher Kontrast",
     "grayscale": "Graustufen",
     "readable_font": "Gut lesbare Schrift (Arial)",
@@ -71,9 +77,9 @@
     "reset": "Zurücksetzen",
     "statement": "Erklärung zur Barrierefreiheit",
     "statement_intro": "Wise Fungi legt großen Wert darauf, dass alle die Seite nutzen können, besonders Menschen mit Behinderungen. Wir möchten allen Besuchern ein gleichberechtigtes, angenehmes und respektvolles Surfen ermöglichen.",
-    "statement_standard": "Die Anpassungen auf dieser Seite folgen den israelischen Vorschriften zur Gleichberechtigung von Menschen mit Behinderungen (2013) und der israelischen Norm 5568, Stufe AA, die auf den WCAG 2.1 beruht.",
+    "statement_standard": "Die Anpassungen auf dieser Seite folgen den israelischen Vorschriften zur Gleichberechtigung von Menschen mit Behinderungen (2013) und der israelischen Norm 5568, Stufe AA, die auf den WCAG 2.0 beruht.",
     "statement_done": "Was umgesetzt wurde:",
-    "statement_list": "vollständige Tastaturbedienung, hoher Kontrast, größerer Text, Hervorhebung von Links, gut lesbare serifenlose Schrift (Arial) und Anhalten von Animationen.",
+    "statement_list": "ein Menü zur Barrierefreiheit, das auch mit Tastatur und Screenreader funktioniert, mit Text bis 200 %, hohem Kontrast, Graustufen, hervorgehobenen Links, gut lesbarer Schrift (Arial), Textabstand, angehaltenen Animationen und normalem Mauszeiger.",
     "statement_contact": "Wenn du auf ein Problem stößt oder einen Verbesserungsvorschlag hast, melde dich über die Kontaktwege der Seite. Wir kümmern uns so schnell wie möglich darum.",
     "statement_close": "Erklärung schließen"
   }

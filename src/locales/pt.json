@@ -62,7 +62,13 @@
   "a11y": {
     "title": "Acessibilidade",
     "menu": "Menu de acessibilidade",
-    "large_text": "Aumentar o texto (+25%)",
+    "close": "Fechar o menu de acessibilidade",
+    "text_size": "Tamanho do texto",
+    "text_smaller": "Diminuir o texto",
+    "text_larger": "Aumentar o texto",
+    "highlight_links": "Destacar links",
+    "text_spacing": "Espaçamento do texto",
+    "reset_done": "Configurações redefinidas",
     "high_contrast": "Alto contraste",
     "grayscale": "Tons de cinza",
     "readable_font": "Fonte legível (Arial)",
@@ -71,9 +77,9 @@
     "reset": "Redefinir",
     "statement": "Declaração de acessibilidade",
     "statement_intro": "O Wise Fungi dá muita importância a tornar seus serviços acessíveis a todos, em especial a pessoas com deficiência. Queremos oferecer uma navegação igualitária, confortável e respeitosa a cada visitante.",
-    "statement_standard": "As adaptações deste site seguem os regulamentos israelenses de igualdade de direitos para pessoas com deficiência (2013) e a norma israelense 5568, nível AA, baseada nas WCAG 2.1.",
+    "statement_standard": "As adaptações deste site seguem os regulamentos israelenses de igualdade de direitos para pessoas com deficiência (2013) e a norma israelense 5568, nível AA, baseada nas WCAG 2.0.",
     "statement_done": "O que foi feito:",
-    "statement_list": "navegação completa pelo teclado, alto contraste, aumento do texto, destaque dos links, fonte legível sem serifa (Arial) e pausa das animações.",
+    "statement_list": "um menu de acessibilidade que também funciona com teclado e leitor de tela, com texto de até 200%, alto contraste, tons de cinza, links destacados, fonte legível (Arial), espaçamento do texto, pausa das animações e cursor padrão.",
     "statement_contact": "Se você tiver alguma dificuldade ou sugestão, fale com a gente pelos canais de contato do site e vamos corrigir o quanto antes.",
     "statement_close": "Fechar declaração"
   }

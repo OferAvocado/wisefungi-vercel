@@ -62,7 +62,13 @@
   "a11y": {
     "title": "Accessibilité",
     "menu": "Menu d'accessibilité",
-    "large_text": "Agrandir le texte (+25 %)",
+    "close": "Fermer le menu d'accessibilité",
+    "text_size": "Taille du texte",
+    "text_smaller": "Réduire le texte",
+    "text_larger": "Agrandir le texte",
+    "highlight_links": "Mettre les liens en évidence",
+    "text_spacing": "Espacement du texte",
+    "reset_done": "Réglages réinitialisés",
     "high_contrast": "Contraste élevé",
     "grayscale": "Niveaux de gris",
     "readable_font": "Police lisible (Arial)",
@@ -71,9 +77,9 @@
     "reset": "Réinitialiser",
     "statement": "Déclaration d'accessibilité",
     "statement_intro": "Wise Fungi accorde une grande importance à l'accessibilité de ses services pour tous, en particulier pour les personnes handicapées. Nous voulons offrir à chaque visiteur une navigation égale, confortable et respectueuse.",
-    "statement_standard": "Les adaptations de ce site ont été réalisées selon la réglementation israélienne sur l'égalité des droits des personnes handicapées (2013) et la norme israélienne 5568, niveau AA, fondée sur les WCAG 2.1.",
+    "statement_standard": "Les adaptations de ce site ont été réalisées selon la réglementation israélienne sur l'égalité des droits des personnes handicapées (2013) et la norme israélienne 5568, niveau AA, fondée sur les WCAG 2.0.",
     "statement_done": "Ce qui a été fait :",
-    "statement_list": "navigation complète au clavier, contraste élevé, agrandissement du texte, mise en évidence des liens, police lisible sans empattement (Arial) et arrêt des animations.",
+    "statement_list": "un menu d'accessibilité utilisable aussi au clavier et avec un lecteur d'écran : texte jusqu'à 200 %, contraste élevé, niveaux de gris, liens mis en évidence, police lisible (Arial), espacement du texte, arrêt des animations et curseur standard.",
     "statement_contact": "Si vous rencontrez une difficulté ou si vous avez une suggestion, écrivez-nous via les moyens de contact du site et nous corrigerons au plus vite.",
     "statement_close": "Fermer la déclaration"
   }

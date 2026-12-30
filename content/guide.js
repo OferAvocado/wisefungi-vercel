@@ -1,3 +1,8 @@
+(function(){try{
+var s=JSON.parse(localStorage.getItem('acc_settings'))||{},h=document.documentElement;
+if(s.textSize>100)h.style.fontSize=s.textSize+'%';
+[['highContrast','acc-high-contrast'],['grayscale','acc-grayscale'],['highlightLinks','acc-highlight-links'],['readableFont','acc-readable-font'],['textSpacing','acc-text-spacing']].forEach(function(o){if(s[o[0]])h.classList.add(o[1])});
+}catch(e){}})();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');
 if(a)document.cookie='wf_lang='+a.hreflang+';path=/;max-age=31536000;samesite=lax'});
 (function(){try{
