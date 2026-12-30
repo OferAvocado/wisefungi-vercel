@@ -1,8 +1,11 @@
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Search } from 'lucide-react';
+import ClearSearchButton from './ClearSearchButton';
 
 export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestions, uiContent, setUiContent, isGlobalEditing }) {
   const { t } = useTranslation();
+  const inputRef = useRef(null);
 
   // Find the first suggestion that starts with the current query for inline autocomplete
   const firstMatch = suggestions.find(s => s.toLowerCase().startsWith(searchQuery.toLowerCase()));
@@ -80,6 +83,7 @@ export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestion
               />
             ) : (
               <input 
+                ref={inputRef}
                 type="text" 
                 className="search-input"
                 placeholder={uiContent?.search_placeholder || t('labels.search_placeholder')}
@@ -95,6 +99,9 @@ export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestion
               </span>
             )}
           </div>
+          {!isGlobalEditing && searchQuery.length > 0 && (
+            <ClearSearchButton inputRef={inputRef} onClear={() => setSearchQuery('')} size={24} />
+          )}
         </div>
 
         <div className="completions-container">

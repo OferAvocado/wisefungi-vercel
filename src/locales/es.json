@@ -25,6 +25,7 @@
   },
   "labels": {
     "loading_reviews": "Cargando opiniones...",
+    "search_clear": "Borrar búsqueda",
     "search_short": "Buscar",
     "scientific_name": "Nombre Científico",
     "about": "Sobre el Hongo",

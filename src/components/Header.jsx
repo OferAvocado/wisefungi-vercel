@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Globe, Search, ChevronDown, Share2, Link as LinkIcon, QrCode, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
+import ClearSearchButton from './ClearSearchButton';
 import { LANGS, LANG_LABELS, isRtl, rememberLang } from '../seo/site';
 
 export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoClick, selectedMushroom }) {
@@ -11,6 +12,7 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const langSelectorRef = useRef(null);
+  const searchInputRef = useRef(null);
 
   useEffect(() => {
     // Preload QR Code
@@ -63,12 +65,16 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
             <div className="header-search">
               <Search size={18} className="search-icon" />
               <input 
+                ref={searchInputRef}
                 type="text" 
                 className="header-search-input"
                 placeholder={currentLang === 'he' ? 'חיפוש מידע' : t('labels.search_short')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
+              {searchQuery.length > 0 && (
+                <ClearSearchButton inputRef={searchInputRef} onClear={() => setSearchQuery('')} />
+              )}
             </div>
           </div>
         )}

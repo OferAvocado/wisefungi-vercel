@@ -25,6 +25,7 @@
   },
   "labels": {
     "loading_reviews": "Loading reviews...",
+    "search_clear": "Clear search",
     "search_short": "Search",
     "scientific_name": "Scientific Name",
     "about": "About the Mushroom",
