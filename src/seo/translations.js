@@ -14,15 +14,13 @@ export const EXTRA = {
     },
     "ui": {
       "homeTitle": "الفطر الطبي: دليل الريشي وعرف الأسد والكورديسيبس والشاغا",
-      "homeDesc": "الفطر الطبي ببساطة: الفوائد والجرعات وموانع الاستخدام والتداخلات مع الأدوية للريشي وعرف الأسد والكورديسيبس والشاغا وذيل الديك الرومي والتريميلا.",
       "infoTitle": "{n} ({l}): الفوائد والجرعة وموانع الاستخدام",
       "infoDesc": "{n} ({l}): لماذا يُستخدم، والجرعة في الكبسولات والمستخلص، ومتى يؤخذ، ومن يجب أن يتجنبه، ومتى تستشير الطبيب.",
       "intTitle": "{n}: التداخلات مع الأدوية والمكمّلات",
       "intDesc": "{n}: ما الأدوية والمكمّلات التي لا يجوز جمعه معها؟ مميّعات الدم وأدوية السكري ومثبطات المناعة وغيرها، مع سبب كل حالة.",
       "home": "الرئيسية",
       "interactions": "التداخلات",
-      "guides": "الأدلّة",
-      "org": "دليل تثقيفي عن الفطر الطبي"
+      "guides": "الأدلّة"
     },
     "guides": {
       "medicinal-mushrooms": "الفطر الطبي: الدليل الكامل",
@@ -53,15 +51,13 @@ export const EXTRA = {
     },
     "ui": {
       "homeTitle": "Champignons médicinaux : reishi, hydne hérisson, cordyceps, chaga",
-      "homeDesc": "Champignons médicinaux : bienfaits, dosage, contre-indications et interactions du reishi, de l'hydne hérisson, du cordyceps, du chaga et d'autres.",
       "infoTitle": "{n} ({l}) : bienfaits, dosage, contre-indications",
       "infoDesc": "{n} ({l}) : à quoi il sert, dosage en gélules et en extrait, quand le prendre, qui doit l'éviter et quand demander conseil à un médecin.",
       "intTitle": "{n} : interactions avec médicaments et compléments",
       "intDesc": "{n} : avec quels médicaments et compléments ne pas l'associer. Anticoagulants, antidiabétiques, immunosuppresseurs et autres, avec la raison à chaque fois.",
       "home": "Accueil",
       "interactions": "Interactions",
-      "guides": "Guides",
-      "org": "Un guide éducatif sur les champignons médicinaux"
+      "guides": "Guides"
     },
     "guides": {
       "medicinal-mushrooms": "Champignons médicinaux : le guide complet",
@@ -92,15 +88,13 @@ export const EXTRA = {
     },
     "ui": {
       "homeTitle": "Heilpilze im Überblick: Reishi, Igelstachelbart, Cordyceps",
-      "homeDesc": "Heilpilze (Vitalpilze) einfach erklärt: Wirkung, Dosierung, Gegenanzeigen und Wechselwirkungen von Reishi, Igelstachelbart, Cordyceps, Chaga und mehr.",
       "infoTitle": "{n} ({l}): Wirkung, Dosierung, Gegenanzeigen",
       "infoDesc": "{n} ({l}): wofür er verwendet wird, Dosierung als Kapsel und Extrakt, wann man ihn nimmt, wer ihn meiden sollte und wann ärztlicher Rat nötig ist.",
       "intTitle": "{n}: Wechselwirkungen mit Medikamenten",
       "intDesc": "{n}: Mit welchen Medikamenten und Ergänzungsmitteln du ihn nicht kombinieren solltest. Blutverdünner, Diabetesmittel, Immunsuppressiva und mehr, mit Begründung.",
       "home": "Startseite",
       "interactions": "Wechselwirkungen",
-      "guides": "Ratgeber",
-      "org": "Ein Ratgeber über Heilpilze zu Bildungszwecken"
+      "guides": "Ratgeber"
     },
     "guides": {
       "medicinal-mushrooms": "Heilpilze: der komplette Ratgeber",
@@ -131,15 +125,13 @@ export const EXTRA = {
     },
     "ui": {
       "homeTitle": "Cogumelos medicinais: Reishi, Juba de Leão e Cordyceps",
-      "homeDesc": "Cogumelos medicinais: benefícios, dose, contraindicações e interações de Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella.",
       "infoTitle": "{n} ({l}): benefícios, dose e contraindicações",
       "infoDesc": "{n} ({l}): para que serve, dose em cápsulas e extrato, quando tomar, quem deve evitar e quando falar com um médico.",
       "intTitle": "{n}: interações com remédios e suplementos",
       "intDesc": "{n}: com quais remédios e suplementos não combinar. Anticoagulantes, remédios para diabetes, imunossupressores e outros, com o motivo de cada caso.",
       "home": "Início",
       "interactions": "Interações",
-      "guides": "Guias",
-      "org": "Guia educativo sobre cogumelos medicinais"
+      "guides": "Guias"
     },
     "guides": {
       "medicinal-mushrooms": "Cogumelos medicinais: guia completo",
@@ -170,15 +162,13 @@ export const EXTRA = {
     },
     "ui": {
       "homeTitle": "Funghi medicinali: Reishi, Criniera di leone, Cordyceps",
-      "homeDesc": "Funghi medicinali: benefici, dosi, controindicazioni e interazioni di Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella.",
       "infoTitle": "{n} ({l}): benefici, dosi e controindicazioni",
       "infoDesc": "{n} ({l}): a cosa serve, dose in capsule ed estratto, quando si prende, chi deve evitarlo e quando sentire il medico.",
       "intTitle": "{n}: interazioni con farmaci e integratori",
       "intDesc": "{n}: con quali farmaci e integratori non va combinato. Anticoagulanti, farmaci per il diabete, immunosoppressori e altri, con il motivo di ogni caso.",
       "home": "Home",
       "interactions": "Interazioni",
-      "guides": "Guide",
-      "org": "Una guida educativa ai funghi medicinali"
+      "guides": "Guide"
     },
     "guides": {
       "medicinal-mushrooms": "Funghi medicinali: la guida completa",

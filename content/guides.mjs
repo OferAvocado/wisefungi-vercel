@@ -2,6 +2,7 @@
 // tables marked { table: ... } are filled from the site's own data at build time.
 import { MORE_GUIDES } from './guides-more.mjs';
 import { EXTRA_GUIDES } from './i18n/index.mjs';
+import { FINDER } from './finder.mjs';
 
 export const KNOWN_FOR = {
   he: { reishi: 'שינה, רוגע ואיזון', lions_mane: 'זיכרון, ריכוז ומערכת העצבים', cordyceps: 'אנרגיה, סיבולת ונשימה', chaga: 'נוגדי חמצון ותמיכה בעור', turkey_tail: 'מערכת החיסון והמעיים', tremella: 'לחות העור והמפרקים' },
@@ -383,3 +384,4 @@ for (const [lang, x] of Object.entries(EXTRA_GUIDES)) {
   for (const [key, name] of Object.entries(x.meds)) MEDS[key][lang] = name;
   for (const [slug, guide] of Object.entries(x.guides)) GUIDE_CONTENT[slug][lang] = guide;
 }
+GUIDE_CONTENT['find-by-condition'] = FINDER;

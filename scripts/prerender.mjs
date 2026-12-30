@@ -5,6 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ABOUT_LABEL, BASE_URL, DB_LANGS, EXTRA_LANGS, GUIDES, LANGS, LANG_LABELS, MUSHROOM_IDS, guideMeta, guidePath, isRtl, homeMeta, homePath, imageAlt, mushroomMeta, mushroomPath, nameOf, ui, aboutMeta, aboutPath } from '../src/seo/site.js';
 import { ABOUT } from '../content/about.mjs';
+import { FEATURES, SUMMARY } from '../src/seo/about-site.js';
+import { CONDITIONS } from '../content/finder.mjs';
 import { GUIDE_CONTENT, KNOWN_FOR, LABELS, MEDS, WHEN } from '../content/guides.mjs';
 import { correctAbout, correctBenefits, correctConditions, correctDosage, correctName, correctSubtitle, correctUi } from '../api/_lib/corrections.js';
 import { translateFungi, translateInteractions } from '../api/_lib/i18n/index.js';
@@ -112,6 +114,9 @@ for (const lang of EXTRA_LANGS) {
   if (missing.length) console.warn(`No ${lang} translation for: ${missing.join('; ')}`);
 }
 
+const entryCount = MUSHROOM_IDS.reduce((n, id) => n + CATS.reduce((k, c) => k + (interactions[id][c]?.length || 0), 0), 0);
+const withCount = (s) => s.replace('{n}', entryCount);
+
 // ---------- html ----------
 const shell = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 if (!shell.includes('<!--seo-->') || !shell.includes('<div id="root"></div>')) throw new Error('index.html is missing the prerender markers');
@@ -156,6 +161,7 @@ function homeBody(lang) {
   });
   return `<main><h1>${esc(u.hero_title || loc.hero_title)}</h1><p>${esc(u.hero_subtitle || loc.subtitle)}</p>
 ${cards.join('\n')}
+<p>${esc(SUMMARY[lang])}</p>
 ${siteNav(lang)}<p>${esc(loc.labels.footer_disclaimer)}</p></main>${langNav(homePath)}`;
 }
 
@@ -225,6 +231,14 @@ function guideTable(lang, spec) {
     const worst = (id, re) => { const e = medEntries(id, re); return CATS.find((c) => e.some((x) => x.cat === c)) || 'none'; };
     return table([L.medication, ...MUSHROOM_IDS.map((id) => nameOf(lang, id))], Object.values(MEDS).map((med) => [esc(med[lang]), ...MUSHROOM_IDS.map((id) => badge(lang, worst(id, med.re)))]));
   }
+  if (kind === 'conditions') {
+    const cell = (ids, tab) => ids.map((id) => link(lang, id, tab)).join('<br>');
+    return table(GUIDE_CONTENT['find-by-condition'][lang].cols, CONDITIONS.flatMap(([re, label]) => {
+      const ids = MUSHROOM_IDS.filter((id) => list(content.fungi.en[id].detailed_data.conditions).some((x) => re.test(x)));
+      if (!ids.length) console.warn(`No mushroom mentions: ${label.en}`);
+      return ids.length ? [[esc(label[lang]), cell(ids), ids.map((id) => a(mushroomPath(lang, id, 'interactions'), `${ui(lang).interactions}: ${nameOf(lang, id)}`)).join('<br>')]] : [];
+    }));
+  }
   if (kind === 'interactionLinks') {
     return ul(MUSHROOM_IDS.map((id) => a(mushroomPath(lang, id, 'interactions'), ui(lang).intTitle(nameOf(lang, id)))));
   }
@@ -246,7 +260,7 @@ function guideTable(lang, spec) {
   throw new Error(`Unknown table ${spec}`);
 }
 
-const section = (lang, s) => `<section><h2>${esc(s.h)}</h2>${(s.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${s.list ? ul(s.list.map(esc)) : ''}${s.table ? guideTable(lang, s.table) : ''}${s.link ? `<p>${a(mushroomPath(lang, s.link), `${nameOf(lang, s.link)} ›`)}</p>` : ''}</section>`;
+const section = (lang, s) => `<section><h2>${esc(s.h)}</h2>${(s.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${s.list ? ul(s.list.map((x) => esc(withCount(x)))) : ''}${s.guides ? ul(s.guides.map((g) => a(guidePath(lang, g), GUIDES[g][lang]))) : ''}${s.table ? guideTable(lang, s.table) : ''}${s.link ? `<p>${a(mushroomPath(lang, s.link), `${nameOf(lang, s.link)} ›`)}</p>` : ''}</section>`;
 const guideCss = fs.readFileSync(path.join(root, 'content/guide.css'), 'utf8').replace(/\s*\n\s*/g, '');
 const guideJs = fs.readFileSync(path.join(root, 'content/guide.js'), 'utf8').trim();
 
@@ -350,7 +364,19 @@ const mdLinks = (lang) => [
 ].join('\n');
 out('llms.txt', `# Wise Fungi
 
-> ${ui('en').homeDesc} Available in Hebrew, English, Spanish, Russian, Arabic, French, German, Portuguese and Italian. Educational information only, not medical advice.
+> ${SUMMARY.en}
+
+${SUMMARY.he}
+
+## What the site offers
+
+${FEATURES.en.map((x) => `- ${withCount(x)}`).join('\n')}
+- Languages: Hebrew, English, Spanish, Russian, Arabic, French, German, Portuguese and Italian.
+
+## Limits
+
+- Educational information, not medical advice. A mushroom that mentions a condition is not shown to treat it.
+- "Not enough data" does not mean that a combination is safe.
 
 Full text: [llms-full.txt](${BASE_URL}/llms-full.txt)
 
@@ -373,7 +399,7 @@ const guideMd = (lang, s) => {
   const g = GUIDE_CONTENT[s][lang];
   return `## ${g.title}\n${BASE_URL}${guidePath(lang, s)}\n\n${g.intro}\n\n${g.faq.map(([q, x]) => `**${q}** ${x}`).join('\n\n')}`;
 };
-out('llms-full.txt', `# Wise Fungi\n\n${['he', 'en'].map((lang) => [LABELS[lang].disclaimer, ...MUSHROOM_IDS.map((id) => mushroomMd(lang, id)), ...Object.keys(GUIDES).map((s) => guideMd(lang, s))].join('\n\n')).join('\n\n---\n\n')}\n`);
+out('llms-full.txt', `# Wise Fungi\n\n${['he', 'en'].map((lang) => [SUMMARY[lang], LABELS[lang].disclaimer, ...MUSHROOM_IDS.map((id) => mushroomMd(lang, id)), ...Object.keys(GUIDES).map((s) => guideMd(lang, s))].join('\n\n')).join('\n\n---\n\n')}\n`);
 
 out('404.html', `<!doctype html><html lang="he" dir="rtl"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>404 | Wise Fungi</title><style>${guideCss}</style></head><body><header><a class="logo" href="/he">Wise Fungi</a></header><main><article><h1>הדף לא נמצא</h1><p>Page not found</p>${siteNav('he')}</article></main></body></html>`);
 

@@ -1,4 +1,5 @@
 // The About page. The first section is the owner's own account (2026-12-27).
+import { FEATURES } from '../src/seo/about-site.js';
 import { EXTRA_GUIDES } from './i18n/index.mjs';
 
 export const ABOUT = {
@@ -48,3 +49,5 @@ export const ABOUT = {
   }
 };
 for (const [lang, x] of Object.entries(EXTRA_GUIDES)) ABOUT[lang] = x.about;
+// The second section says what the site offers.
+for (const [lang, page] of Object.entries(ABOUT)) page.sections[1].list = FEATURES[lang];

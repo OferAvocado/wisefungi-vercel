@@ -296,6 +296,7 @@ const normalizeText = (text) => {
     .toLowerCase()
     .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?"'•]/g, ' ')
     .replace(/סוכרת/g, 'סכרת')
+    .replace(/שיניים/g, 'שן') // teeth: would otherwise get the same stem as sleep
     .replace(/יי/g, 'י')
     .split(/\s+/)
     .map(word => {
@@ -310,6 +311,14 @@ const normalizeText = (text) => {
     })
     .filter(Boolean)
     .join(' ');
+};
+
+// A short stem has to be a whole word (a Hebrew prefix letter is fine). Otherwise
+// "שינה" (sleep), cut to "שינ", also finds words such as "שינוי" (change).
+const stemMatches = (text, stem) => {
+  if (!stem) return false;
+  if (stem.length > 3) return text.includes(stem);
+  return text.split(' ').some((word) => word === stem || (/^[ולבהמשכ]/.test(word) && word.slice(1) === stem));
 };
 
 const apiCache = { fungi: {}, ui: {} };
@@ -388,7 +397,8 @@ function App() {
   const [interactionsData, setInteractionsData] = useState(null);
   const [selectedMushroom, setSelectedMushroom] = useState(null);
   const [activeTab, setActiveTab] = useState('info');
-  const [searchQuery, setSearchQuery] = useState('');
+  // A link such as /en?q=sleep opens the site with that search.
+  const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(window.location.search).get('q') || '');
   const [interactionQuery, setInteractionQuery] = useState('');
   const [expandedCats, setExpandedCats] = useState({ do_not_combine: false, use_caution: false, potential_synergy: false, insufficient: false });
   const [isSticky, setIsSticky] = useState(false);
@@ -1190,7 +1200,7 @@ function App() {
               const normV = normalizeText(v);
               return (
                 strLower.includes(vLower) || 
-                (normV && normStr.includes(normV))
+                stemMatches(normStr, normV)
               );
             });
           };
@@ -1301,7 +1311,7 @@ function App() {
           const normV = normalizeText(v);
           return (
             strLower.includes(vLower) || 
-            (normV && normStr.includes(normV))
+            stemMatches(normStr, normV)
           );
         });
       };
@@ -3041,7 +3051,7 @@ function App() {
 
       {/* Footer */}
       <footer className="footer shadow-xl" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'center' }}>
-        <SiteLinks lang={currentLang} />
+        <SiteLinks lang={currentLang} showSummary={!selectedMushroom} />
         <p style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: '#ffffff', opacity: 0.6, maxWidth: '800px', textAlign: 'center', lineHeight: '1.5', fontWeight: 'bold' }}>
           {t('labels.footer_disclaimer') || 'Educational information only about medicinal mushrooms, and does not replace or claim to replace medical advice.'}
         </p>

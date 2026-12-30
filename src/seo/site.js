@@ -2,6 +2,7 @@
 // Shared by the React app and by scripts/prerender.mjs, so that the HTML a
 // crawler downloads and the page the app renders always say the same thing.
 import { EXTRA } from './translations.js';
+import { HOME_DESC, SUMMARY } from './about-site.js';
 
 export const BASE_URL = 'https://wise-fungi.com';
 // Languages kept in the database, and languages translated in code (api/_lib/i18n).
@@ -38,39 +39,35 @@ export const ALIASES = {
 const T = {
   he: {
     homeTitle: "פטריות מרפא: המדריך לריישי, רעמת האריה, קורדיספס וצ'אגה",
-    homeDesc: "מדריך בעברית לפטריות מרפא: יתרונות, מינון, איך לוקחים, התוויות נגד ואינטראקציות עם תרופות. ריישי, רעמת האריה, קורדיספס, צ'אגה, זנב התרנגול וטרמלה.",
     infoTitle: (n, l) => `${n} (${l}): יתרונות, מינון והתוויות נגד`,
     infoDesc: (n, l) => `כל המידע על פטריית ${n} (${l}): למה היא משמשת, מינון בקפסולות ובתמצית, מתי לוקחים, מי לא צריך לקחת ומתי להתייעץ עם רופא.`,
     intTitle: (n) => `${n}: אינטראקציות עם תרופות ותוספים`,
     intDesc: (n) => `עם אילו תרופות ותוספים אסור או מסוכן לשלב ${n}: מדללי דם, תרופות לסוכרת, מדכאי חיסון ועוד, עם הסבר לכל שילוב.`,
-    home: 'דף הבית', interactions: 'אינטראקציות', guides: 'מדריכים', org: 'מדריך חינוכי לפטריות מרפא'
+    home: 'דף הבית', interactions: 'אינטראקציות', guides: 'מדריכים'
   },
   en: {
     homeTitle: "Medicinal Mushrooms Guide: Reishi, Lion's Mane, Cordyceps, Chaga",
-    homeDesc: "Medicinal mushrooms explained: benefits, dosage, contraindications and drug interactions for Reishi, Lion's Mane, Cordyceps, Chaga, Turkey Tail and Tremella.",
     infoTitle: (n, l) => `${n} (${l}): Benefits, Dosage, Side Effects`,
     infoDesc: (n, l) => `${n} (${l}) explained: what it is used for, capsule and extract dosage, when to take it, who should avoid it and when to ask a doctor.`,
     intTitle: (n) => `${n} Interactions with Drugs and Supplements`,
     intDesc: (n) => `Which medications and supplements not to combine with ${n}: blood thinners, diabetes drugs, immunosuppressants and more, with the reason for each.`,
-    home: 'Home', interactions: 'Interactions', guides: 'Guides', org: 'An educational guide to medicinal mushrooms'
+    home: 'Home', interactions: 'Interactions', guides: 'Guides'
   },
   es: {
     homeTitle: 'Hongos medicinales: guía de Reishi, Melena de León y Cordyceps',
-    homeDesc: 'Hongos medicinales: beneficios, dosis, contraindicaciones e interacciones de Reishi, Melena de León, Cordyceps, Chaga, Cola de Pavo y Tremella.',
     infoTitle: (n, l) => `${n} (${l}): beneficios, dosis y contraindicaciones`,
     infoDesc: (n, l) => `Todo sobre ${n} (${l}): para qué se usa, dosis en cápsulas y extracto, cuándo tomarlo, quién debe evitarlo y cuándo consultar al médico.`,
     intTitle: (n) => `${n}: interacciones con medicamentos y suplementos`,
     intDesc: (n) => `Con qué medicamentos y suplementos no conviene combinar ${n}: anticoagulantes, fármacos para la diabetes, inmunosupresores y más, con el motivo de cada caso.`,
-    home: 'Inicio', interactions: 'Interacciones', guides: 'Guías', org: 'Guía educativa sobre hongos medicinales'
+    home: 'Inicio', interactions: 'Interacciones', guides: 'Guías'
   },
   ru: {
     homeTitle: 'Лечебные грибы: рейши, ежовик, кордицепс, чага — справочник',
-    homeDesc: 'Лечебные грибы: польза, дозировка, противопоказания и взаимодействие с лекарствами. Рейши, ежовик, кордицепс, чага, траметес и тремелла.',
     infoTitle: (n, l) => `${n} (${l}): польза, дозировка, противопоказания`,
     infoDesc: (n, l) => `${n} (${l}): для чего применяют, дозировка в капсулах и экстракте, когда принимать, кому нельзя и когда нужна консультация врача.`,
     intTitle: (n) => `${n}: взаимодействие с лекарствами и добавками`,
     intDesc: (n) => `С какими лекарствами и добавками нельзя или опасно сочетать ${n}: антикоагулянты, препараты от диабета, иммунодепрессанты и другие — с пояснением.`,
-    home: 'Главная', interactions: 'Взаимодействия', guides: 'Руководства', org: 'Образовательный справочник по лечебным грибам'
+    home: 'Главная', interactions: 'Взаимодействия', guides: 'Руководства'
   }
 };
 // The text of the other languages uses {n} for the name and {l} for the scientific name.
@@ -78,12 +75,14 @@ const fill = (template) => (n, l) => template.replaceAll('{n}', n).replaceAll('{
 for (const l of EXTRA_LANGS) {
   T[l] = Object.fromEntries(Object.entries(EXTRA[l].ui).map(([key, v]) => [key, v.includes('{n}') ? fill(v) : v]));
 }
+for (const l of LANGS) Object.assign(T[l], { homeDesc: HOME_DESC[l], org: SUMMARY[l] });
 export const ui = (lang) => T[lang] || T.en;
 
 // Short link labels for the guides, used in the site's footer navigation.
 export const GUIDES = {
   'medicinal-mushrooms': { he: 'פטריות מרפא: המדריך המלא', en: 'Medicinal mushrooms: complete guide', es: 'Hongos medicinales: guía completa', ru: 'Лечебные грибы: полное руководство' },
   'which-mushroom': { he: 'איזו פטרייה מתאימה לי?', en: 'Which mushroom is right for me?', es: '¿Qué hongo elegir?', ru: 'Какой гриб выбрать?' },
+  'find-by-condition': { he: 'חיפוש פטרייה לפי מצב', en: 'Find a mushroom by condition', es: 'Buscar hongo por afección', ru: 'Подобрать гриб по состоянию', ar: 'ابحث عن فطر حسب الحالة', fr: 'Trouver un champignon par problème', de: 'Pilz nach Beschwerden finden', pt: 'Buscar cogumelo por condição', it: 'Trova un fungo per disturbo' },
   'dosage': { he: 'מינון ואיך לוקחים', en: 'Dosage and how to take them', es: 'Dosis y cómo tomarlos', ru: 'Дозировка и способ приёма' },
   'drug-interactions': { he: 'פטריות מרפא ותרופות', en: 'Mushrooms and medications', es: 'Hongos y medicamentos', ru: 'Грибы и лекарства' },
   'blood-thinners': { he: 'פטריות מרפא ומדללי דם', en: 'Mushrooms and blood thinners', es: 'Hongos y anticoagulantes', ru: 'Грибы и антикоагулянты' },
@@ -114,7 +113,8 @@ export const imageAlt = (lang, id, latin) => `${nameOf(lang, id)} (${latin || AL
 const ORG_ID = `${BASE_URL}/#organization`;
 export const organization = (lang) => ({
   '@type': 'Organization', '@id': ORG_ID, name: 'Wise Fungi', url: BASE_URL,
-  logo: `${BASE_URL}/favicon.png`, description: ui(lang).org
+  logo: `${BASE_URL}/favicon.png`, description: ui(lang).org,
+  knowsAbout: MUSHROOM_IDS.map((id) => `${nameOf(lang, id)} (${ALIASES[id][0]})`)
 });
 
 const crumbs = (items) => ({
@@ -133,7 +133,8 @@ export function homeMeta(lang) {
       '@context': 'https://schema.org',
       '@graph': [
         organization(lang),
-        { '@type': 'WebSite', '@id': `${BASE_URL}/#website`, name: 'Wise Fungi', url: BASE_URL, inLanguage: LANGS, publisher: { '@id': ORG_ID } },
+        { '@type': 'WebSite', '@id': `${BASE_URL}/#website`, name: 'Wise Fungi', url: BASE_URL, inLanguage: LANGS, publisher: { '@id': ORG_ID },
+          potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${BASE_URL}${homePath(lang)}?q={search_term_string}` }, 'query-input': 'required name=search_term_string' } },
         {
           '@type': 'CollectionPage', name: t.homeTitle, description: t.homeDesc, url: BASE_URL + homePath(lang), inLanguage: lang,
           mainEntity: {
@@ -191,7 +192,7 @@ export function aboutMeta(lang, { title, description }) {
   };
 }
 
-export function guideMeta(lang, slug, { title, description, faq = [], updated }, mushroom) {
+export function guideMeta(lang, slug, { title, description, faq = [], published = '2026-12-27', updated }, mushroom) {
   const t = ui(lang);
   const path = guidePath(lang, slug);
   const image = `${BASE_URL}/og/${mushroom || 'home'}.jpg`;
@@ -199,7 +200,7 @@ export function guideMeta(lang, slug, { title, description, faq = [], updated },
     organization(lang),
     {
       '@type': 'Article', headline: title, description, url: BASE_URL + path, mainEntityOfPage: BASE_URL + path, image, inLanguage: lang,
-      datePublished: '2026-12-27', dateModified: updated || '2026-12-27', author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }
+      datePublished: published, dateModified: updated || published, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }
     },
     crumbs([[t.home, homePath(lang)], [title, path]])
   ];
