@@ -12,6 +12,7 @@ import searchDataJson from './assets/searchData.json';
 import originalInteractions from './assets/original_interactions.json';
 import termsData from './locales/terms.json';
 import { useAnalytics } from './hooks/useAnalytics';
+import { visitedBefore } from './cookieNotice';
 import SEO from './components/SEO';
 import SiteLinks from './components/SiteLinks';
 import { DB_LANGS, EXTRA_LANGS, LANGS, LANG_LABELS, NAMES, homeMeta, homePath, isRtl, mushroomMeta, mushroomPath, rememberLang } from './seo/site';
@@ -492,8 +493,7 @@ function App() {
   const [showCookieConsent, setShowCookieConsent] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem('wisefungi_cookie_consent');
-    if (!consent) {
+    if (!visitedBefore) {
       const timer = setTimeout(() => {
         setShowCookieConsent(true);
       }, 1000);

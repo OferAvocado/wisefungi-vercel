@@ -1,3 +1,4 @@
+import './cookieNotice.js' // first: see the comment there
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import React from 'react'
