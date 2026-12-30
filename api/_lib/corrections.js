@@ -1,3 +1,5 @@
+import { applyFixes } from './interaction_fixes.js';
+
 // The database holds a few machine-translated names that nobody searches for
 // ("Rooster's Tail" instead of "Turkey Tail"). Only these exact values are
 // replaced, so any name saved from the admin panel is left as it is.
@@ -60,7 +62,8 @@ const SSRI_WHY = {
   es: 'Combinación peligrosa. La investigación es limitada, por lo que no se debe combinar la Melena de León con estos fármacos. No dejes ningún medicamento sin tu médico.',
   ru: 'Опасное сочетание. Исследований мало, поэтому не сочетайте ежовик гребенчатый с этими препаратами. Не прекращайте приём лекарств без врача.'
 };
-export function correctInteractions(slug, data) {
+export const correctInteractions = (slug, data) => applyFixes(slug, correctAntidepressants(slug, data));
+function correctAntidepressants(slug, data) {
   const ssri = slug === 'lions_mane' && data?.potential_synergy?.find?.((i) => i.name?.en === SSRI_NAME);
   if (!ssri) return data;
   return {
@@ -74,7 +77,8 @@ export function correctInteractions(slug, data) {
 }
 // The interactions are stored as JSON text under "int_<slug>".
 export function correctUi(dict) {
-  const key = 'int_lions_mane';
-  if (typeof dict?.[key] !== 'string') return dict;
-  try { return { ...dict, [key]: JSON.stringify(correctInteractions('lions_mane', JSON.parse(dict[key]))) }; } catch { return dict; }
+  return Object.fromEntries(Object.entries(dict || {}).map(([key, value]) => {
+    if (!key.startsWith('int_') || typeof value !== 'string') return [key, value];
+    try { return [key, JSON.stringify(correctInteractions(key.slice(4), JSON.parse(value)))]; } catch { return [key, value]; }
+  }));
 }

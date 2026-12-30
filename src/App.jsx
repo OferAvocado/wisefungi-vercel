@@ -115,6 +115,20 @@ const normalizeText = (text) => {
 };
 
 // A short stem has to be a whole word (a Hebrew prefix letter is fine). Otherwise
+// A condition is saved as "name · what it is based on". The page groups the names by
+// that mark, and the search looks only at the name.
+const groupConditions = (list) => {
+  const groups = new Map();
+  list.filter(Boolean).forEach((c) => {
+    const [name, mark = ''] = String(c).split(' · ');
+    groups.set(mark, [...(groups.get(mark) || []), name]);
+  });
+  return [...groups];
+};
+const conditionNames = (m) => safeArray(m.detailed_data?.conditions).filter(Boolean).map((c) => String(c).split(' · ')[0]);
+// A search suggestion without the remark after it: "Cancer: only alongside..." is "Cancer".
+const shortTerm = (text) => String(text).replace(/\s*:.*$|\s*\([^)]{9,}\)/g, '').trim();
+
 // "שינה" (sleep), cut to "שינ", also finds words such as "שינוי" (change).
 const stemMatches = (text, stem) => {
   if (!stem) return false;
@@ -971,8 +985,12 @@ function App() {
     return allMushrooms.filter(m => {
       if (!query.trim()) return true;
       
-      const queryWords = query.split(/\s+/).filter(Boolean);
-      if (queryWords.length === 0) return true;
+      // "blood pressure" is searched as one term when a page or the dictionary has it.
+      const phrase = query.trim().replace(/\s+/g, ' ');
+      const has = (val) => String(val ?? '').toLowerCase().includes(phrase);
+      const isTerm = LANGS.some((lang) => Object.values(termsData[lang] || {}).some((val) => val.toLowerCase() === phrase))
+        || allMushrooms.some((x) => conditionNames(x).some(has) || safeArray(x.keywords).some(has));
+      const queryWords = isTerm ? [phrase] : phrase.split(' ');
 
       // EVERY word in the query must match at least one field of this mushroom
       return queryWords.every(qWord => {
@@ -1026,7 +1044,7 @@ function App() {
 
         // 3. Check database conditions cross-lingually (excluding benefits to reduce false positives like "pain")
         if (m.detailed_data) {
-          if (checkFieldMatch(m.detailed_data.conditions)) return true;
+          if (checkFieldMatch(conditionNames(m))) return true;
         }
 
         // 4. Check database-only keywords cross-lingually
@@ -1063,10 +1081,10 @@ function App() {
     allMushrooms.forEach(m => {
       if (m.detailed_data) {
         if (m.detailed_data.conditions) {
-          safeArray(m.detailed_data.conditions).forEach(c => c && rawTerms.add(JSON.stringify({ text: c, isMushroom: false })));
+          conditionNames(m).forEach(c => c && rawTerms.add(JSON.stringify({ text: shortTerm(c), isMushroom: false })));
         }
         if (m.detailed_data.benefits) {
-          safeArray(m.detailed_data.benefits).forEach(b => b && rawTerms.add(JSON.stringify({ text: b, isMushroom: false })));
+          safeArray(m.detailed_data.benefits).forEach(b => b && !b.includes(':') && rawTerms.add(JSON.stringify({ text: shortTerm(b), isMushroom: false })));
         }
       }
       const kw = safeArray(m.keywords || m.search_keywords || []);
@@ -1132,7 +1150,7 @@ function App() {
 
         if (m.detailed_data) {
           if (checkField(m.detailed_data.benefits)) return true;
-          if (checkField(m.detailed_data.conditions)) return true;
+          if (checkField(conditionNames(m))) return true;
         }
 
         const dbKeywords = safeArray(m.keywords || m.search_keywords || []);
@@ -2082,13 +2100,21 @@ function App() {
                         </button>
                       </div>
                     ) : (
-                      <div className="tag-container">
-                        {safeArray(editData?.conditions || mData.conditions).map((c, i) => (
-                          <span key={i} className="condition-tag">
-                            {i18n.exists(`terms.${c}`) ? t(`terms.${c}`) : c}
-                          </span>
+                      <>
+                        {groupConditions(safeArray(editData?.conditions || mData.conditions)).map(([mark, names]) => (
+                          <div key={mark} className="condition-group">
+                            {mark && <h3 className="condition-mark">{mark}</h3>}
+                            <div className="tag-container">
+                              {names.map((c, i) => (
+                                <span key={i} className="condition-tag">
+                                  {i18n.exists(`terms.${c}`) ? t(`terms.${c}`) : c}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
                         ))}
-                      </div>
+                        <p className="condition-note">{t('labels.conditions_note')}</p>
+                      </>
                     )}
                   </div>
 

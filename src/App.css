@@ -1017,6 +1017,25 @@ to {
   white-space:pre-wrap;
   line-height:1.6}
 
+.modal-description p+p {
+  margin-top:.9rem}
+
+.condition-group+.condition-group {
+  margin-top:1.2rem}
+
+.condition-mark {
+  font-size:1rem;
+  font-weight:600;
+  opacity:.85}
+
+.condition-mark::first-letter {
+  text-transform:uppercase}
+
+.condition-note {
+  margin-top:1.2rem;
+  font-size:.95rem;
+  line-height:1.5}
+
 .card-title,.card-subtitle {
   white-space:pre-wrap}
 

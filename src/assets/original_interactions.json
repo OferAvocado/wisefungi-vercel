@@ -20,7 +20,7 @@
           "ru": "Аддитивный антикоагулянтный эффект",
           "es": "Efecto anticoagulante aditivo"
         },
-        "evidence": "clinical"
+        "evidence": "limited"
       },
       {
         "name": {
@@ -308,12 +308,17 @@
           "ru": "Ингибиторы ферментов CYP450 (например, CYP3A4, CYP1A2, CYP2E1)"
         },
         "why": {
-          "he": "ריישי מעכבת אנזימים אלו באופן משמעותי, מה שעלול להאריך את משך הפעילות של תרופות המפורקות על ידם ולעלות את רמתן בדם.",
-          "en": "Reishi significantly inhibits these enzymes, which may prolong the activity and increase blood levels of medications metabolized by them.",
-          "es": "El Reishi inhibe significativamente estas enzimas, lo que puede prolongar la actividad e incrementar los niveles en sangre de los medicamentos metabolizados por ellas.",
-          "ru": "Рейши значительно ингибирует эти ферменты, что может продлить действие и повысить уровень в крови препаратов, метаболизирующихся с их участием."
+          "he": "במעבדה ריישי עיכב אנזימים שמפרקים תרופות. לא ברור אם זה קורה גם בגוף. אם אתם נוטלים תרופה קבועה, שאלו רופא או רוקח.",
+          "en": "In the lab, Reishi inhibited enzymes that break down medications. It is not clear whether this also happens in the body. If you take a regular medication, ask a doctor or pharmacist.",
+          "es": "En laboratorio, el Reishi inhibió enzimas que descomponen medicamentos. No está claro si ocurre también en el cuerpo. Si tomas un medicamento de forma habitual, pregunta a un médico o farmacéutico.",
+          "ru": "В лаборатории рейши подавлял ферменты, которые расщепляют лекарства. Неясно, происходит ли это в организме. Если вы постоянно принимаете лекарство, спросите врача или фармацевта.",
+          "ar": "في المختبر ثبّط الريشي إنزيمات تفكك الأدوية. ليس واضحًا إن كان ذلك يحدث في الجسم أيضًا. إذا كنت تتناول دواءً بانتظام، فاسأل طبيبًا أو صيدليًا.",
+          "fr": "En laboratoire, le reishi a freiné des enzymes qui dégradent les médicaments. On ne sait pas si cela se produit aussi dans le corps. Si vous prenez un médicament régulièrement, demandez à un médecin ou à un pharmacien.",
+          "de": "Im Labor hemmte Reishi Enzyme, die Medikamente abbauen. Ob das auch im Körper passiert, ist unklar. Wenn du regelmäßig ein Medikament nimmst, frag ärztlich oder in der Apotheke nach.",
+          "pt": "Em laboratório, o Reishi inibiu enzimas que degradam remédios. Não está claro se isso também acontece no corpo. Se você toma um remédio de uso contínuo, pergunte a um médico ou farmacêutico.",
+          "it": "In laboratorio il Reishi ha inibito enzimi che degradano i farmaci. Non è chiaro se succeda anche nel corpo. Se prendi un farmaco regolarmente, chiedi a un medico o a un farmacista."
         },
-        "evidence": "clinical"
+        "evidence": "limited"
       },
       {
         "name": {
@@ -451,21 +456,6 @@
           "es": "Adaptógeno relevante para stacks de estrés — puede complementar al Reishi (no sinergia clínica probada)."
         },
         "evidence": "theoretical"
-      },
-      {
-        "name": {
-          "he": "תרופות אנטי-ויראליות (אציקלוביר / Acyclovir)",
-          "en": "Antiviral Medications (Acyclovir)",
-          "es": "Medicamentos antivirales (Aciclovir)",
-          "ru": "Противовирусные препараты (Ацикловир)"
-        },
-        "why": {
-          "he": "פוטנציאל לסינרגיה טיפולית עם אציקלוביר תוך עיכוב משלים של פרוטאזות נגיפיות.",
-          "en": "Potential for therapeutic synergy with acyclovir through complementary inhibition of viral proteases.",
-          "es": "Potencial de sinergia terapéutica con aciclovir a través de la inhibición complementaria de proteasas virales.",
-          "ru": "Потенциал терагетического синергизма с ацикловиром за счет дополнительного ингибирования вирусных протеаз."
-        },
-        "evidence": "clinical"
       }
     ],
     "insufficient": [
@@ -849,36 +839,6 @@
           "es": "Común en stacks de memoria/enfoque — a veces combinado con Melena de León (no sinergia clínica probada)."
         },
         "evidence": "theoretical"
-      },
-      {
-        "name": {
-          "he": "מעכבי אצטילכולין אסטראז (תרופות לאלצהיימר כמו דונפזיל)",
-          "en": "Acetylcholinesterase Inhibitors (Alzheimer's drugs like Donepezil)",
-          "es": "Inhibidores de la acetilcolinesterasa (fármacos para el Alzheimer como el Donepezilo)",
-          "ru": "Ингибиторы ацетилхолинэстеразы (препараты от Альцгеймера, такие как Донепезил)"
-        },
-        "why": {
-          "he": "רעמת האריה מציגה עיכוב מתון של האנזים אצטילכולין אסטראז, מה שעלול ליצור סינרגיה חיובית ולשפר את יעילותן של תרופות לאלצהיימר.",
-          "en": "Lion's Mane exhibits mild inhibition of the acetylcholinesterase enzyme, potentially creating positive synergy and enhancing the efficacy of Alzheimer's medications.",
-          "es": "La Melena de León exhibe una inhibición suave de la enzima acetilcolinesterasa, lo que podría crear una sinergia positiva y mejorar la eficacia de los medicamentos para el Alzheimer.",
-          "ru": "Ежовик гребенчатый проявляет умеренное ингибирование фермента ацетилхолинэстеразы, что может создать положительный синергизм и повысить эффективность препаратов от болезни Альцгеймера."
-        },
-        "evidence": "limited"
-      },
-      {
-        "name": {
-          "he": "סותרי חומצה ומעכבי משאבות פרוטונים (PPIs)",
-          "en": "Antacids and Proton Pump Inhibitors (PPIs)",
-          "es": "Antiácidos e inhibidores de la bomba de protones (IBP)",
-          "ru": "Антациды и ингибиторы протонной помпы (ИПП)"
-        },
-        "why": {
-          "he": "רעמת האריה משמשת כאדג'ובנט משקם התומך בריפוי כיבים ומסייע בעיכוב הליקובקטר פילורי לצד טיפולים להפחתת חומציות.",
-          "en": "Lion's Mane acts as a restorative adjuvant supporting ulcer healing and helping inhibit Helicobacter pylori alongside acid-reduction therapies.",
-          "es": "La Melena de León actúa como un adyuvante restaurador que apoya la curación de úlceras y ayuda a inhibir Helicobacter pylori junto con las terapias de reducción de acidez.",
-          "ru": "Ежовик гребенчатый действует как восстанавливающий адъювант, поддерживающий заживление язв и помогающий подавлять Helicobacter pylori наряду с терапией, снижающей кислотность."
-        },
-        "evidence": "clinical"
       }
     ],
     "insufficient": [
@@ -1027,10 +987,15 @@
           "es": "Cánceres mielógenos"
         },
         "why": {
-          "he": "מחקרי בעלי חיים הראו פרוליפרציה של תאי דם אדומים אב — הימנע משימוש עם סרטנים מיאלוגניים.",
-          "en": "Animal studies showed proliferation of progenitor red blood cells — avoid use with myelogenous type cancers.",
-          "ru": "Исследования на животных показали пролиферацию клеток-предшественников эритроцитов — избегать при миелогенных видах рака.",
-          "es": "Estudios en animales mostraron proliferación de células precursoras de glóbulos rojos — evitar con cánceres de tipo mielógeno."
+          "he": "בבעלי חיים נצפה ריבוי של תאים שמהם נוצרים תאי דם אדומים, ולכן יש להימנע בסרטן דם מיאלואידי.",
+          "en": "In animals, the cells that turn into red blood cells multiplied, so avoid it with myeloid blood cancer.",
+          "es": "En animales se multiplicaron las células que dan origen a los glóbulos rojos, por eso debe evitarse con un cáncer de sangre mieloide.",
+          "ru": "У животных размножались клетки, из которых образуются эритроциты, поэтому при миелоидном раке крови его следует избегать.",
+          "ar": "لوحظ عند الحيوانات تكاثر الخلايا التي تتكوّن منها كريات الدم الحمراء، لذلك يجب تجنّبه في سرطان الدم النقوي.",
+          "fr": "Chez l'animal, les cellules qui donnent les globules rouges se sont multipliées : il faut donc l'éviter en cas de cancer du sang myéloïde.",
+          "de": "Bei Tieren vermehrten sich Zellen, aus denen rote Blutkörperchen entstehen. Deshalb sollte man ihn bei myeloischem Blutkrebs meiden.",
+          "pt": "Em animais, multiplicaram-se as células que dão origem aos glóbulos vermelhos, por isso deve ser evitado em câncer de sangue mieloide.",
+          "it": "Negli animali si sono moltiplicate le cellule da cui nascono i globuli rossi, quindi va evitato in caso di tumore del sangue mieloide."
         },
         "mechanism": {
           "he": "גירוי מבשרי תאי דם",
@@ -1038,7 +1003,7 @@
           "ru": "Стимуляция предшественников клеток крови",
           "es": "Estimulación de precursores de células sanguíneas"
         },
-        "evidence": "clinical"
+        "evidence": "limited"
       },
       {
         "name": {
@@ -1191,6 +1156,51 @@
           "ru": "Кордицепс может увеличивать почечный клиренс лития, тем самым снижая его уровень в крови и терапевтическую эффективность."
         },
         "evidence": "limited"
+      },
+      {
+        "name": {
+          "he": "ציקלוספורין (Cyclosporine)",
+          "en": "Cyclosporine",
+          "es": "Ciclosporina",
+          "ru": "Циклоспорин"
+        },
+        "why": {
+          "he": "ציקלוספורין ניתן אחרי השתלה. אין לשלב אותו עם קורדיספס בלי אישור של צוות ההשתלה.",
+          "en": "Cyclosporine is given after a transplant. Do not combine it with Cordyceps without the approval of the transplant team.",
+          "es": "La ciclosporina se da después de un trasplante. No la combines con Cordyceps sin el visto bueno del equipo de trasplantes.",
+          "ru": "Циклоспорин назначают после трансплантации. Не сочетайте его с кордицепсом без разрешения врачей, которые ведут вас после пересадки.",
+          "ar": "يُعطى السيكلوسبورين بعد زراعة عضو. لا تجمعه مع الكورديسيبس من دون موافقة فريق الزراعة.",
+          "fr": "La ciclosporine se donne après une greffe. Ne l'associez pas au cordyceps sans l'accord de l'équipe de greffe.",
+          "de": "Ciclosporin wird nach einer Transplantation gegeben. Kombiniere es nicht ohne Zustimmung des Transplantationsteams mit Cordyceps.",
+          "pt": "A ciclosporina é usada depois de um transplante. Não combine com Cordyceps sem a aprovação da equipe de transplante.",
+          "it": "La ciclosporina si dà dopo un trapianto. Non combinarla con il Cordyceps senza l'approvazione dell'équipe del trapianto."
+        },
+        "evidence": "limited"
+      },
+      {
+        "name": {
+          "he": "נוגדי דיכאון (SSRI / SNRI / TCA)",
+          "en": "Antidepressants (SSRI / SNRI / TCA)",
+          "es": "Antidepresivos (ISRS / IRSN / ATC)",
+          "ru": "Антидепрессанты (СИОЗС / СИОЗСН / ТЦА)",
+          "ar": "مضادات الاكتئاب (SSRI / SNRI / ثلاثية الحلقات)",
+          "fr": "Antidépresseurs (ISRS / IRSN / tricycliques)",
+          "de": "Antidepressiva (SSRI / SNRI / Trizyklika)",
+          "pt": "Antidepressivos (ISRS / IRSN / tricíclicos)",
+          "it": "Antidepressivi (SSRI / SNRI / triciclici)"
+        },
+        "why": {
+          "he": "דווח על דימום בשילוב של נוגדי דיכאון עם מין קרוב של קורדיספס. ספרו לרופא לפני שמשלבים, ואל תפסיקו תרופה על דעת עצמכם.",
+          "en": "Bleeding has been reported when antidepressants were combined with a related species of Cordyceps. Tell your doctor before combining them, and do not stop a medication on your own.",
+          "es": "Se ha comunicado sangrado al combinar antidepresivos con una especie cercana de Cordyceps. Díselo a tu médico antes de combinarlos y no dejes un medicamento por tu cuenta.",
+          "ru": "Сообщалось о кровотечении при сочетании антидепрессантов с близким видом кордицепса. Сообщите врачу до начала приёма и не прекращайте лекарство самостоятельно.",
+          "ar": "سُجّل نزيف عند الجمع بين مضادات الاكتئاب ونوع قريب من الكورديسيبس. أخبر طبيبك قبل الجمع بينهما، ولا توقف دواءً من تلقاء نفسك.",
+          "fr": "Un saignement a été signalé lors de l'association d'antidépresseurs avec une espèce proche de cordyceps. Parlez-en à votre médecin avant de les associer, et n'arrêtez pas un médicament de vous-même.",
+          "de": "Bei der Kombination von Antidepressiva mit einer verwandten Cordyceps-Art wurde eine Blutung gemeldet. Sprich vor dem Kombinieren mit deiner Arztpraxis und setze kein Medikament selbst ab.",
+          "pt": "Foi relatado sangramento na combinação de antidepressivos com uma espécie próxima de Cordyceps. Avise seu médico antes de combinar e não pare um remédio por conta própria.",
+          "it": "È stato segnalato un sanguinamento combinando antidepressivi con una specie vicina di Cordyceps. Parlane con il medico prima di combinarli e non sospendere un farmaco da solo."
+        },
+        "evidence": "limited"
       }
     ],
     "potential_synergy": [
@@ -1268,21 +1278,6 @@
           "es": "A veces combinado con Cordyceps en productos energéticos — no sinergia probada, pero común en fórmulas pre-entreno."
         },
         "evidence": "theoretical"
-      },
-      {
-        "name": {
-          "he": "ציקלוספורין (Cyclosporine)",
-          "en": "Cyclosporine",
-          "es": "Ciclosporina",
-          "ru": "Циклоспорин"
-        },
-        "why": {
-          "he": "קורדיספס מסייע להפחת את הרעילות הכלייתית (Nephrotoxicity) הנגרמת מציקלוספורין, ללא פגיעה בפעילותה הטיפולית לדיכוי החיסון.",
-          "en": "Cordyceps helps reduce the kidney toxicity (nephrotoxicity) caused by cyclosporine without compromising its therapeutic immunosuppressive activity.",
-          "es": "El Cordyceps ayuda a reducir la toxicidad renal (nefrotoxicidad) causada por la ciclosporina sin comprometer su actividad inmunosupresora terapéutica.",
-          "ru": "Кордицепс помогает снизить почечную токсичность (нефротоксичность), вызываемую циклоспорином, не нарушая его терапевтическую иммуносупрессивную активность."
-        },
-        "evidence": "clinical"
       }
     ],
     "insufficient": [
@@ -1358,10 +1353,10 @@
       },
       {
         "name": {
-          "he": "SSRIs / SNRIs / TCAs / MAOIs / בנזודיאזפינים / תרופות אנטיפסיכוטיות / תרופות לADHD / אנטיהיסטמינים מרדימים",
-          "en": "SSRIs / SNRIs / TCAs / MAOIs / Benzodiazepines / Antipsychotics / ADHD stimulants / Sedating antihistamines",
-          "ru": "СИОЗС / СИОЗСН / ТЦА / ИМАО / бензодиазепины / антипсихотики / стимуляторы СДВГ / седативные антигистаминные",
-          "es": "ISRS / IRSN / ATC / IMAO / Benzodiacepinas / Antipsicóticos / Estimulantes TDAH / Antihistamínicos sedantes"
+          "he": "בנזודיאזפינים / תרופות אנטיפסיכוטיות / תרופות לADHD / אנטיהיסטמינים מרדימים",
+          "en": "Benzodiazepines / Antipsychotics / ADHD stimulants / Sedating antihistamines",
+          "ru": "бензодиазепины / антипсихотики / стимуляторы СДВГ / седативные антигистаминные",
+          "es": "Benzodiacepinas / Antipsicóticos / Estimulantes TDAH / Antihistamínicos sedantes"
         },
         "why": {
           "he": "לא אושרו נתוני אינטראקציה ספציפיים חזקים.",
@@ -1446,18 +1441,28 @@
       },
       {
         "name": {
-          "he": "סידן וויטמין C במינון גבוה",
-          "en": "Calcium and High-Dose Vitamin C",
-          "es": "Calcio y vitamina C en dosis altas",
-          "ru": "Кальций и витамин C в высоких дозах"
+          "he": "ויטמין C במינון גבוה",
+          "en": "High-dose Vitamin C",
+          "es": "Vitamina C en dosis altas",
+          "ru": "Витамин C в высоких дозах",
+          "ar": "فيتامين C بجرعة عالية",
+          "fr": "Vitamine C à haute dose",
+          "de": "Hoch dosiertes Vitamin C",
+          "pt": "Vitamina C em dose alta",
+          "it": "Vitamina C ad alte dosi"
         },
         "why": {
-          "he": "צ'אגה עשירה מאוד בחומצה אוקסלית. שילוב עם סידן או ויטמין C במינון גבוה עלול להוביל ליצירת קומפלקסים (קריסטלים של סידן אוקסלאט) בכליות, המגבירים את הסיכון לכשל כלייתי אקוטי.",
-          "en": "Chaga is very rich in oxalic acid. Combining it with calcium or high-dose Vitamin C can lead to the formation of complexes (calcium oxalate crystals) in the kidneys, increasing the risk of acute kidney failure.",
-          "es": "El Chaga es muy rico en ácido oxálico. Combinarlo con calcio o vitamina C en dosis altas puede provocar la formación de complejos (cristales de oxalato de calcio) en los riñones, lo que incrementa el riesgo de insuficiencia renal aguda.",
-          "ru": "Чага очень богата щавелевой кислотой. Ее сочетание с кальцием или высокими дозами витамина С может привести к образованию комплексов (кристаллов оксалата кальция) в почках, повышая риск острой почечной недостаточности."
+          "he": "צ'אגה עשירה באוקסלט, והגוף הופך עודף של ויטמין C לאוקסלט. יחד העומס על הכליות גדל והן עלולות להיפגע.",
+          "en": "Chaga is rich in oxalate, and the body turns excess Vitamin C into oxalate. Together they add to the load on the kidneys and may harm them.",
+          "es": "El Chaga es rico en oxalato, y el cuerpo convierte el exceso de vitamina C en oxalato. Juntos aumentan la carga sobre los riñones y pueden dañarlos.",
+          "ru": "Чага богата оксалатами, а избыток витамина C организм превращает в оксалаты. Вместе они увеличивают нагрузку на почки и могут их повредить.",
+          "ar": "الشاغا غني بالأوكسالات، والجسم يحوّل الفائض من فيتامين C إلى أوكسالات. معًا يزداد الحمل على الكلى وقد تتضرر.",
+          "fr": "Le chaga est riche en oxalate, et le corps transforme l'excès de vitamine C en oxalate. Ensemble, ils augmentent la charge sur les reins et peuvent les abîmer.",
+          "de": "Chaga enthält viel Oxalat, und der Körper wandelt überschüssiges Vitamin C in Oxalat um. Zusammen belasten sie die Nieren stärker und können ihnen schaden.",
+          "pt": "O Chaga é rico em oxalato, e o corpo transforma o excesso de vitamina C em oxalato. Juntos, aumentam a carga sobre os rins e podem prejudicá-los.",
+          "it": "Il Chaga è ricco di ossalato, e il corpo trasforma la vitamina C in eccesso in ossalato. Insieme aumentano il carico sui reni e possono danneggiarli."
         },
-        "evidence": "clinical"
+        "evidence": "limited"
       },
       {
         "name": {
@@ -1467,12 +1472,17 @@
           "ru": "Кумадин / Варфарин"
         },
         "why": {
-          "he": "צ'אגה מעכבת טסיות דם ללא תלות בוויטמין K. שילוב עם קומדין עלול להעלות באופן חד את מדד ה-INR ולהגביר משמעותית את הסיכון לדימום פנימי.",
-          "en": "Chaga inhibits platelets independently of Vitamin K. Combining it with Coumadin (Warfarin) can cause a sharp spike in INR, significantly increasing the risk of internal bleeding.",
-          "es": "El Chaga inhibe las plaquetas independientemente de la vitamina K. Combinarlo con Cumadina (Warfarina) puede causar un pico agudo en el INR, aumentando significativamente el riesgo de hemorragia interna.",
-          "ru": "Чага ингибирует тромбоциты независимо от витамина К. Ее сочетание с Кумадином (Варфарином) может вызвать резкий скачок МНО (INR), значительно увеличивая риск внутренних кровотечений."
+          "he": "בבעלי חיים צ'אגה הפחיתה את הצטברות טסיות הדם. יחד עם קומדין הסיכון לדימום עלול לעלות, ולכן אין לשלב.",
+          "en": "In animals, Chaga reduced the clumping of blood platelets. Together with Coumadin the risk of bleeding may rise, so do not combine them.",
+          "es": "En animales, el Chaga redujo la agregación de las plaquetas. Junto con Coumadin puede aumentar el riesgo de sangrado, así que no los combines.",
+          "ru": "У животных чага уменьшала слипание тромбоцитов. Вместе с Кумадином риск кровотечения может вырасти, поэтому не сочетайте их.",
+          "ar": "عند الحيوانات قلّل الشاغا تكتّل الصفائح الدموية. مع الكومادين قد يزداد خطر النزيف، لذلك لا تجمع بينهما.",
+          "fr": "Chez l'animal, le chaga a réduit l'agrégation des plaquettes. Avec la Coumadine, le risque de saignement peut augmenter : ne les associez pas.",
+          "de": "Bei Tieren verringerte Chaga das Verklumpen der Blutplättchen. Zusammen mit Coumadin kann das Blutungsrisiko steigen, deshalb nicht kombinieren.",
+          "pt": "Em animais, o Chaga reduziu a agregação das plaquetas. Junto com o Coumadin, o risco de sangramento pode aumentar, por isso não combine.",
+          "it": "Negli animali il Chaga ha ridotto l'aggregazione delle piastrine. Insieme al Coumadin il rischio di sanguinamento può aumentare, quindi non combinarli."
         },
-        "evidence": "clinical"
+        "evidence": "limited"
       }
     ],
     "use_caution": [
@@ -1598,21 +1608,6 @@
       }
     ],
     "potential_synergy": [
-      {
-        "name": {
-          "he": "ויטמין C",
-          "en": "Vitamin C",
-          "ru": "Витамин C",
-          "es": "Vitamina C"
-        },
-        "why": {
-          "he": "רעיון סטאק נוגד חמצון ותמיכה חיסונית — לשניהם יש תכונות נוגדות חמצון.",
-          "en": "Antioxidant/immune-support stack idea — both have antioxidant properties.",
-          "ru": "Идея антиоксидантного/иммуноподдерживающего стека — оба обладают антиоксидантными свойствами.",
-          "es": "Idea de stack antioxidante/de apoyo inmunológico — ambos tienen propiedades antioxidantes."
-        },
-        "evidence": "theoretical"
-      },
       {
         "name": {
           "he": "קוורצטין",
@@ -1754,12 +1749,17 @@
           "ru": "Иммуносупрессивные биологические препараты"
         },
         "why": {
-          "he": "התוויית נגד מוחלטת לשילוב; זנב תרנגול הודו ממריץ את המערכת החיסונית ועלול לנטרל לחלוטין את פעילותן של תרופות ביולוגיות המיועדות לדכא את המערכת החיסונית.",
-          "en": "Absolute contraindication for combination; Turkey Tail stimulates the immune system and can completely neutralize the activity of biological drugs designed to suppress the immune system.",
-          "es": "Contraindicación absoluta para la combinación; el Turkey Tail estimula el sistema inmunológico y puede neutralizar por completo la actividad de los fármacos biológicos diseñados para suprimir el sistema inmunológico.",
-          "ru": "Абсолютное противопоказание для совместного применения; трамета разноцветная стимулирует иммунную систему и может полностью нейтрализовать действие биологических препаратов, предназначенных для подавления иммунной системы."
+          "he": "זנב התרנגול עשוי לעורר את מערכת החיסון, ולכן יש חשש תיאורטי שיפחית את ההשפעה של תרופות שמדכאות אותה. אין לשלב בלי הרופא המטפל.",
+          "en": "Turkey Tail may stimulate the immune system, so in theory it could reduce the effect of drugs that suppress it. Do not combine them without your doctor.",
+          "es": "La Cola de Pavo puede estimular el sistema inmunitario, así que en teoría podría reducir el efecto de los fármacos que lo suprimen. No los combines sin tu médico.",
+          "ru": "Траметес может стимулировать иммунную систему, поэтому теоретически он способен ослабить действие препаратов, которые её подавляют. Не сочетайте их без лечащего врача.",
+          "ar": "قد ينشّط ذيل الديك الرومي جهاز المناعة، لذلك يمكن نظريًا أن يقلل تأثير الأدوية التي تثبّطه. لا تجمع بينهما من دون الطبيب المعالج.",
+          "fr": "La queue de dinde peut stimuler le système immunitaire : en théorie, elle pourrait réduire l'effet des médicaments qui le freinent. Ne les associez pas sans votre médecin.",
+          "de": "Die Schmetterlingstramete kann das Immunsystem anregen und könnte deshalb theoretisch die Wirkung von Mitteln abschwächen, die es unterdrücken. Nicht ohne deine Arztpraxis kombinieren.",
+          "pt": "A Cauda de Peru pode estimular o sistema imunológico, por isso, em teoria, poderia reduzir o efeito dos remédios que o suprimem. Não combine sem o seu médico.",
+          "it": "La Coda di tacchino può stimolare il sistema immunitario, quindi in teoria potrebbe ridurre l'effetto dei farmaci che lo sopprimono. Non combinarli senza il tuo medico."
         },
-        "evidence": "clinical"
+        "evidence": "limited"
       }
     ],
     "use_caution": [
@@ -1852,6 +1852,26 @@
           "es": "Hierba estimulante inmune — combinada con Cola de Pavo, precaución en contextos inmunosupresores."
         },
         "evidence": "limited"
+      },
+      {
+        "name": {
+          "he": "כימותרפיה (נגזרות Fluorouracil / 5-FU)",
+          "en": "Chemotherapy (Fluorouracil / 5-FU derivatives)",
+          "es": "Quimioterapia (derivados de fluorouracilo / 5-FU)",
+          "ru": "Химиотерапия (производные Фторурацила / 5-ФУ)"
+        },
+        "why": {
+          "he": "המידע על השילוב הזה נוגע לתרופה PSK שניתנה בפיקוח רפואי, ולא לתוסף של זנב התרנגול. לשלב רק באישור האונקולוג.",
+          "en": "What is known about this combination concerns PSK, a medicine given under medical supervision, and not a Turkey Tail supplement. Combine only with the oncologist's approval.",
+          "es": "Lo que se sabe de esta combinación se refiere al PSK, un medicamento con supervisión médica, y no a un suplemento de Cola de Pavo. Combinar solo con el visto bueno del oncólogo.",
+          "ru": "Сведения об этом сочетании относятся к PSK, лекарству под наблюдением врача, а не к добавке с траметесом. Сочетать только с разрешения онколога.",
+          "ar": "المعروف عن هذا الجمع يخص PSK، وهو دواء أُعطي بإشراف طبي، وليس مكمّل ذيل الديك الرومي. لا تجمع بينهما إلا بموافقة طبيب الأورام.",
+          "fr": "Ce que l'on sait de cette association concerne le PSK, un médicament donné sous suivi médical, et non un complément de queue de dinde. À associer seulement avec l'accord de l'oncologue.",
+          "de": "Was über diese Kombination bekannt ist, betrifft PSK, ein Medikament unter ärztlicher Aufsicht, und kein Präparat aus der Schmetterlingstramete. Nur mit Zustimmung der onkologischen Praxis kombinieren.",
+          "pt": "O que se sabe sobre essa combinação se refere ao PSK, um remédio dado com supervisão médica, e não a um suplemento de Cauda de Peru. Combine só com aprovação do oncologista.",
+          "it": "Ciò che si sa di questa combinazione riguarda il PSK, un farmaco dato sotto controllo medico, e non un integratore di Coda di tacchino. Combinare solo con l'approvazione dell'oncologo."
+        },
+        "evidence": "limited"
       }
     ],
     "potential_synergy": [
@@ -1884,36 +1904,6 @@
           "es": "Concepto de stack intestinal/inmune — PSK/PSP de Cola de Pavo puede actuar como prebiótico junto a cepas probióticas."
         },
         "evidence": "theoretical"
-      },
-      {
-        "name": {
-          "he": "כימותרפיה (נגזרות Fluorouracil / 5-FU)",
-          "en": "Chemotherapy (Fluorouracil / 5-FU derivatives)",
-          "es": "Quimioterapia (derivados de fluorouracilo / 5-FU)",
-          "ru": "Химиотерапия (производные Фторурацила / 5-ФУ)"
-        },
-        "why": {
-          "he": "סינרגיה משמעותית בשילוב עם תרופות אלו; מסייע בשיקום ייצור תאי דם לבנים וממריץ ייצור ציטוקינים תומכי חיסון.",
-          "en": "Significant synergy when combined with these drugs; helps restore white blood cell production and stimulates immune-supporting cytokines.",
-          "es": "Sinergia significativa cuando se combina con estos fármacos; ayuda a restaurar la producción de glóbulos blancos y estimula las citocinas de apoyo inmunológico.",
-          "ru": "Значительный синергизм при сочетании с этими препаратами; помогает восстановить выработку лейкоцитов и стимулирует цитокины, поддерживающие иммунитет."
-        },
-        "evidence": "clinical"
-      },
-      {
-        "name": {
-          "he": "אנטיביוטיקה",
-          "en": "Antibiotics",
-          "es": "Antibióticos",
-          "ru": "Antibiotics"
-        },
-        "why": {
-          "he": "זנב תרנגול הודו מעצים את פעילות המערכת החיסונית ומאיץ את קצב פינוי החיידקים מהגוף בשילוב עם טיפול אנטיביוטי.",
-          "en": "Turkey Tail enhances immune system activity and accelerates the clearance rate of bacteria from the body when combined with antibiotic therapy.",
-          "es": "El Turkey Tail mejora la actividad del sistema inmunológico y acorta el tiempo de depuración de bacterias cuando se combina con terapia antibiótica.",
-          "ru": "Трамета разноцветная усиливает активность иммунной системы и ускоряет очищение организма от бактерий при сочетании с антибиотикотерапией."
-        },
-        "evidence": "limited"
       }
     ],
     "insufficient": [
@@ -2047,7 +2037,28 @@
   },
   "Tremella": {
     "do_not_combine": [],
-    "use_caution": [],
+    "use_caution": [
+      {
+        "name": {
+          "he": "טיפול בסרטן / טיפולי הקרנות",
+          "en": "Radiation Therapy / Radiotherapy",
+          "es": "Radioterapia / Terapia de radiación",
+          "ru": "Лучевая терапия / Радиотерапия"
+        },
+        "why": {
+          "he": "לא ידוע איך טרמלה משפיעה על הטיפול בהקרנות. לשלב רק באישור האונקולוג.",
+          "en": "It is not known how Tremella affects radiotherapy. Combine only with the oncologist's approval.",
+          "es": "No se sabe cómo afecta la Tremella a la radioterapia. Combinar solo con el visto bueno del oncólogo.",
+          "ru": "Неизвестно, как тремелла влияет на лучевую терапию. Сочетать только с разрешения онколога.",
+          "ar": "ليس معروفًا كيف يؤثر التريميلا في العلاج الإشعاعي. لا تجمع بينهما إلا بموافقة طبيب الأورام.",
+          "fr": "On ne sait pas comment la tremella agit sur la radiothérapie. À associer seulement avec l'accord de l'oncologue.",
+          "de": "Wie sich Tremella auf die Strahlentherapie auswirkt, ist nicht bekannt. Nur mit Zustimmung der onkologischen Praxis kombinieren.",
+          "pt": "Não se sabe como a Tremella afeta a radioterapia. Combine só com aprovação do oncologista.",
+          "it": "Non si sa come la Tremella influisca sulla radioterapia. Combinare solo con l'approvazione dell'oncologo."
+        },
+        "evidence": "limited"
+      }
+    ],
     "potential_synergy": [
       {
         "name": {
@@ -2093,36 +2104,6 @@
           "es": "A menudo incluido en stacks de apoyo para la piel porque la vitamina C apoya la biología del colágeno."
         },
         "evidence": "theoretical"
-      },
-      {
-        "name": {
-          "he": "סטטינים ותרופות להורדת כולסטרול (Statins)",
-          "en": "Statins (Cholesterol-lowering medications)",
-          "es": "Estatinas (medicamentos para bajar el colesterol)",
-          "ru": "Статины (препараты для снижения холестерина)"
-        },
-        "why": {
-          "he": "שילוב בטוח; טרמלה מסייעת להורדת כולסטרול על ידי עיכוב ספיגתו במעי, ללא השפעה שלילית על אנזימי הכבד.",
-          "en": "Safe combination; Tremella supports cholesterol reduction by inhibiting its absorption in the gut without adversely affecting liver enzymes.",
-          "es": "Combinación segura; la Tremella apoya la reducción del colesterol al inhibir su absorción en el intestino sin afectar negativamente las enzimas hepáticas.",
-          "ru": "Безопасное сочетание; тремелла способствует снижению холестерина путем ингибирования его всасывания в кишечнике, не оказывая неблагоприятного воздействия на ферменты печени."
-        },
-        "evidence": "clinical"
-      },
-      {
-        "name": {
-          "he": "טיפול בסרטן / טיפולי הקרנות",
-          "en": "Radiation Therapy / Radiotherapy",
-          "es": "Radioterapia / Terapia de radiación",
-          "ru": "Лучевая терапия / Радиотерапия"
-        },
-        "why": {
-          "he": "מסייעת בהגנה על מח העצם מנזקי קרינה מייננת ומשקמת ייצור כדוריות דם, ללא פגיעה או הפרעה ליעילות הטיפול הקרינתי.",
-          "en": "Helps protect the bone marrow from ionizing radiation damage and restores blood cell production, without compromising or interfering with the efficacy of radiotherapy.",
-          "es": "Ayuda a proteger la médula ósea del daño por radiación ionizante y restaura la producción de células sanguíneas, sin comprometer ni interferir con la eficacia de la radioterapia.",
-          "ru": "Помогает защитить костный мозг от повреждения ионизирующим излучением и восстанавливает выработку клеток крови, не снижая эффективность и не мешая проведению лучевой терапии."
-        },
-        "evidence": "clinical"
       }
     ],
     "insufficient": [

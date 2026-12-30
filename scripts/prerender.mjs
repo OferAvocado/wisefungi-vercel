@@ -9,7 +9,9 @@ import { FEATURES, SUMMARY } from '../src/seo/about-site.js';
 import { CONDITIONS } from '../content/finder.mjs';
 import { GUIDE_CONTENT, KNOWN_FOR, LABELS, MEDS, WHEN } from '../content/guides.mjs';
 import { correctAbout, correctBenefits, correctConditions, correctDosage, correctName, correctSubtitle, correctUi } from '../api/_lib/corrections.js';
+import { withFallbackDetails } from '../api/_lib/fallback_content.js';
 import { translateFungi, translateInteractions } from '../api/_lib/i18n/index.js';
+import { applyPages } from '../api/_lib/pages/index.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -40,7 +42,7 @@ async function loadContent() {
   try {
     const content = { fungi: {}, ui: {} };
     for (const lang of DB_LANGS) {
-      content.fungi[lang] = await getJson(`${SOURCE}/api/fungi?lang=${lang}`);
+      content.fungi[lang] = await getJson(`${SOURCE}/api/fungi?lang=${lang}&source=db`);
       content.ui[lang] = await getJson(`${SOURCE}/api/ui?lang=${lang}`);
       for (const id of MUSHROOM_IDS) {
         if (!content.fungi[lang][id]?.detailed_data?.about) throw new Error(`no ${lang} text for ${id}`);
@@ -90,6 +92,7 @@ for (const lang of DB_LANGS) {
     m.detailed_data.benefits = correctBenefits(m.id, m.detailed_data.benefits);
     m.detailed_data.dosage = correctDosage(m.detailed_data.dosage);
     m.detailed_data.conditions = correctConditions(lang, m.detailed_data.conditions);
+    m.detailed_data = withFallbackDetails(lang, m.id, m.detailed_data);
   }
 }
 
@@ -103,8 +106,10 @@ const interactions = Object.fromEntries(MUSHROOM_IDS.map((id) => {
 
 // The other languages are the English text, translated by the same code as the API.
 const original = { ...interactions };
+const database = { ...content.fungi };
+for (const lang of DB_LANGS) content.fungi[lang] = applyPages(lang, database[lang]);
 for (const lang of EXTRA_LANGS) {
-  content.fungi[lang] = translateFungi(lang, content.fungi.en);
+  content.fungi[lang] = applyPages(lang, translateFungi(lang, database.en), database.en, 'en');
   content.ui[lang] = {};
   for (const id of MUSHROOM_IDS) {
     interactions[id] = translateInteractions(lang, interactions[id]);
@@ -171,8 +176,9 @@ function infoBody(lang, id) {
   const d = m.detailed_data;
   const block = (label, items) => (items.length ? `<h2>${esc(label)}</h2>${ul([...new Set(items)].map(esc))}` : '');
   const para = (label, v) => (lines(v).length ? `<h2>${esc(label)}</h2>${lines(v).map((x) => `<p>${esc(x)}</p>`).join('')}` : '');
+  const conditionBlocks = (labels, data) => (list(data.conditions).length ? `${block(labels.conditions, list(data.conditions))}<p>${esc(labels.conditions_note)}</p>` : '');
   return `<main>${langNav((l) => mushroomPath(l, id))}<p>${a(homePath(lang), ui(lang).home)}</p><article><h1>${esc(m.name)}</h1><p><i>${esc(m.scientific_name)}</i></p>${img(lang, id, 'detail', true)}
-${para(L.about, d.about)}${block(L.benefits, list(d.benefits))}${block(L.conditions, list(d.conditions))}${para(L.how_to_use, d.usage)}${para(L.dosage, d.dosage)}
+${para(L.about, d.about)}${block(L.benefits, list(d.benefits))}${conditionBlocks(L, d)}${para(L.how_to_use, d.usage)}${para(L.dosage, d.dosage)}
 ${block(L.contraindications, list(d.contraindications))}${block(L.doctor_consultation, list(d.doctor_consultation))}
 <p>${a(mushroomPath(lang, id, 'interactions'), ui(lang).intTitle(nameOf(lang, id)))}</p></article>${siteNav(lang)}<p>${esc(L.footer_disclaimer)}</p></main>`;
 }
@@ -354,7 +360,7 @@ const BOTS = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User',
 out('robots.txt', `${BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /admin\n\nSitemap: ${BASE_URL}/sitemap.xml\n`);
 out(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 const only = (o) => Object.fromEntries(DB_LANGS.map((l) => [l, o[l]]));
-out('content-snapshot.json', JSON.stringify({ fungi: only(content.fungi), ui: only(content.ui) }));
+out('content-snapshot.json', JSON.stringify({ fungi: only(database), ui: only(content.ui) }));
 
 const mdLinks = (lang) => [
   ...MUSHROOM_IDS.map((id) => `- [${nameOf(lang, id)}](${BASE_URL}${mushroomPath(lang, id)}): ${KNOWN_FOR[lang][id]}`),
@@ -390,7 +396,7 @@ function mushroomMd(lang, id) {
   const block = (h, items) => (items.length ? `### ${h}\n${[...new Set(items)].map((i) => `- ${i}`).join('\n')}` : '');
   return [
     `## ${m.name} (${m.scientific_name})\n${BASE_URL}${mushroomPath(lang, id)}`, lines(d.about).join(' '),
-    block(L.benefits, list(d.benefits)), block(L.how_to_use, lines(d.usage)), block(L.dosage, lines(d.dosage)),
+    block(L.benefits, list(d.benefits)), block(L.conditions, list(d.conditions)), block(L.how_to_use, lines(d.usage)), block(L.dosage, lines(d.dosage)),
     block(L.contraindications, list(d.contraindications)), block(L.doctor_consultation, list(d.doctor_consultation)),
     ...CATS.slice(0, 2).map((c) => block(LABELS[lang][c], (interactions[id][c] || []).map((x) => `${text(x.name, lang)}: ${text(x.why, lang)}`)))
   ].filter(Boolean).join('\n\n');

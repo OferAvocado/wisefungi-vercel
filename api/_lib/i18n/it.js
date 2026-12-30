@@ -333,6 +333,7 @@ export default {
  "Cyclosporine": "Ciclosporina",
  "Cordyceps helps reduce the kidney toxicity (nephrotoxicity) caused by cyclosporine without compromising its therapeutic immunosuppressive activity.": "Il Cordyceps aiuta a ridurre la tossicità della ciclosporina per i reni senza indebolirne l'effetto immunosoppressivo.",
  "Minerals (Calcium, Magnesium, Iron, Zinc, etc.)": "Minerali (calcio, magnesio, ferro, zinco ecc.)",
+ "Benzodiazepines / Antipsychotics / ADHD stimulants / Sedating antihistamines": "Benzodiazepine / Antipsicotici / Stimolanti per l'ADHD / Antistaminici sedativi",
  "SSRIs / SNRIs / TCAs / MAOIs / Benzodiazepines / Antipsychotics / ADHD stimulants / Sedating antihistamines": "SSRI / SNRI / Antidepressivi triciclici / IMAO / Benzodiazepine / Antipsicotici / Stimolanti per l'ADHD / Antistaminici sedativi",
  "Antihypertensives / Thyroid medications / Chemotherapy": "Antipertensivi / Farmaci per la tiroide / Chemioterapia",
  "Omega-3, NAC, Probiotics, Bacopa, L-theanine, Curcumin, Valerian, Melatonin, Ashwagandha, Ginkgo biloba, Berberine, Quercetin": "Omega-3, NAC, Probiotici, Bacopa, L-teanina, Curcumina, Valeriana, Melatonina, Ashwagandha, Ginkgo biloba, Berberina, Quercetina",

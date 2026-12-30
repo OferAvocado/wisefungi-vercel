@@ -3,6 +3,7 @@ import { isAdminToken } from './_lib/auth.js';
 import { correctName, correctSubtitle, correctConditions, correctAbout, correctBenefits, correctDosage } from './_lib/corrections.js';
 import { withFallbackDetails } from './_lib/fallback_content.js';
 import { isOverlay, translateFungi } from './_lib/i18n/index.js';
+import { applyPages } from './_lib/pages/index.js';
 
 export default async function handler(req, res) {
   // Use manual URL parsing for maximum compatibility across environments
@@ -280,7 +281,10 @@ export default async function handler(req, res) {
       };
     });
 
-    res.status(200).json(isOverlay(requestedLang) ? translateFungi(requestedLang, mushroomsObj) : mushroomsObj);
+    const shown = isOverlay(requestedLang) ? translateFungi(requestedLang, mushroomsObj) : mushroomsObj;
+    // The build reads the database text and adds the approved page text itself.
+    if (req.query.source === 'db') return res.status(200).json(shown);
+    res.status(200).json(applyPages(requestedLang, shown, mushroomsObj, lang));
   } catch (error) {
     console.error('API Error:', error);
     res.status(500).json({ error: 'Internal Database Error', details: error.message });

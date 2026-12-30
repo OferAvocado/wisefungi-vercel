@@ -333,6 +333,7 @@ export default {
  "Cyclosporine": "سيكلوسبورين",
  "Cordyceps helps reduce the kidney toxicity (nephrotoxicity) caused by cyclosporine without compromising its therapeutic immunosuppressive activity.": "يساعد الكورديسيبس على تقليل ضرر السيكلوسبورين على الكلى من دون إضعاف مفعوله المثبط للمناعة.",
  "Minerals (Calcium, Magnesium, Iron, Zinc, etc.)": "المعادن (الكالسيوم والمغنيسيوم والحديد والزنك وغيرها)",
+ "Benzodiazepines / Antipsychotics / ADHD stimulants / Sedating antihistamines": "البنزوديازيبينات / مضادات الذهان / منشّطات ADHD / مضادات الهيستامين المهدئة",
  "SSRIs / SNRIs / TCAs / MAOIs / Benzodiazepines / Antipsychotics / ADHD stimulants / Sedating antihistamines": "SSRI / SNRI / مضادات الاكتئاب ثلاثية الحلقات / MAOI / البنزوديازيبينات / مضادات الذهان / منشّطات ADHD / مضادات الهيستامين المهدئة",
  "Antihypertensives / Thyroid medications / Chemotherapy": "أدوية خفض الضغط / أدوية الغدة الدرقية / العلاج الكيميائي",
  "Omega-3, NAC, Probiotics, Bacopa, L-theanine, Curcumin, Valerian, Melatonin, Ashwagandha, Ginkgo biloba, Berberine, Quercetin": "أوميغا 3، NAC، البروبيوتيك، الباكوبا، إل-ثيانين، الكركمين، الناردين، الميلاتونين، الأشواغاندا، الجنكة بيلوبا، البربرين، الكيرسيتين",

@@ -5,10 +5,10 @@ import { EXTRA_GUIDES } from './i18n/index.mjs';
 import { FINDER } from './finder.mjs';
 
 export const KNOWN_FOR = {
-  he: { reishi: 'שינה, רוגע ואיזון', lions_mane: 'זיכרון, ריכוז ומערכת העצבים', cordyceps: 'אנרגיה, סיבולת ונשימה', chaga: 'נוגדי חמצון ותמיכה בעור', turkey_tail: 'מערכת החיסון והמעיים', tremella: 'לחות העור והמפרקים' },
-  en: { reishi: 'Sleep, calm and balance', lions_mane: 'Memory, focus and nerves', cordyceps: 'Energy, endurance and breathing', chaga: 'Antioxidants and skin support', turkey_tail: 'Immune system and gut', tremella: 'Skin hydration and joints' },
-  es: { reishi: 'Sueño, calma y equilibrio', lions_mane: 'Memoria, concentración y nervios', cordyceps: 'Energía, resistencia y respiración', chaga: 'Antioxidantes y cuidado de la piel', turkey_tail: 'Sistema inmunitario e intestino', tremella: 'Hidratación de la piel y articulaciones' },
-  ru: { reishi: 'Сон, спокойствие, баланс', lions_mane: 'Память, концентрация, нервная система', cordyceps: 'Энергия, выносливость, дыхание', chaga: 'Антиоксиданты и поддержка кожи', turkey_tail: 'Иммунитет и кишечник', tremella: 'Увлажнение кожи и суставы' }
+  he: { reishi: 'שינה, רוגע ואיזון', lions_mane: 'זיכרון, ריכוז ומערכת העצבים', cordyceps: 'אנרגיה, סיבולת ונשימה', chaga: 'נוגדי חמצון ותה מסורתי', turkey_tail: 'מערכת החיסון והמעיים', tremella: 'לחות העור והמפרקים' },
+  en: { reishi: 'Sleep, calm and balance', lions_mane: 'Memory, focus and nerves', cordyceps: 'Energy, endurance and breathing', chaga: 'Antioxidants and traditional tea', turkey_tail: 'Immune system and gut', tremella: 'Skin hydration and joints' },
+  es: { reishi: 'Sueño, calma y equilibrio', lions_mane: 'Memoria, concentración y nervios', cordyceps: 'Energía, resistencia y respiración', chaga: 'Antioxidantes e infusión tradicional', turkey_tail: 'Sistema inmunitario e intestino', tremella: 'Hidratación de la piel y articulaciones' },
+  ru: { reishi: 'Сон, спокойствие, баланс', lions_mane: 'Память, концентрация, нервная система', cordyceps: 'Энергия, выносливость, дыхание', chaga: 'Антиоксиданты и традиционный чай', turkey_tail: 'Иммунитет и кишечник', tremella: 'Увлажнение кожи и суставы' }
 };
 const M = { he: 'בבוקר, על קיבה ריקה', en: 'Morning, on an empty stomach', es: 'Por la mañana, en ayunas', ru: 'Утром, натощак' };
 const EV = { he: 'בערב, כשעה לפני השינה', en: 'Evening, about an hour before bed', es: 'Por la noche, una hora antes de dormir', ru: 'Вечером, примерно за час до сна' };
