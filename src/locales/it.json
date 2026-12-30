@@ -3,6 +3,10 @@
   "subtitle": "Scopri la forza dei funghi medicinali: informazioni chiare, uso corretto e consigli di sicurezza.",
   "hero_title": "I funghi medicinali spiegati in modo semplice",
   "labels": {
+    "share": "Condividi",
+    "change_language": "Cambia lingua",
+    "close": "Chiudi",
+    "rating_of": "Valutazione {{n}} su 5",
     "scientific_name": "Nome scientifico",
     "about": "Il fungo in breve",
     "benefits": "Benefici principali",
@@ -79,7 +83,7 @@
     "statement_intro": "Per Wise Fungi è molto importante che il sito sia accessibile a tutti, in particolare alle persone con disabilità. Vogliamo offrire a ogni visitatore una navigazione equa, comoda e rispettosa.",
     "statement_standard": "Gli adattamenti di questo sito seguono le norme israeliane sulla parità di diritti per le persone con disabilità (2013) e lo standard israeliano 5568, livello AA, basato sulle WCAG 2.0.",
     "statement_done": "Cosa è stato fatto:",
-    "statement_list": "un menu accessibilità utilizzabile anche da tastiera e con screen reader, con testo fino al 200%, contrasto elevato, scala di grigi, link evidenziati, carattere leggibile (Arial), spaziatura del testo, blocco delle animazioni e cursore normale.",
+    "statement_list": "navigazione da tastiera in tutto il sito, un menu accessibilità utilizzabile anche da tastiera e con screen reader, con testo fino al 200%, contrasto elevato, scala di grigi, link evidenziati, carattere leggibile (Arial), spaziatura del testo, blocco delle animazioni e cursore normale.",
     "statement_contact": "Se trovi una difficoltà o hai un suggerimento, scrivici attraverso i contatti del sito e la correggeremo al più presto.",
     "statement_close": "Chiudi la dichiarazione"
   }

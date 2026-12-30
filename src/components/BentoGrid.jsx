@@ -158,14 +158,14 @@ const BentoGrid = React.memo(function BentoGrid({ mushrooms, onSelect, isGlobalE
                 </div>
               ) : (
                 <>
-                  <h3 className="card-title">
+                  <h2 className="card-title">
                     <a
                       href={mushroomPath(lang, m.id)}
                       onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) e.preventDefault(); else e.stopPropagation(); }}
                       style={{ color: 'inherit', textDecoration: 'none' }}
                       dangerouslySetInnerHTML={{ __html: m.name || '' }}
                     />
-                  </h3>
+                  </h2>
                   <div className="card-subtitle" dangerouslySetInnerHTML={{ __html: m.subtitle ? m.subtitle.replace(/^(.*?)(<br\s*\/?>)(.*)$/si, '<b style="font-weight: 800; color: var(--mush-text, inherit);">$1</b><div class="fade-line"></div><span style="font-size: 0.95em; font-weight: 700; opacity: 1;">$3</span>') : '' }} />
                 </>
               )}

@@ -12,8 +12,9 @@ export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestion
   const firstMatch = suggestions.find(s => s.toLowerCase().startsWith(searchQuery.toLowerCase()));
   const ghostText = firstMatch && searchQuery.length > 0 ? firstMatch.slice(searchQuery.length) : '';
 
+  // Tab accepts the completion once; after that it moves on, so the keyboard is never stuck here.
   const handleKeyDown = (e) => {
-    if (e.key === 'Tab' && firstMatch) {
+    if (e.key === 'Tab' && !e.shiftKey && ghostText) {
       e.preventDefault();
       setSearchQuery(firstMatch);
     }
@@ -88,13 +89,14 @@ export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestion
                 type="text" 
                 className="search-input"
                 placeholder={uiContent?.search_placeholder || t('labels.search_placeholder')}
+                aria-label={uiContent?.search_placeholder || t('labels.search_placeholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
               />
             )}
             {!isGlobalEditing && ghostText && (
-              <span className="ghost-text">
+              <span className="ghost-text" aria-hidden="true">
                 <span className="query-part">{searchQuery}</span>
                 <span className="complete-part">{ghostText}</span>
               </span>

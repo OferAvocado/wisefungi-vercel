@@ -3,6 +3,10 @@
   "subtitle": "Entdecke, was Heilpilze können: verständliches Wissen, richtige Anwendung und Hinweise zur Sicherheit.",
   "hero_title": "Heilpilze verständlich erklärt",
   "labels": {
+    "share": "Teilen",
+    "change_language": "Sprache ändern",
+    "close": "Schließen",
+    "rating_of": "Bewertung {{n}} von 5",
     "scientific_name": "Wissenschaftlicher Name",
     "about": "Über den Pilz",
     "benefits": "Wichtigste Vorteile",
@@ -79,7 +83,7 @@
     "statement_intro": "Wise Fungi legt großen Wert darauf, dass alle die Seite nutzen können, besonders Menschen mit Behinderungen. Wir möchten allen Besuchern ein gleichberechtigtes, angenehmes und respektvolles Surfen ermöglichen.",
     "statement_standard": "Die Anpassungen auf dieser Seite folgen den israelischen Vorschriften zur Gleichberechtigung von Menschen mit Behinderungen (2013) und der israelischen Norm 5568, Stufe AA, die auf den WCAG 2.0 beruht.",
     "statement_done": "Was umgesetzt wurde:",
-    "statement_list": "ein Menü zur Barrierefreiheit, das auch mit Tastatur und Screenreader funktioniert, mit Text bis 200 %, hohem Kontrast, Graustufen, hervorgehobenen Links, gut lesbarer Schrift (Arial), Textabstand, angehaltenen Animationen und normalem Mauszeiger.",
+    "statement_list": "Tastaturbedienung auf der ganzen Seite, ein Menü zur Barrierefreiheit, das auch mit Tastatur und Screenreader funktioniert, mit Text bis 200 %, hohem Kontrast, Graustufen, hervorgehobenen Links, gut lesbarer Schrift (Arial), Textabstand, angehaltenen Animationen und normalem Mauszeiger.",
     "statement_contact": "Wenn du auf ein Problem stößt oder einen Verbesserungsvorschlag hast, melde dich über die Kontaktwege der Seite. Wir kümmern uns so schnell wie möglich darum.",
     "statement_close": "Erklärung schließen"
   }

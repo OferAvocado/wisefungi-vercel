@@ -192,3 +192,9 @@ body.acc-readable-font *::after,
   background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.9) 50%, transparent 100%);
   margin: 0.6rem auto;
 }
+
+/* The default gray is too faint on the dark fields. */
+::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+  opacity: 1;
+}

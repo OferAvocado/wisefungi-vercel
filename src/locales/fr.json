@@ -3,6 +3,10 @@
   "subtitle": "Découvrez le pouvoir des champignons médicinaux : des repères clairs, un usage adapté et des conseils de sécurité.",
   "hero_title": "Champignons médicinaux : l'essentiel, en clair",
   "labels": {
+    "share": "Partager",
+    "change_language": "Changer de langue",
+    "close": "Fermer",
+    "rating_of": "Note {{n}} sur 5",
     "scientific_name": "Nom scientifique",
     "about": "À propos du champignon",
     "benefits": "Principaux bienfaits",
@@ -79,7 +83,7 @@
     "statement_intro": "Wise Fungi accorde une grande importance à l'accessibilité de ses services pour tous, en particulier pour les personnes handicapées. Nous voulons offrir à chaque visiteur une navigation égale, confortable et respectueuse.",
     "statement_standard": "Les adaptations de ce site ont été réalisées selon la réglementation israélienne sur l'égalité des droits des personnes handicapées (2013) et la norme israélienne 5568, niveau AA, fondée sur les WCAG 2.0.",
     "statement_done": "Ce qui a été fait :",
-    "statement_list": "un menu d'accessibilité utilisable aussi au clavier et avec un lecteur d'écran : texte jusqu'à 200 %, contraste élevé, niveaux de gris, liens mis en évidence, police lisible (Arial), espacement du texte, arrêt des animations et curseur standard.",
+    "statement_list": "navigation au clavier sur tout le site, un menu d'accessibilité utilisable aussi au clavier et avec un lecteur d'écran : texte jusqu'à 200 %, contraste élevé, niveaux de gris, liens mis en évidence, police lisible (Arial), espacement du texte, arrêt des animations et curseur standard.",
     "statement_contact": "Si vous rencontrez une difficulté ou si vous avez une suggestion, écrivez-nous via les moyens de contact du site et nous corrigerons au plus vite.",
     "statement_close": "Fermer la déclaration"
   }

@@ -2,8 +2,9 @@ import { useTranslation } from 'react-i18next';
 import { Globe, Search, ChevronDown, Share2, Link as LinkIcon, QrCode, X } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import ClearSearchButton from './ClearSearchButton';
+import { closeOnEscape } from '../keyboard';
 import { scrollBehavior } from '../motion';
-import { LANGS, LANG_LABELS, isRtl, rememberLang } from '../seo/site';
+import { LANGS, LANG_LABELS, homePath, isRtl, rememberLang } from '../seo/site';
 
 export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoClick, selectedMushroom }) {
   const { t, i18n } = useTranslation();
@@ -51,14 +52,15 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
   return (
     <>
     <header 
+      inert={Boolean(selectedMushroom)} // the mushroom page covers it and has its own language button
       className={`header glass-panel ${isSticky ? 'sticky-header' : ''}`}
       style={selectedMushroom ? { position: 'fixed', top: 0, left: 0, right: 0, zIndex: 2000, background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.1)' } : {}}
     >
       <div className="header-content" style={selectedMushroom ? { flexDirection: isRtl(currentLang) ? 'row' : 'row-reverse' } : {}}>
         <div className="header-left">
-          <div className="logo title-glow" style={{ cursor: 'pointer' }} onClick={() => { onLogoClick?.(); window.scrollTo({ top: 0, behavior: scrollBehavior() }); }}>
+          <a href={homePath(currentLang)} className="logo title-glow" style={{ cursor: 'pointer', textDecoration: 'none' }} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); onLogoClick?.(); window.scrollTo({ top: 0, behavior: scrollBehavior() }); }}>
             {t('title')}
-          </div>
+          </a>
         </div>
 
         {!selectedMushroom && (
@@ -70,6 +72,7 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
                 type="text" 
                 className="header-search-input"
                 placeholder={currentLang === 'he' ? 'חיפוש מידע' : t('labels.search_short')}
+                aria-label={currentLang === 'he' ? 'חיפוש מידע' : t('labels.search_short')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -87,7 +90,8 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
               <button 
                 onClick={() => { setShowShareModal(true); setIsLangOpen(false); }} 
                 className="lang-btn" 
-                aria-label="Share"
+                aria-label={t('labels.share')}
+                aria-haspopup="dialog"
                 style={{ width: '42px', height: '42px', padding: '0', justifyContent: 'center' }}
               >
                 <Share2 size={18} />
@@ -95,11 +99,11 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
             </div>
           )}
 
-          <div className="lang-selector" ref={langSelectorRef}>
+          <div className="lang-selector" ref={langSelectorRef} onKeyDown={(e) => closeOnEscape(e, isLangOpen, () => setIsLangOpen(false))}>
             <button 
               onClick={() => setIsLangOpen(prev => !prev)}
               className="lang-btn" 
-              aria-label="Change Language"
+              aria-label={`${t('labels.change_language')} ${currentLang.toUpperCase()}`}
               aria-expanded={isLangOpen}
               style={{ height: '42px' }}
             >
@@ -114,6 +118,7 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
                   <button 
                     key={code}
                     lang={code}
+                    aria-current={currentLang === code ? 'true' : undefined}
                     className={`lang-option lang-option-${code} ${currentLang === code ? 'active' : ''}`}
                     onClick={() => changeLanguage(code)}
                   >
@@ -128,11 +133,13 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
 
     </header>
 
+      {/* A native dialog keeps the keyboard inside, closes on Escape and returns the focus. */}
       {showShareModal && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(4, 10, 6, 0.7)', backdropFilter: 'blur(15px)', WebkitBackdropFilter: 'blur(15px)', zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => setShowShareModal(false)}>
+        <dialog ref={(el) => { if (el && !el.open) el.showModal(); }} aria-label={t('labels.share')} onClose={() => setShowShareModal(false)} style={{ width: '100vw', height: '100vh', maxWidth: 'none', maxHeight: 'none', border: 'none', color: 'inherit', position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(4, 10, 6, 0.7)', backdropFilter: 'blur(15px)', WebkitBackdropFilter: 'blur(15px)', zIndex: 99999, display: 'flex', alignItems: 'center', justifyContent: 'center' }} onClick={(e) => e.currentTarget.close()}>
           <div style={{ background: '#0a140c', padding: '2.5rem', borderRadius: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem', position: 'relative', minWidth: '320px', maxWidth: '90vw', border: '1px solid rgba(34, 197, 94, 0.3)', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(34, 197, 94, 0.15)' }} onClick={e => e.stopPropagation()}>
             <button 
-              onClick={() => setShowShareModal(false)} 
+              onClick={(e) => e.currentTarget.closest('dialog').close()} 
+              aria-label={t('labels.close')}
               style={{ 
                 position: 'absolute', 
                 top: '15px', 
@@ -225,7 +232,7 @@ export default function Header({ isSticky, searchQuery, setSearchQuery, onLogoCl
               <LinkIcon size={18} /> {t('labels.copy_link') || 'Copy Link'}
             </button>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

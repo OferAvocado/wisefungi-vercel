@@ -12,9 +12,11 @@ import searchDataJson from './assets/searchData.json';
 import originalInteractions from './assets/original_interactions.json';
 import termsData from './locales/terms.json';
 import { useAnalytics } from './hooks/useAnalytics';
+import { closeOnEscape } from './keyboard';
 import { visitedBefore } from './cookieNotice';
 import AccessibilityMenu from './components/AccessibilityMenu';
 import SEO from './components/SEO';
+import StarRating from './components/StarRating';
 import SiteLinks from './components/SiteLinks';
 import { DB_LANGS, EXTRA_LANGS, LANGS, LANG_LABELS, NAMES, homeMeta, homePath, isRtl, mushroomMeta, mushroomPath, rememberLang } from './seo/site';
 import './App.css';
@@ -1602,15 +1604,18 @@ function App() {
                   <div className="review-form-panel glass-panel" ref={reviewFormRef}>
                     <button
                       className="review-form-close"
+                      aria-label={t('labels.close')}
                       onClick={() => setIsReviewFormOpen(false)}
                       style={rtl ? { left: '1.2rem', right: 'auto' } : { right: '1.2rem', left: 'auto' }}
                     >&times;</button>
-                    <h3 className="review-form-title">{t('labels.review_form_title')}</h3>
+                    <h2 className="review-form-title">{t('labels.review_form_title')}</h2>
                     
                     <form onSubmit={handleSubmitReview} className="review-form">
                       <div className="review-form-field">
-                        <label className="review-form-label">{t('labels.review_name_label')}</label>
+                        <label className="review-form-label" htmlFor="review-name">{t('labels.review_name_label')}</label>
                         <input 
+                          id="review-name"
+                          autoComplete="nickname"
                           type="text" 
                           className="review-form-input" 
                           placeholder={t('labels.review_name_placeholder')} 
@@ -1620,24 +1625,14 @@ function App() {
                       </div>
                       
                       <div className="review-form-field">
-                        <label className="review-form-label">{t('labels.review_rating_label')}</label>
-                        <div className="stars-rating" style={{ display: 'flex', justifyContent: 'flex-start', gap: '0.2rem' }}>
-                          {[1, 2, 3, 4, 5].map((s) => (
-                            <span 
-                              key={s} 
-                              className={`star-icon-clickable ${newReviewRating >= s ? 'active' : ''}`}
-                              onClick={() => setNewReviewRating(s)}
-                              style={{ display: 'inline-flex', alignItems: 'center' }}
-                            >
-                              <MushroomIcon size={33} active={newReviewRating >= s} />
-                            </span>
-                          ))}
-                        </div>
+                        <span className="review-form-label">{t('labels.review_rating_label')}</span>
+                        <StarRating value={newReviewRating} onChange={setNewReviewRating} label={t('labels.review_rating_label')} renderIcon={(active) => <MushroomIcon size={33} active={active} aria-hidden="true" />} />
                       </div>
                       
                       <div className="review-form-field">
-                        <label className="review-form-label">{t('labels.review_comment_label')}</label>
+                        <label className="review-form-label" htmlFor="review-comment">{t('labels.review_comment_label')}</label>
                         <textarea 
+                          id="review-comment"
                           className="review-form-textarea" 
                           placeholder={t('labels.review_comment_placeholder')} 
                           value={newReviewComment}
@@ -1647,7 +1642,7 @@ function App() {
                       </div>
 
                       {reviewSubmitError && (
-                        <div className="review-submit-error">
+                        <div className="review-submit-error" role="alert">
                           {reviewSubmitError}
                         </div>
                       )}
@@ -1731,18 +1726,7 @@ function App() {
                               
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.2rem' }}>
                                 <label className="review-form-label" style={{ fontSize: '0.85rem' }}>דירוג:</label>
-                                <div className="stars-rating" style={{ display: 'flex', justifyContent: 'flex-start', gap: '0.2rem' }}>
-                                  {[1, 2, 3, 4, 5].map((s) => (
-                                    <span 
-                                      key={s} 
-                                      className={`star-icon-clickable ${editVal.rating >= s ? 'active' : ''}`}
-                                      onClick={() => updateField('rating', s)}
-                                      style={{ display: 'inline-flex', alignItems: 'center' }}
-                                    >
-                                      <MushroomIcon size={33} active={editVal.rating >= s} />
-                                    </span>
-                                  ))}
-                                </div>
+                                <StarRating value={editVal.rating} onChange={(n) => updateField('rating', n)} label={t('labels.review_rating_label')} renderIcon={(active) => <MushroomIcon size={33} active={active} aria-hidden="true" />} />
                               </div>
                               
                               <label className="review-form-label" style={{ fontSize: '0.85rem', marginTop: '0.2rem' }}>עריכת תוכן:</label>
@@ -1765,12 +1749,12 @@ function App() {
                           ) : (
                             <>
                               <div className="review-card-header" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                                <h4 className="review-author" style={{ margin: 0 }}>
+                                <h3 className="review-author" style={{ margin: 0 }}>
                                   {isReviewsTranslated && reviewTranslations[currentLang]?.[r.id]?.name
                                     ? reviewTranslations[currentLang][r.id].name
                                     : r.name}
-                                </h4>
-                                <div className="review-stars" style={{ display: 'flex', justifyContent: 'flex-start', paddingBottom: '0.5rem', marginBottom: '0.5rem', position: 'relative' }}>
+                                </h3>
+                                <div role="img" aria-label={t('labels.rating_of', { n: r.rating })} className="review-stars" style={{ display: 'flex', justifyContent: 'flex-start', paddingBottom: '0.5rem', marginBottom: '0.5rem', position: 'relative' }}>
                                   {Array.from({ length: 5 }).map((_, idx) => (
                                     <span 
                                       key={idx} 
@@ -1853,11 +1837,11 @@ function App() {
               {rtl ? <ChevronRight size={20} /> : <ArrowLeft size={20} />}
             </button>
 
-            <div className="modal-lang-selector" ref={modalLangSelectorRef}>
+            <div className="modal-lang-selector" ref={modalLangSelectorRef} onKeyDown={(e) => closeOnEscape(e, isModalLangOpen, () => setIsModalLangOpen(false))}>
               <button 
                 className="lang-btn floating-lang-btn" 
                 onClick={() => setIsModalLangOpen(prev => !prev)}
-                aria-label="Change Language"
+                aria-label={`${t('labels.change_language')} ${currentLang.toUpperCase()}`}
                 aria-expanded={isModalLangOpen}
               >
                 <Globe size={18} />
@@ -1870,6 +1854,7 @@ function App() {
                     <button 
                       key={code}
                       lang={code}
+                      aria-current={currentLang === code ? 'true' : undefined}
                       className={`lang-option lang-option-${code} ${currentLang === code ? 'active' : ''}`}
                       onClick={() => {
                         rememberLang(code);
@@ -1987,6 +1972,7 @@ function App() {
               <div className="modal-tabs" ref={tabsRef} data-editable="modal-tabs">
                 <button 
                   className={`tab-btn ${activeTab === 'info' ? 'active' : ''}`}
+                  aria-current={activeTab === 'info' ? 'page' : undefined}
                   onClick={() => handleTabChange('info')}
                   data-editable="tab-btn-info"
                 >
@@ -1994,6 +1980,7 @@ function App() {
                 </button>
                 <button 
                   className={`tab-btn ${activeTab === 'interactions' ? 'active' : ''}`}
+                  aria-current={activeTab === 'interactions' ? 'page' : undefined}
                   onClick={() => handleTabChange('interactions')}
                   data-editable="tab-btn-interactions"
                 >
@@ -2017,7 +2004,7 @@ function App() {
                   
                   {/* About Section */}
                   <div className="detail-section" data-editable="detail-section-about">
-                    <span className="detail-label" data-editable="detail-label-about">{t('labels.about')}</span>
+                    <h2 className="detail-label" data-editable="detail-label-about">{t('labels.about')}</h2>
                     {isEditing ? (
                       <RichTextEditor 
                         value={editData?.about || ''} 
@@ -2030,7 +2017,7 @@ function App() {
 
                   {/* Benefits Section */}
                   <div className="detail-section" data-editable="detail-section-benefits">
-                    <span className="detail-label" data-editable="detail-label-benefits">{t('labels.benefits')}</span>
+                    <h2 className="detail-label" data-editable="detail-label-benefits">{t('labels.benefits')}</h2>
                     {isEditing ? (
                       <div style={{ display: 'grid', gap: '0.8rem' }}>
                         {safeArray(editData?.benefits).map((b, i) => (
@@ -2070,7 +2057,7 @@ function App() {
 
                   {/* Conditions Section */}
                   <div className="detail-section">
-                    <span className="detail-label">{t('labels.conditions')}</span>
+                    <h2 className="detail-label">{t('labels.conditions')}</h2>
                     {isEditing ? (
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                         {safeArray(editData?.conditions).map((c, i) => (
@@ -2110,7 +2097,7 @@ function App() {
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
                     {/* Usage & Dosage */}
                     <div className="detail-section">
-                      <span className="detail-label">{t('labels.how_to_use')}</span>
+                      <h2 className="detail-label">{t('labels.how_to_use')}</h2>
                       {isEditing ? (
                         <RichTextEditor 
                            value={editData?.usage || ''} 
@@ -2120,7 +2107,7 @@ function App() {
                         <div style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', marginBottom: '1.5rem', whiteSpace: 'pre-wrap' }} dangerouslySetInnerHTML={{ __html: editData?.usage || mData.usage }}></div>
                       )}
                       
-                      <span className="detail-label">{t('labels.dosage')}</span>
+                      <h2 className="detail-label">{t('labels.dosage')}</h2>
                       {isEditing ? (
                         <RichTextEditor 
                            value={editData?.dosage || ''} 
@@ -2132,7 +2119,7 @@ function App() {
                     </div>
 
                     <div className="detail-section">
-                      <span className="detail-label" style={{ color: '#ffdd00' }}>{t('labels.doctor_consultation')}</span>
+                      <h2 className="detail-label" style={{ color: '#ffdd00' }}>{t('labels.doctor_consultation')}</h2>
                       {isEditing ? (
                         <div style={{ display: 'grid', gap: '0.8rem' }}>
                           {safeArray(editData?.doctor_consultation).map((item, i) => (
@@ -2170,7 +2157,7 @@ function App() {
                   </div>
 
                   <div className="detail-section">
-                    <span className="detail-label" style={{ color: '#FF7676' }}>{t('labels.contraindications')}</span>
+                    <h2 className="detail-label" style={{ color: '#FF7676' }}>{t('labels.contraindications')}</h2>
                     {isEditing ? (
                       <div style={{ display: 'grid', gap: '0.8rem' }}>
                         {safeArray(editData?.contraindications).map((ci, i) => (
@@ -2264,6 +2251,7 @@ function App() {
                     <input 
                       type="text" 
                       placeholder={t('labels.interaction_search_placeholder')}
+                      aria-label={t('labels.interaction_search_placeholder')}
                       value={interactionQuery}
                       onChange={(e) => setInteractionQuery(e.target.value)}
                       className="interaction-search-input"
@@ -2284,6 +2272,7 @@ function App() {
                         if (inputEl) inputEl.focus();
                       }}
                       className="interaction-search-btn"
+                      aria-label={t('labels.search_short')}
                       style={{
                         background: 'rgba(255,255,255,0.15)',
                         border: 'none',
@@ -2747,7 +2736,8 @@ function App() {
 
                       return (
                         <div className="interaction-category" style={{ background: colors.bg, border: `2px solid ${colors.border}`, borderRadius: '16px', marginBottom: '1rem', overflow: 'hidden', textAlign: rtl ? 'right' : 'left' }} dir={rtl ? 'rtl' : 'ltr'}>
-                          <button 
+                          <h2 style={{ margin: 0 }}><button 
+                            aria-expanded={Boolean(isExpanded)}
                             onClick={() => setExpandedCats(prev => ({ [key]: !prev[key] }))}
                             style={{ display: 'flex', width: '100%', alignItems: 'center', justifyContent: 'space-between', padding: '1.2rem', background: 'transparent', border: 'none', cursor: 'pointer', color: 'inherit' }}
                           >
@@ -2756,7 +2746,7 @@ function App() {
                               {getLabels(key)}
                             </div>
                             <ChevronDown size={20} style={{ transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s', color: 'rgba(255,255,255,0.6)' }} />
-                          </button>
+                          </button></h2>
 
                           {isExpanded && (
                             <div style={{ padding: '0 1.2rem 1.2rem 1.2rem', display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
@@ -2848,7 +2838,7 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="footer shadow-xl" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'center' }}>
+      <footer inert={Boolean(selectedMushroom)} className="footer shadow-xl" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'center' }}>
         <SiteLinks lang={currentLang} showSummary={!selectedMushroom} />
         <p style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: '#ffffff', opacity: 0.6, maxWidth: '800px', textAlign: 'center', lineHeight: '1.5', fontWeight: 'bold' }}>
           {t('labels.footer_disclaimer') || 'Educational information only about medicinal mushrooms, and does not replace or claim to replace medical advice.'}
@@ -2875,7 +2865,7 @@ function App() {
 
       {/* Cookie Consent Banner */}
       {showCookieConsent && (
-        <div className="cookie-consent-banner animate-slide-up" dir={rtl ? 'rtl' : 'ltr'}>
+        <div role="region" aria-label={t('cookie_consent.title')} className="cookie-consent-banner animate-slide-up" dir={rtl ? 'rtl' : 'ltr'}>
           <div className="cookie-consent-content">
             <img src="/assets/cookie.webp" alt="Cookie" className="cookie-consent-img" />
             <div className="cookie-consent-text">

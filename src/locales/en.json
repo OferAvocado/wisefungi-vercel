@@ -25,11 +25,15 @@
     "statement_intro": "Wise Fungi places great importance on making its services accessible to everyone, and to people with disabilities in particular. We aim to offer every visitor an equal, comfortable and respectful experience.",
     "statement_standard": "The accessibility adjustments on this site follow the Israeli Equal Rights for Persons with Disabilities Regulations (service accessibility adjustments) of 2013 and Israeli Standard 5568 at level AA, which is based on WCAG 2.0.",
     "statement_done": "What was done:",
-    "statement_list": "an accessibility menu that also works with a keyboard and a screen reader, with text up to 200%, high contrast, grayscale, highlighted links, a readable font (Arial), text spacing, stopping animations and a standard cursor.",
+    "statement_list": "keyboard navigation across the site, an accessibility menu that also works with a keyboard and a screen reader, with text up to 200%, high contrast, grayscale, highlighted links, a readable font (Arial), text spacing, stopping animations and a standard cursor.",
     "statement_contact": "If you run into any difficulty or have a suggestion, contact us through the site's contact channels and we will fix it as soon as possible.",
     "statement_close": "Close statement"
   },
   "labels": {
+    "share": "Share",
+    "change_language": "Change language",
+    "close": "Close",
+    "rating_of": "Rating {{n}} out of 5",
     "loading_reviews": "Loading reviews...",
     "search_clear": "Clear search",
     "search_short": "Search",
