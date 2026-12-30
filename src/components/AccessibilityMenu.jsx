@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { Contrast, Droplet, Link2, MousePointer2, Pause, Type, UnfoldHorizontal } from 'lucide-react';
 import { isRtl } from '../seo/site';
 
+// Published in the accessibility statement, chosen by the site's owner.
+const CONTACT_EMAIL = 'etsy.support.mush@gmail.com';
+
 const TEXT_SIZES = [100, 125, 150, 175, 200];
 
 // key in the saved settings, class on <html> and <body>, label, icon.
@@ -86,6 +89,11 @@ export default function AccessibilityMenu() {
   const change = (name, value) => {
     setMessage('');
     setSettings((prev) => ({ ...prev, [name]: value }));
+  };
+  const openStatement = () => {
+    statementRef.current.showModal();
+    // Start reading at the top, not at the first link further down.
+    statementRef.current.querySelector('h2').focus();
   };
   const stepText = (step) => change('textSize', TEXT_SIZES[TEXT_SIZES.indexOf(textSize) + step] ?? textSize);
 
@@ -172,7 +180,7 @@ export default function AccessibilityMenu() {
             >
               {t('a11y.reset')}
             </button>
-            <button type="button" className="accessibility-statement-btn" aria-haspopup="dialog" onClick={() => statementRef.current?.showModal()}>
+            <button type="button" className="accessibility-statement-btn" aria-haspopup="dialog" onClick={openStatement}>
               {t('a11y.statement')}
             </button>
           </div>
@@ -191,12 +199,12 @@ export default function AccessibilityMenu() {
         }}
       >
         <div className="acc-statement-body">
-          <h2 id="acc-statement-title" className="acc-statement-title">{t('a11y.statement')}</h2>
+          <h2 id="acc-statement-title" tabIndex={-1} className="acc-statement-title">{t('a11y.statement')}</h2>
           <div className="acc-statement-content">
             <p>{t('a11y.statement_intro')}</p>
             <p>{t('a11y.statement_standard')}</p>
             <p><strong>{t('a11y.statement_done')}</strong> {t('a11y.statement_list')}</p>
-            <p>{t('a11y.statement_contact')}</p>
+            <p>{t('a11y.statement_contact')} <a href={`mailto:${CONTACT_EMAIL}`} dir="ltr">{CONTACT_EMAIL}</a></p>
           </div>
           <button type="button" className="acc-statement-close" onClick={() => statementRef.current?.close()}>{t('a11y.statement_close')}</button>
         </div>
