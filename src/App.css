@@ -346,6 +346,13 @@ to {
   transform:scale(1.05);
   margin:1.5rem auto 0}
 
+/* Phones keep the full width: there is little room for the text there. */
+@media (min-width: 601px) {
+  .hero-search-star {
+  width:90%!important}
+
+}
+
 @media (max-width: 768px) {
   .hero-search-star {
   transform:scale(1);
