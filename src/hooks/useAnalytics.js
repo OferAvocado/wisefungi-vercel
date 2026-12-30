@@ -76,8 +76,9 @@ export function useAnalytics() {
     // Send initial page view pulse
     sendTrack(0);
 
-    // Setup heartbeat interval to update duration every 10 seconds
+    // Setup heartbeat interval to update duration every 10 seconds, only while the page is on screen
     activeIntervalRef.current = setInterval(() => {
+      if (document.hidden) return;
       elapsedSeconds += 10;
       sendTrack(elapsedSeconds);
     }, 10000);

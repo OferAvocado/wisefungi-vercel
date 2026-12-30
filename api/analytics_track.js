@@ -8,7 +8,8 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { id, path, duration = 0 } = req.body || {};
+    const { id, path } = req.body || {};
+    const duration = Math.min(Math.max(Math.round(Number(req.body?.duration)) || 0, 0), 86400);
     if (!path || !id) {
       return res.status(400).end();
     }

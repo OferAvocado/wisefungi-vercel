@@ -1,127 +1,133 @@
 import { sql } from '@vercel/postgres';
 import { isAdminToken } from './_lib/auth.js';
 
-export default async function handler(req, res) {
-  // CORS Headers
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-  res.setHeader('Pragma', 'no-cache');
-  res.setHeader('Expires', '0');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+const LANGS = 'he|en|es|ru|ar|fr|de|pt|it';
+const DAY = 24 * 60 * 60 * 1000;
+const PRESET_DAYS = { today: 1, '24h': 1, '7d': 7, '30d': 30, '90d': 90 };
+const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || '') && !Number.isNaN(Date.parse(v));
+const addDays = (date, n) => new Date(Date.parse(date) + n * DAY).toISOString().slice(0, 10);
+const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
+function validTimeZone(tz) {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: tz });
+    return tz;
+  } catch {
+    return 'Asia/Jerusalem';
   }
+}
 
-  // Security check: Only allow admin
-  const token = req.headers.authorization || '';
+// One page has one key in every language: "/" is home, "/mushroom/reishi" a mushroom page.
+// Time on a page is capped at 30 minutes, so a tab left open does not distort the average.
+// $1 time zone, $2 first day, $3 day after the last one, $4 how many days to look back, $5 country, $6 page
+const EVENTS = `
+  WITH raw AS (
+    SELECT
+      visitor_hash,
+      LEAST(COALESCE(duration, 0), 1800) AS seconds,
+      COALESCE(NULLIF(UPPER(country), 'UNKNOWN'), '') AS country,
+      COALESCE(substring(path from '^/(${LANGS})(?:/|$)'), '') AS lang,
+      '/' || trim(both '/' from regexp_replace(
+        regexp_replace(split_part(path, '?', 1), '^/(${LANGS})(/|$)', '/'),
+        '^/mushrooms?/([^/]+).*$', '/mushroom/\\1')) AS page,
+      timestamp::timestamptz AT TIME ZONE $1 AS local_time
+    FROM analytics_events
+    WHERE timestamp >= (($2::date - $4::int)::timestamp AT TIME ZONE $1)
+      AND timestamp < LEAST(($3::date - $4::int)::timestamp AT TIME ZONE $1, now() - make_interval(days => $4::int))
+  ), e AS (
+    SELECT * FROM raw
+    WHERE ($5::text IS NULL OR country = $5) AND ($6::text IS NULL OR page = $6)
+  )`;
 
-  if (!isAdminToken(token)) {
+const TOTALS = `
+  COUNT(e.visitor_hash)::int AS views,
+  COUNT(DISTINCT e.visitor_hash)::int AS visitors,
+  COALESCE(ROUND(AVG(e.seconds)), 0)::int AS seconds`;
+
+// Every hour, day or week of the range is returned, also when nobody visited. Weeks start on Sunday.
+const SERIES = {
+  hour: { step: '1 hour', trunc: (t) => `date_trunc('hour', ${t})` },
+  day: { step: '1 day', trunc: (t) => `date_trunc('day', ${t})` },
+  week: { step: '7 days', trunc: (t) => `date_trunc('week', ${t} + interval '1 day') - interval '1 day'` }
+};
+const seriesQuery = ({ step, trunc }) => `${EVENTS},
+  buckets AS (
+    SELECT generate_series(
+      ${trunc('($2::date - $4::int)::timestamp')},
+      LEAST(($3::date - $4::int)::timestamp - interval '1 second', (now() - make_interval(days => $4::int)) AT TIME ZONE $1),
+      interval '${step}') AS t
+  )
+  SELECT to_char(t, 'YYYY-MM-DD"T"HH24:MI') AS t, ${TOTALS}
+  FROM buckets LEFT JOIN e ON ${trunc('e.local_time')} = t
+  GROUP BY t ORDER BY t`;
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+
+  if (req.method !== 'GET') return res.status(405).end();
+  if (!isAdminToken(req.headers.authorization || '')) {
     return res.status(401).json({ error: 'Unauthorized admin access' });
   }
 
   try {
-    const { timeframe = '7d', startDate, endDate } = req.query;
-    
-    let start = new Date();
-    let end = new Date();
+    const { timeframe = '7d', startDate, endDate, country, page } = req.query;
+    const tz = validTimeZone(req.query.tz || 'Asia/Jerusalem');
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date());
 
-    if (timeframe === '24h') {
-      start = new Date(Date.now() - 24 * 60 * 60 * 1000);
-    } else if (timeframe === '7d') {
-      start = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-    } else if (timeframe === '30d') {
-      start = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
-    } else if (timeframe === 'ytd') {
-      start = new Date(new Date().getFullYear(), 0, 1);
-    } else if (timeframe === 'all') {
-      start = new Date(0); // Epoch start
-    } else if (timeframe === 'custom') {
-      if (!startDate || !endDate) {
-        return res.status(400).json({ error: 'startDate and endDate are required for custom timeframe' });
+    let from;
+    let to = today;
+    if (timeframe === 'custom') {
+      if (!isDate(startDate) || !isDate(endDate) || startDate > endDate) {
+        return res.status(400).json({ error: 'Invalid date range' });
       }
-      
-      start = new Date(startDate);
-      // If the user selects a date (e.g. 2026-06-01), make it start at midnight local time
-      start.setHours(0, 0, 0, 0);
-
-      end = new Date(endDate);
-      // Make end date cover the entire day (up to 23:59:59.999)
-      end.setHours(23, 59, 59, 999);
+      from = startDate;
+      to = endDate < today ? endDate : today;
+      if (from > to) return res.status(400).json({ error: 'The range is in the future' });
+    } else if (timeframe === 'ytd') {
+      from = `${today.slice(0, 4)}-01-01`;
+    } else if (timeframe === 'all') {
+      const first = await sql.query(
+        `SELECT to_char(MIN(timestamp::timestamptz) AT TIME ZONE $1, 'YYYY-MM-DD') AS day FROM analytics_events`, [tz]);
+      from = first.rows[0]?.day || today;
     } else {
-      // Default fallback: 7 days
-      start = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+      from = addDays(today, 1 - (PRESET_DAYS[timeframe] || 7));
     }
 
-    const startISO = start.toISOString();
-    const endISO = end.toISOString();
+    const days = daysBetween(from, to) + 1;
+    const bucket = days <= 2 ? 'hour' : days <= 120 ? 'day' : 'week';
+    const args = (back) => [tz, from, addDays(to, 1), back, country || null, page || null];
+    const query = async (text, back = 0) => (await sql.query(text, args(back))).rows;
+    // "All" has nothing before it to compare with.
+    const compare = timeframe !== 'all';
 
-    // 1. Total & Unique Visitors & Average Duration
-    const visitorsResult = await sql`
-      SELECT 
-        COUNT(*) as total_visits,
-        COUNT(DISTINCT visitor_hash) as unique_visitors,
-        COALESCE(AVG(duration), 0) as avg_duration
-      FROM analytics_events
-      WHERE timestamp >= ${startISO} AND timestamp <= ${endISO}
-    `;
-
-    // 2. Top Paths
-    const pathsResult = await sql`
-      SELECT 
-        path,
-        COUNT(*) as views
-      FROM analytics_events
-      WHERE timestamp >= ${startISO} AND timestamp <= ${endISO}
-      GROUP BY path
-      ORDER BY views DESC
-      LIMIT 20
-    `;
-
-    // 3. Geographic Data (All countries with visits inside timeframe)
-    const geoResult = await sql`
-      SELECT 
-        country,
-        COUNT(*) as visits
-      FROM analytics_events
-      WHERE timestamp >= ${startISO} AND timestamp <= ${endISO}
-      GROUP BY country
-      ORDER BY visits DESC
-      LIMIT 250
-    `;
-
-    // 4. Time series data (for the chart)
-    const durationMs = end.getTime() - start.getTime();
-    const useHourBucket = durationMs <= 36 * 60 * 60 * 1000;
-    const bucket = useHourBucket ? 'hour' : 'day';
-
-    const seriesResult = await sql`
-      SELECT 
-        date_trunc(${bucket}, timestamp) as time_bucket,
-        COUNT(*) as visits
-      FROM analytics_events
-      WHERE timestamp >= ${startISO} AND timestamp <= ${endISO}
-      GROUP BY time_bucket
-      ORDER BY time_bucket ASC
-    `;
+    const [overview, previous, series, previousSeries, pages, geo, times, live] = await Promise.all([
+      query(`${EVENTS} SELECT ${TOTALS} FROM e`),
+      compare ? query(`${EVENTS} SELECT ${TOTALS} FROM e`, days) : [],
+      query(seriesQuery(SERIES[bucket])),
+      compare && bucket !== 'week' ? query(seriesQuery(SERIES[bucket]), days) : [],
+      query(`${EVENTS} SELECT page, lang, ${TOTALS} FROM e GROUP BY page, lang ORDER BY views DESC LIMIT 1000`),
+      query(`${EVENTS} SELECT country, ${TOTALS} FROM e GROUP BY country ORDER BY views DESC`),
+      query(`${EVENTS} SELECT EXTRACT(DOW FROM local_time)::int AS weekday, EXTRACT(HOUR FROM local_time)::int AS hour,
+             COUNT(*)::int AS views FROM e GROUP BY 1, 2`),
+      // An open page reports every 10 seconds, so a visitor heard from in the last minute is here now.
+      sql.query(`SELECT COUNT(DISTINCT visitor_hash)::int AS visitors FROM analytics_events
+             WHERE timestamp > now() - interval '6 hours'
+               AND timestamp + make_interval(secs => COALESCE(duration, 0)) > now() - interval '60 seconds'`).then((r) => r.rows)
+    ]);
 
     res.status(200).json({
-      overview: {
-        total_visits: parseInt(visitorsResult.rows[0]?.total_visits || 0, 10),
-        unique_visitors: parseInt(visitorsResult.rows[0]?.unique_visitors || 0, 10),
-        avg_duration: Math.round(parseFloat(visitorsResult.rows[0]?.avg_duration || 0))
-      },
-      topPaths: pathsResult.rows,
-      geo: geoResult.rows,
-      series: seriesResult.rows.map(row => ({
-        time_bucket: row.time_bucket,
-        visits: parseInt(row.visits || 0, 10)
-      }))
+      range: { from, to, days, bucket },
+      overview: overview[0],
+      previous: previous[0] || null,
+      series,
+      previousSeries,
+      pages,
+      geo,
+      times,
+      live: live[0]?.visitors || 0
     });
-
   } catch (error) {
     console.error('Analytics admin error:', error);
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: 'Failed to load analytics' });
   }
 }

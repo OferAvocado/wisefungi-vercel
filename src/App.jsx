@@ -639,9 +639,6 @@ function App() {
       setSelectedMushroom(null);
     }
     
-    // Track initial page load
-    trackPage();
-
     const performScroll = () => {
       window.scrollTo(0, 0);
       document.documentElement.scrollTop = 0;
@@ -801,11 +798,17 @@ function App() {
         interactions: initialInteractions, 
         keywords: safeArray(updatedMushroom.keywords || updatedMushroom.search_keywords || []) 
       });
-
-      // Track specific mushroom view
-      trackPage(`/${currentLang}/mushroom/${selectedMushroom.id}`);
     }
   }, [mushroomsData]);
+
+  // Count a view of every page the visitor reaches, also when they move between pages inside the site.
+  // A mushroom page opened by its address is counted once: its path is the same before and after its data arrives.
+  useEffect(() => {
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    const mushroomId = selectedMushroom?.id
+      || (parts[1] === 'mushrooms' && (!mushroomsData || mushroomsData[parts[2]]) ? parts[2] : null);
+    trackPage(mushroomId ? `/${currentLang}/mushroom/${mushroomId}` : `/${currentLang}`);
+  }, [selectedMushroom?.id, mushroomsData, currentLang, trackPage]);
 
   useEffect(() => {
     if (selectedMushroom) {
