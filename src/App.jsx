@@ -18,7 +18,7 @@ import AccessibilityMenu from './components/AccessibilityMenu';
 import SEO from './components/SEO';
 import StarRating from './components/StarRating';
 import SiteLinks from './components/SiteLinks';
-import { DB_LANGS, EXTRA_LANGS, LANGS, LANG_LABELS, NAMES, homeMeta, homePath, isRtl, mushroomMeta, mushroomPath, rememberLang } from './seo/site';
+import { DB_LANGS, EXTRA_LANGS, LANGS, LANG_LABELS, MUSHROOM_IDS, NAMES, homeMeta, homePath, isRtl, mushroomMeta, mushroomPath, rememberLang } from './seo/site';
 import './App.css';
 
 // Admin tools: visitors never download them.
@@ -41,7 +41,9 @@ const watermarkConfigs = {
   cordyceps: { tileHeight: 156, minHeight: 1348, opacity: 0.06 },
   chaga: { tileHeight: 156, minHeight: 1148, opacity: 0.09 },
   turkey_tail: { tileHeight: 145, minHeight: 1092, opacity: 0.09 },
-  tremella: { tileHeight: 141, minHeight: 1044, opacity: 0.06 }
+  tremella: { tileHeight: 141, minHeight: 1044, opacity: 0.06 },
+  maitake: { tileHeight: 154 },
+  shiitake: { tileHeight: 162, opacity: 0.06 }
 };
 
 const defaultLocalReviews = [
@@ -603,11 +605,7 @@ function App() {
       const updatedMushroom = { id: selectedMushroom.id, ...mushroomsData[selectedMushroom.id] };
       setSelectedMushroom(updatedMushroom);
       
-      const mapIdToSubstance = {
-        reishi: 'Reishi', cordyceps: 'Cordyceps', lions_mane: "Lion's Mane",
-        chaga: 'Chaga', turkey_tail: 'Turkey Tail', tremella: 'Tremella'
-      };
-      const engName = mapIdToSubstance[selectedMushroom.id] || selectedMushroom.id;
+      const engName = NAMES.en[selectedMushroom.id] || selectedMushroom.id;
       let initialInteractions = originalInteractions[engName] || { do_not_combine: [], use_caution: [], potential_synergy: [], insufficient: [] };
       if (uiContent && uiContent[`int_${selectedMushroom.id}`]) {
         try { initialInteractions = JSON.parse(uiContent[`int_${selectedMushroom.id}`]); } catch(e){}
@@ -624,6 +622,19 @@ function App() {
       });
     }
   }, [mushroomsData]);
+
+  // original_interactions.json covers the first six mushrooms. The two that were added later load
+  // their own copy until the server answers, so their page never looks as if nothing is known.
+  useEffect(() => {
+    const id = selectedMushroom?.id;
+    if (!id || uiContent?.[`int_${id}`] || originalInteractions[NAMES.en[id]]) return;
+    let current = true;
+    import('../api/_lib/added/interactions.js').then(({ INTERACTIONS }) => {
+      if (!current || !INTERACTIONS[id]) return;
+      setEditData((data) => (data && !Object.values(data.interactions || {}).some((list) => list.length) ? { ...data, interactions: INTERACTIONS[id] } : data));
+    }).catch(() => {});
+    return () => { current = false; };
+  }, [selectedMushroom?.id, uiContent]);
 
   // Count a view of every page the visitor reaches, also when they move between pages inside the site.
   // A mushroom page opened by its address is counted once: its path is the same before and after its data arrives.
@@ -714,11 +725,7 @@ function App() {
       window.history.pushState(null, '', targetPath);
     }
     
-    const mapIdToSubstance = {
-      reishi: 'Reishi', cordyceps: 'Cordyceps', lions_mane: "Lion's Mane",
-      chaga: 'Chaga', turkey_tail: 'Turkey Tail', tremella: 'Tremella'
-    };
-    const engName = mapIdToSubstance[m.id] || m.id;
+    const engName = NAMES.en[m.id] || m.id;
     let initialInteractions = originalInteractions[engName] || { do_not_combine: [], use_caution: [], potential_synergy: [], insufficient: [] };
     if (uiContent && uiContent[`int_${m.id}`]) {
       try { initialInteractions = JSON.parse(uiContent[`int_${m.id}`]); } catch(e){}
@@ -945,13 +952,12 @@ function App() {
     setTimeout(() => setLogoClicks(0), 3000);
   };
 
-  const FIXED_ORDER = ['reishi', 'lions_mane', 'cordyceps', 'chaga', 'turkey_tail', 'tremella'];
   const allMushrooms = useMemo(() => {
     return Object.entries(mushroomsData || {})
       .map(([id, m]) => ({ id, ...m }))
       .sort((a, b) => {
-        let idxA = FIXED_ORDER.indexOf(a.id);
-        let idxB = FIXED_ORDER.indexOf(b.id);
+        let idxA = MUSHROOM_IDS.indexOf(a.id);
+        let idxB = MUSHROOM_IDS.indexOf(b.id);
         if (idxA === -1) idxA = 999;
         if (idxB === -1) idxB = 999;
         return idxA - idxB;
@@ -972,14 +978,7 @@ function App() {
   
   // Create a normalized map to align English names with our local IDs
   // Since we don't have a direct DB ID to local ID mapping, we match by English name
-  const enMushroomMap = {
-    "Reishi": "reishi",
-    "Lion's Mane": "lions_mane",
-    "Cordyceps": "cordyceps",
-    "Chaga": "chaga",
-    "Turkey Tail": "turkey_tail",
-    "Tremella": "tremella"
-  };
+  const enMushroomMap = Object.fromEntries(MUSHROOM_IDS.map((id) => [NAMES.en[id], id]));
 
   const filteredMushrooms = useMemo(() => {
     return allMushrooms.filter(m => {
@@ -1893,6 +1892,7 @@ function App() {
                 const config = watermarkConfigs[normId] || { tileHeight: 140 };
                 const isDarker = normId === 'chaga' || normId === 'reishi' || normId === 'turkey_tail';
                 const dimOpacity = isDarker ? '70%' : '45%';
+                const isLight = normId === 'lions_mane' || normId === 'maitake';
                 return (
                   <>
                     <div 
@@ -1935,7 +1935,7 @@ function App() {
                         bottom: 0, 
                         left: 0, 
                         right: 0, 
-                        backgroundColor: `color-mix(in srgb, var(--mush-bottom, #0a140c) ${normId === 'lions_mane' ? '30%' : dimOpacity}, transparent)`, 
+                        backgroundColor: `color-mix(in srgb, var(--mush-bottom, #0a140c) ${isLight ? '30%' : dimOpacity}, transparent)`, 
                         pointerEvents: 'none', 
                         zIndex: -1 
                       }} 
@@ -2319,15 +2319,7 @@ function App() {
                   </div>
 
                   {(() => {
-                    const mapIdToSubstance = {
-                      reishi: 'Reishi',
-                      cordyceps: 'Cordyceps',
-                      lions_mane: "Lion's Mane",
-                      chaga: 'Chaga',
-                      turkey_tail: 'Turkey Tail',
-                      tremella: 'Tremella'
-                    };
-                    const engName = mapIdToSubstance[selectedMushroom.id] || selectedMushroom.id;
+                    const engName = NAMES.en[selectedMushroom.id] || selectedMushroom.id;
                     let dbInts = null;
                     if (uiContent && uiContent[`int_${selectedMushroom.id}`]) {
                       try {

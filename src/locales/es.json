@@ -231,6 +231,87 @@
         ],
         "doctor_consultation": "Se recomienda consejo médico si usa medicación hormonal o se somete a tratamientos de piel invasivos."
       }
+    },
+    "maitake": {
+      "name": "Maitake",
+      "subtitle": "Grifola frondosa - El hongo danzante",
+      "image": "/assets/maitake-v1.webp",
+      "detailed_data": {
+        "about": "El maitake es un hongo comestible y medicinal que crece como un gran racimo de sombreros ondulados, marrones y grises, superpuestos como plumas. Su nombre japonés significa «hongo danzante»: según la historia, quien lo encontraba en el bosque bailaba de alegría. En inglés también se llama «gallina del bosque».",
+        "benefits": [
+          "Apoyo al sistema inmunitario",
+          "Primeros indicios de apoyo a la memoria",
+          "Equilibrio del azúcar: primeros indicios en pocas personas",
+          "Primeros indicios sobre la ovulación en el síndrome de ovario poliquístico"
+        ],
+        "conditions": [
+          "Inmunidad débil · probado en personas",
+          "Enfermedades de invierno: quizá menos días de fiebre y moqueo · probado en personas",
+          "Deterioro cognitivo relacionado con la edad · probado en personas",
+          "Síndrome de ovario poliquístico (SOP) · probado en personas",
+          "Diabetes tipo 2: probado en pocas personas · probado en personas"
+        ],
+        "usage": "Puede consumirse como extracto líquido o en cápsulas.\nSe recomienda tomar por la mañana con el estómago vacío.\nNo comer durante aproximadamente una o dos horas después.\nTambién se puede comer como alimento, bien cocinado.",
+        "dosage": "En cápsulas: 500–1500 mg por día.\nEn extracto: 1–3 ml por día.\n*La dosis es general y debe personalizarse según cómo reacciona el cuerpo al hongo.",
+        "contraindications": [
+          "Medicamentos para la diabetes: el azúcar puede bajar demasiado.",
+          "Anticoagulantes (warfarina, aspirina): puede aumentar el riesgo de sangrado.",
+          "Medicamentos para la tensión: la tensión puede bajar demasiado.",
+          "Antes de una cirugía o de una extracción dental: dejarlo dos semanas antes y avisar al médico.",
+          "Enfermedades autoinmunes activas: puede estimular el sistema inmunitario.",
+          "Artritis: el maitake puede empeorarla. Pregunta antes a un médico.",
+          "Sensibilidad conocida a los hongos."
+        ],
+        "doctor_consultation": [
+          "Uso habitual de medicamentos con receta.",
+          "Uso de fármacos inmunosupresores (tras un trasplante).",
+          "Durante un tratamiento contra el cáncer: coordinarlo siempre con el oncólogo.",
+          "Enfermedades de la sangre, como el síndrome mielodisplásico: solo con tu hematólogo.",
+          "Embarazo, lactancia o planificación del embarazo.",
+          "Menores de 18 años."
+        ]
+      }
+    },
+    "shiitake": {
+      "name": "Shiitake",
+      "subtitle": "Lentinula edodes - El hongo fragante",
+      "image": "/assets/shiitake-v1.webp",
+      "detailed_data": {
+        "about": "El shiitake es un hongo comestible y medicinal con un sombrero marrón y redondeado, escamas claras cerca del borde y un aroma intenso. El nombre es japonés: shii es el árbol en el que crece y take significa hongo. En China se llama xianggu, «el hongo fragante». Es uno de los hongos que más se comen en el mundo.",
+        "benefits": [
+          "Apoyo al sistema inmunitario",
+          "Actividad antioxidante, medida también en la sangre de personas",
+          "Hongo comestible nutritivo, con vitamina D después de darle el sol",
+          "Apoyo al equilibrio de las bacterias intestinales"
+        ],
+        "conditions": [
+          "Inmunidad débil · probado en personas",
+          "VPH: extracto AHCC (no sustituye a las revisiones ni a la vacuna) · probado en personas",
+          "Verrugas genitales: el extracto AHCC puede reducir su reaparición tras quitarlas · probado en personas",
+          "Colesterol y grasas en sangre: resultados dispares · probado en personas",
+          "Alergia estacional (rinitis alérgica) · probado en personas"
+        ],
+        "usage": "Puede consumirse como extracto líquido o en cápsulas.\nSe recomienda tomar por la mañana con el estómago vacío.\nNo comer durante aproximadamente una o dos horas después.\nTambién se puede comer como alimento, bien cocinado.",
+        "dosage": "En cápsulas: 500–1500 mg por día.\nEn extracto: 1–3 ml por día.\n*La dosis es general y debe personalizarse según cómo reacciona el cuerpo al hongo.",
+        "contraindications": [
+          "Shiitake crudo o poco hecho: puede causar una erupción con picor en forma de rayas.",
+          "Gota: el shiitake seco tiene muchas purinas y puede empeorarla.",
+          "Trozos grandes: masticar bien. Un trozo tragado entero puede obstruir el intestino.",
+          "Anticoagulantes (warfarina, aspirina): puede aumentar el riesgo de sangrado.",
+          "Antes de una cirugía o de una extracción dental: dejarlo dos semanas antes y avisar al médico.",
+          "Enfermedades autoinmunes activas: puede estimular el sistema inmunitario.",
+          "Sensibilidad conocida a los hongos."
+        ],
+        "doctor_consultation": [
+          "Uso habitual de medicamentos con receta.",
+          "Uso de fármacos inmunosupresores (tras un trasplante).",
+          "Durante un tratamiento contra el cáncer: coordinarlo siempre con el oncólogo.",
+          "Uso de medicamentos para la diabetes.",
+          "Eosinófilos altos (un tipo de glóbulo blanco) en un análisis de sangre.",
+          "Embarazo, lactancia o planificación del embarazo.",
+          "Menores de 18 años."
+        ]
+      }
     }
   }
 }

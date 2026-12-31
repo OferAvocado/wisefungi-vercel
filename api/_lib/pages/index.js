@@ -57,26 +57,28 @@ const REMOVED_KEYWORDS = {
   turkey_tail: /אוטואימוני|autoimmune|autoinmun|аутоиммун|סוכרת|וסקוליטיס|vasculitis|васкулит/i
 };
 
-const about = (t, slug) => t.about[slug].map((p, i) => (i ? `<p><strong>${t.labels[i - 1]}:</strong> ${p}</p>` : `<p>${p}</p>`)).join('');
+export function pageText(lang, slug) {
+  const t = TEXT[lang];
+  const page = structure[slug];
+  return {
+    about: t.about[slug].map((p, i) => (i ? `<p><strong>${t.labels[i - 1]}:</strong> ${p}</p>` : `<p>${p}</p>`)).join(''),
+    benefits: page.benefits.map((k) => t.benefits[k]),
+    conditions: page.conditions.map(([k, mark]) => `${t.conditions[k]} · ${t.marks[mark]}`),
+    contraindications: page.contraindications.map((k) => t.contraindications[k]),
+    doctor_consultation: page.doctor.map((k) => t.doctor[k])
+  };
+}
 
 // `lang` is the language to show. `source` holds the database text that was read for
 // it: the same language, or English for the languages that have no database rows.
 export function applyPages(lang, fungi, source = fungi, sourceLang = lang) {
-  const t = TEXT[lang];
-  if (!t) return fungi;
+  if (!TEXT[lang]) return fungi;
   return Object.fromEntries(Object.entries(fungi).map(([slug, m]) => {
-    const page = structure[slug];
     const known = REPLACES[`${sourceLang}.${slug}`]?.split(' ');
     const from = source[slug];
-    if (!page || !known || !from?.detailed_data) return [slug, m];
+    if (!known || !from?.detailed_data) return [slug, m];
     const same = (field) => hash(field === 'keywords' ? from.keywords : from.detailed_data[field]) === known[FIELDS.indexOf(field)];
-    const next = {
-      about: about(t, slug),
-      benefits: page.benefits.map((k) => t.benefits[k]),
-      conditions: page.conditions.map(([k, mark]) => `${t.conditions[k]} · ${t.marks[mark]}`),
-      contraindications: page.contraindications.map((k) => t.contraindications[k]),
-      doctor_consultation: page.doctor.map((k) => t.doctor[k])
-    };
+    const next = pageText(lang, slug);
     const drop = REMOVED_KEYWORDS[slug];
     return [slug, {
       ...m,

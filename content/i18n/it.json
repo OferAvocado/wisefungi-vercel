@@ -31,7 +31,9 @@
   "cordyceps": "Energia, resistenza e respiro",
   "chaga": "Antiossidanti e infuso tradizionale",
   "turkey_tail": "Difese immunitarie e intestino",
-  "tremella": "Idratazione della pelle e articolazioni"
+  "tremella": "Idratazione della pelle e articolazioni",
+  "maitake": "Difese immunitarie ed equilibrio della glicemia",
+  "shiitake": "Difese immunitarie e nutrimento"
  },
  "meds": {
   "anticoagulants": "Anticoagulanti",
@@ -47,7 +49,9 @@
   "cordyceps": "Al mattino, a stomaco vuoto",
   "chaga": "Al mattino, a stomaco vuoto",
   "turkey_tail": "Al mattino, a stomaco vuoto",
-  "tremella": "Al mattino o alla sera"
+  "tremella": "Al mattino o alla sera",
+  "maitake": "Al mattino, a stomaco vuoto",
+  "shiitake": "Al mattino, a stomaco vuoto"
  },
  "guides": {
   "mushrooms-for-sleep": {
@@ -224,7 +228,7 @@
   },
   "antidepressants": {
    "title": "Funghi medicinali e antidepressivi: cosa evitare",
-   "description": "Criniera di leone con Prozac, Cipralex e altri antidepressivi, Cordyceps con gli IMAO e cosa si sa degli altri funghi. Con tabella dei sei funghi.",
+   "description": "Criniera di leone con Prozac, Cipralex e altri antidepressivi, Cordyceps con gli IMAO e cosa si sa degli altri funghi. Con tabella degli otto funghi.",
    "intro": "Non combinare la Criniera di leone con antidepressivi SSRI, SNRI, triciclici o IMAO. La combinazione è pericolosa e le ricerche sono poche. Anche il Cordyceps non va preso con gli IMAO. Non sospendere mai un farmaco per prendere un fungo.",
    "sections": [
     {
@@ -267,7 +271,7 @@
   },
   "who-should-avoid": {
    "title": "Chi non deve prendere i funghi medicinali?",
-   "description": "Controindicazioni di Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella: farmaci, gravidanza, interventi, reni e autoimmunità.",
+   "description": "Controindicazioni di Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino, Tremella, Maitake e Shiitake: farmaci, gravidanza, interventi, reni e autoimmunità.",
    "intro": "I funghi medicinali non sono per tutti. Anticoagulanti, farmaci per il diabete, antidepressivi, un intervento in programma, gravidanza e malattie renali sono i motivi principali per fermarsi e sentire il medico.",
    "sections": [
     {
@@ -293,7 +297,7 @@
    "faq": [
     [
      "Posso prendere funghi medicinali in gravidanza?",
-     "Non senza il medico. Per tutti e sei i funghi, questo sito consiglia di chiedere prima se sei incinta, allatti o stai programmando una gravidanza."
+     "Non senza il medico. Per tutti e otto i funghi, questo sito consiglia di chiedere prima se sei incinta, allatti o stai programmando una gravidanza."
     ],
     [
      "Quale fungo non è adatto a chi ha una malattia renale?",
@@ -307,11 +311,11 @@
   },
   "medicinal-mushrooms": {
    "title": "Funghi medicinali: guida completa per chi inizia",
-   "description": "Cosa sono i funghi medicinali, in cosa differiscono Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella e chi deve fare attenzione.",
-   "intro": "I funghi medicinali si usano nella medicina tradizionale, soprattutto in Cina e in Giappone, per sostenere la salute. I sei più comuni sono Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella. Non sono psichedelici, e ognuno ha un uso diverso.",
+   "description": "Cosa sono i funghi medicinali, in cosa differiscono Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino, Tremella, Maitake e Shiitake e chi deve fare attenzione.",
+   "intro": "I funghi medicinali si usano nella medicina tradizionale, soprattutto in Cina e in Giappone, per sostenere la salute. Otto dei più conosciuti sono Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino, Tremella, Maitake e Shiitake. Non sono psichedelici, e ognuno ha un uso diverso.",
    "sections": [
     {
-     "h": "I sei funghi in un colpo d'occhio",
+     "h": "Gli otto funghi in un colpo d'occhio",
      "table": "overview"
     },
     {
@@ -329,14 +333,15 @@
       "Chi è incinta, allatta o sta programmando una gravidanza.",
       "I minori di 18 anni.",
       "Chi è sensibile ai funghi.",
-      "Chi ha una malattia renale: il Chaga è ricco di ossalati."
+      "Chi ha una malattia renale: il Chaga è ricco di ossalati.",
+      "Chi ha la gotta: lo shiitake secco è molto ricco di purine."
      ]
     }
    ],
    "faq": [
     [
      "I funghi medicinali sono psichedelici?",
-     "No. Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella non sono psicoattivi e non causano allucinazioni."
+     "No. Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino, Tremella, Maitake e Shiitake non sono psicoattivi e non causano allucinazioni."
     ],
     [
      "Da quale fungo medicinale iniziare?",
@@ -351,13 +356,13 @@
   "which-mushroom": {
    "title": "Quale fungo medicinale scegliere in base all'obiettivo",
    "description": "Come scegliere un fungo medicinale in base a cosa vuoi sostenere: sonno, concentrazione, energia, difese, intestino o pelle, e cosa controllare prima.",
-   "intro": "Scegli in base all'obiettivo: Reishi per sonno e calma, Criniera di leone per concentrazione e memoria, Cordyceps per l'energia, Coda di tacchino per difese e intestino, Chaga per gli antiossidanti e Tremella per la pelle.",
+   "intro": "Scegli in base all'obiettivo: Reishi per sonno e calma, Criniera di leone per concentrazione e memoria, Cordyceps per l'energia, Coda di tacchino per difese e intestino, Chaga per gli antiossidanti, Tremella per la pelle, Maitake per le difese e l'equilibrio della glicemia e Shiitake per le difese e il nutrimento.",
    "sections": [
     {
      "h": "Per sonno e calma: Reishi",
      "link": "reishi",
      "p": [
-      "Il Reishi è considerato il più calmante dei sei e si prende la sera. È meno adatto se prendi anticoagulanti o farmaci per il diabete o la pressione."
+      "Il Reishi è considerato il più calmante degli otto e si prende la sera. È meno adatto se prendi anticoagulanti o farmaci per il diabete o la pressione."
      ]
     },
     {
@@ -394,6 +399,20 @@
      "p": [
       "La Tremella, il \"fungo della bellezza\", è nota per trattenere l'acqua e si usa per sostenere l'idratazione della pelle. Si prende al mattino o alla sera."
      ]
+    },
+    {
+     "h": "Per le difese e l'equilibrio della glicemia: Maitake",
+     "link": "maitake",
+     "p": [
+      "Il Maitake è un fungo commestibile provato in relazione a difese, glicemia e memoria. Si prende al mattino. Se prendi farmaci per il diabete o anticoagulanti, parlane prima con un medico."
+     ]
+    },
+    {
+     "h": "Per le difese e il nutrimento: Shiitake",
+     "link": "shiitake",
+     "p": [
+      "Lo Shiitake è un fungo commestibile e nutriente, usato per sostenere il sistema immunitario. Mangialo sempre ben cotto, perché crudo può causare uno sfogo sulla pelle. Se hai la gotta, attenzione a quello secco."
+     ]
     }
    ],
    "faq": [
@@ -417,7 +436,7 @@
   },
   "dosage": {
    "title": "Dosi dei funghi medicinali: quanto e quando",
-   "description": "Tabella delle dosi di Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella in capsule ed estratto, con il momento giusto per ognuno.",
+   "description": "Tabella delle dosi di Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino, Tremella, Maitake e Shiitake in capsule ed estratto, con il momento giusto per ognuno.",
    "intro": "La tabella riporta la dose abituale di ogni fungo, in capsule e in estratto liquido. Sono intervalli generali. Parti dal basso e regolati in base a come reagisce il tuo corpo.",
    "sections": [
     {
@@ -479,7 +498,7 @@
    "faq": [
     [
      "Quali funghi sono rischiosi con gli anticoagulanti?",
-     "Reishi, Criniera di leone, Cordyceps e Chaga sono indicati su questo sito come combinazioni da evitare con anticoagulanti come il warfarin."
+     "Reishi, Criniera di leone, Cordyceps, Chaga e Maitake sono indicati su questo sito come combinazioni da evitare con anticoagulanti come il warfarin. Con lo Shiitake serve cautela."
     ],
     [
      "Posso prendere funghi medicinali con i farmaci per il diabete?",
@@ -493,8 +512,8 @@
   },
   "blood-thinners": {
    "title": "Funghi e anticoagulanti: cosa non combinare",
-   "description": "Reishi, Criniera di leone, Cordyceps e Chaga con warfarin, aspirina o clopidogrel: il rischio, cosa si sa di ognuno e cosa fare prima di un intervento.",
-   "intro": "Reishi, Criniera di leone, Cordyceps e Chaga non vanno combinati con farmaci che fluidificano il sangue, come warfarin, aspirina o clopidogrel. Possono aumentare il rischio di sanguinamento.",
+   "description": "Reishi, Criniera di leone, Cordyceps, Chaga e Maitake con warfarin, aspirina o clopidogrel: il rischio, cosa si sa di ognuno e cosa fare prima di un intervento.",
+   "intro": "Reishi, Criniera di leone, Cordyceps, Chaga e Maitake non vanno combinati con farmaci che fluidificano il sangue, come warfarin, aspirina o clopidogrel. Possono aumentare il rischio di sanguinamento.",
    "sections": [
     {
      "h": "Cosa si sa di ogni fungo",
@@ -520,13 +539,13 @@
     ],
     [
      "C'è un fungo sicuro con il warfarin?",
-     "Senza un medico, nessun fungo si può definire sicuro con il warfarin. Su Coda di tacchino e Tremella mancano semplicemente informazioni sufficienti."
+     "Senza un medico, nessun fungo si può definire sicuro con il warfarin. Su Coda di tacchino e Tremella mancano semplicemente informazioni sufficienti, e con lo Shiitake serve cautela."
     ]
    ]
   },
   "diabetes-medication": {
    "title": "Funghi e farmaci per il diabete: a cosa fare attenzione",
-   "description": "Perché Reishi, Chaga, Cordyceps, Criniera di leone e Coda di tacchino richiedono attenzione con insulina e metformina, e i segnali di glicemia bassa.",
+   "description": "Perché Reishi, Chaga, Cordyceps, Criniera di leone, Coda di tacchino, Maitake e Shiitake richiedono attenzione con insulina e metformina, e i segnali di glicemia bassa.",
    "intro": "Diversi funghi medicinali possono abbassare la glicemia. Insieme a insulina, metformina o un altro farmaco per il diabete, può scendere troppo. Il Chaga è indicato su questo sito come combinazione da evitare, gli altri richiedono attenzione.",
    "sections": [
     {
@@ -615,7 +634,7 @@
    {
     "h": "Cosa trovi qui",
     "p": [
-     "Informazioni su sei funghi: Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino e Tremella. Ognuno ha una pagina su usi, dosi e controindicazioni, e una pagina a parte sulla combinazione con farmaci e integratori. Il sito è disponibile in nove lingue."
+     "Informazioni su otto funghi: Reishi, Criniera di leone, Cordyceps, Chaga, Coda di tacchino, Tremella, Maitake e Shiitake. Ognuno ha una pagina su usi, dosi e controindicazioni, e una pagina a parte sulla combinazione con farmaci e integratori. Il sito è disponibile in nove lingue."
     ]
    },
    {

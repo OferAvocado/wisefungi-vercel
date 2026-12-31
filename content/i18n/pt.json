@@ -31,7 +31,9 @@
   "cordyceps": "Energia, resistência e respiração",
   "chaga": "Antioxidantes e chá tradicional",
   "turkey_tail": "Imunidade e intestino",
-  "tremella": "Hidratação da pele e articulações"
+  "tremella": "Hidratação da pele e articulações",
+  "maitake": "Imunidade e equilíbrio do açúcar no sangue",
+  "shiitake": "Imunidade e nutrição"
  },
  "meds": {
   "anticoagulants": "Anticoagulantes",
@@ -47,7 +49,9 @@
   "cordyceps": "De manhã, em jejum",
   "chaga": "De manhã, em jejum",
   "turkey_tail": "De manhã, em jejum",
-  "tremella": "De manhã ou à noite"
+  "tremella": "De manhã ou à noite",
+  "maitake": "De manhã, em jejum",
+  "shiitake": "De manhã, em jejum"
  },
  "guides": {
   "mushrooms-for-sleep": {
@@ -267,7 +271,7 @@
   },
   "who-should-avoid": {
    "title": "Quem não deve tomar cogumelos medicinais?",
-   "description": "Contraindicações de Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella: remédios, gravidez, cirurgia, doença renal e autoimune.",
+   "description": "Contraindicações de Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru, Tremella, Maitake e Shiitake: remédios, gravidez, cirurgia, doença renal e autoimune.",
    "intro": "Cogumelos medicinais não são para todo mundo. Anticoagulantes, remédios para diabetes, antidepressivos, cirurgia marcada, gravidez e doença renal são os principais motivos para parar e falar com um médico.",
    "sections": [
     {
@@ -293,7 +297,7 @@
    "faq": [
     [
      "Posso tomar cogumelos medicinais na gravidez?",
-     "Não sem um médico. Para os seis cogumelos, este site recomenda perguntar antes se você está grávida, amamentando ou planejando engravidar."
+     "Não sem um médico. Para os oito cogumelos, este site recomenda perguntar antes se você está grávida, amamentando ou planejando engravidar."
     ],
     [
      "Qual cogumelo não é indicado para quem tem doença renal?",
@@ -307,11 +311,11 @@
   },
   "medicinal-mushrooms": {
    "title": "Cogumelos medicinais: guia completo para iniciantes",
-   "description": "O que são cogumelos medicinais, a diferença entre Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella, como tomar e quem deve ter cuidado.",
-   "intro": "Cogumelos medicinais são usados na medicina tradicional, principalmente na China e no Japão, para apoiar a saúde. Os seis mais comuns são Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella. Não são psicodélicos, e cada um é usado para uma coisa.",
+   "description": "O que são cogumelos medicinais, a diferença entre Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru, Tremella, Maitake e Shiitake, como tomar e quem deve ter cuidado.",
+   "intro": "Cogumelos medicinais são usados na medicina tradicional, principalmente na China e no Japão, para apoiar a saúde. Oito dos mais conhecidos são Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru, Tremella, Maitake e Shiitake. Não são psicodélicos, e cada um é usado para uma coisa.",
    "sections": [
     {
-     "h": "Os seis cogumelos num relance",
+     "h": "Os oito cogumelos num relance",
      "table": "overview"
     },
     {
@@ -329,14 +333,15 @@
       "Quem está grávida, amamentando ou planejando engravidar.",
       "Menores de 18 anos.",
       "Quem tem sensibilidade a cogumelos.",
-      "Pessoas com doença renal: o Chaga é rico em oxalatos."
+      "Pessoas com doença renal: o Chaga é rico em oxalatos.",
+      "Pessoas com gota: o shiitake seco tem muita purina."
      ]
     }
    ],
    "faq": [
     [
      "Cogumelos medicinais são psicodélicos?",
-     "Não. Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella não são psicoativos e não causam alucinações."
+     "Não. Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru, Tremella, Maitake e Shiitake não são psicoativos e não causam alucinações."
     ],
     [
      "Por qual cogumelo medicinal começar?",
@@ -351,13 +356,13 @@
   "which-mushroom": {
    "title": "Qual cogumelo medicinal escolher para cada objetivo",
    "description": "Como escolher um cogumelo medicinal pelo que você quer apoiar: sono, foco, energia, imunidade, intestino ou pele, e o que checar antes de começar.",
-   "intro": "Escolha pelo objetivo: Reishi para sono e calma, Juba de Leão para foco e memória, Cordyceps para energia, Cauda de Peru para imunidade e intestino, Chaga para antioxidantes e Tremella para a pele.",
+   "intro": "Escolha pelo objetivo: Reishi para sono e calma, Juba de Leão para foco e memória, Cordyceps para energia, Cauda de Peru para imunidade e intestino, Chaga para antioxidantes, Tremella para a pele, Maitake para imunidade e equilíbrio do açúcar no sangue, e Shiitake para imunidade e nutrição.",
    "sections": [
     {
      "h": "Para sono e calma: Reishi",
      "link": "reishi",
      "p": [
-      "O Reishi é considerado o mais calmante dos seis e se toma à noite. É menos indicado se você usa anticoagulantes ou remédios para diabetes ou pressão."
+      "O Reishi é considerado o mais calmante dos oito e se toma à noite. É menos indicado se você usa anticoagulantes ou remédios para diabetes ou pressão."
      ]
     },
     {
@@ -394,6 +399,20 @@
      "p": [
       "A Tremella, o \"cogumelo da beleza\", é conhecida por reter água e é usada para apoiar a hidratação da pele. Tome de manhã ou à noite."
      ]
+    },
+    {
+     "h": "Para imunidade e equilíbrio do açúcar no sangue: Maitake",
+     "link": "maitake",
+     "p": [
+      "O Maitake é um cogumelo comestível que foi testado em relação à imunidade, ao açúcar no sangue e à memória. Tome de manhã. Se você usa remédios para diabetes ou anticoagulantes, fale antes com um médico."
+     ]
+    },
+    {
+     "h": "Para imunidade e nutrição: Shiitake",
+     "link": "shiitake",
+     "p": [
+      "O Shiitake é um cogumelo comestível e nutritivo, usado para apoiar o sistema imunológico. Coma sempre bem cozido, porque cru ele pode causar uma erupção na pele. Se você tem gota, cuidado com o seco."
+     ]
     }
    ],
    "faq": [
@@ -417,7 +436,7 @@
   },
   "dosage": {
    "title": "Dose de cogumelos medicinais: quanto e quando",
-   "description": "Tabela de doses de Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella em cápsulas e extrato, com o melhor horário para cada um.",
+   "description": "Tabela de doses de Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru, Tremella, Maitake e Shiitake em cápsulas e extrato, com o melhor horário para cada um.",
    "intro": "A tabela mostra a dose habitual de cada cogumelo, em cápsulas e em extrato líquido. São faixas gerais. Comece pela mais baixa e ajuste conforme seu corpo reage.",
    "sections": [
     {
@@ -479,7 +498,7 @@
    "faq": [
     [
      "Quais cogumelos são arriscados com anticoagulantes?",
-     "Reishi, Juba de Leão, Cordyceps e Chaga aparecem neste site como combinações a evitar com anticoagulantes como a varfarina."
+     "Reishi, Juba de Leão, Cordyceps, Chaga e Maitake aparecem neste site como combinações a evitar com anticoagulantes como a varfarina. O Shiitake pede cautela."
     ],
     [
      "Posso tomar cogumelos medicinais com remédio para diabetes?",
@@ -493,8 +512,8 @@
   },
   "blood-thinners": {
    "title": "Cogumelos e anticoagulantes: o que não combinar",
-   "description": "Reishi, Juba de Leão, Cordyceps e Chaga com varfarina, aspirina ou clopidogrel: o risco, o que se sabe de cada um e o que fazer antes de uma cirurgia.",
-   "intro": "Reishi, Juba de Leão, Cordyceps e Chaga não devem ser combinados com remédios que afinam o sangue, como varfarina, aspirina ou clopidogrel. Eles podem aumentar o risco de sangramento.",
+   "description": "Reishi, Juba de Leão, Cordyceps, Chaga e Maitake com varfarina, aspirina ou clopidogrel: o risco, o que se sabe de cada um e o que fazer antes de uma cirurgia.",
+   "intro": "Reishi, Juba de Leão, Cordyceps, Chaga e Maitake não devem ser combinados com remédios que afinam o sangue, como varfarina, aspirina ou clopidogrel. Eles podem aumentar o risco de sangramento.",
    "sections": [
     {
      "h": "O que se sabe sobre cada cogumelo",
@@ -520,13 +539,13 @@
     ],
     [
      "Algum cogumelo é seguro com varfarina?",
-     "Sem um médico, nenhum cogumelo pode ser considerado seguro com varfarina. Sobre a Cauda de Peru e a Tremella, simplesmente falta informação."
+     "Sem um médico, nenhum cogumelo pode ser considerado seguro com varfarina. Sobre a Cauda de Peru e a Tremella, simplesmente falta informação, e o Shiitake pede cautela."
     ]
    ]
   },
   "diabetes-medication": {
    "title": "Cogumelos e remédios para diabetes: o que observar",
-   "description": "Por que Reishi, Chaga, Cordyceps, Juba de Leão e Cauda de Peru pedem cuidado com insulina e metformina, e os sinais de açúcar baixo no sangue.",
+   "description": "Por que Reishi, Chaga, Cordyceps, Juba de Leão, Cauda de Peru, Maitake e Shiitake pedem cuidado com insulina e metformina, e os sinais de açúcar baixo no sangue.",
    "intro": "Vários cogumelos medicinais podem baixar o açúcar no sangue. Junto com insulina, metformina ou outro remédio para diabetes, ele pode cair demais. O Chaga aparece neste site como combinação a evitar, e os outros pedem cuidado.",
    "sections": [
     {
@@ -615,7 +634,7 @@
    {
     "h": "O que você encontra aqui",
     "p": [
-     "Informações sobre seis cogumelos: Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru e Tremella. Cada um tem uma página com usos, dose e contraindicações, e outra sobre a combinação com remédios e suplementos. O site está disponível em nove idiomas."
+     "Informações sobre oito cogumelos: Reishi, Juba de Leão, Cordyceps, Chaga, Cauda de Peru, Tremella, Maitake e Shiitake. Cada um tem uma página com usos, dose e contraindicações, e outra sobre a combinação com remédios e suplementos. O site está disponível em nove idiomas."
     ]
    },
    {

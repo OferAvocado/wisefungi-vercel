@@ -1,6 +1,7 @@
 import { sql } from '@vercel/postgres';
 import { correctUi } from './_lib/corrections.js';
 import { isOverlay, translateUi } from './_lib/i18n/index.js';
+import { addInteractions } from './_lib/added/index.js';
 
 export default async function handler(req, res) {
   // Allow cross-origin requests for testing
@@ -23,7 +24,7 @@ export default async function handler(req, res) {
         WHERE lang = 'all' OR (lang = 'he' AND LEFT(key, 4) = 'int_')
         ORDER BY (lang = 'all');
       `;
-      return res.status(200).json(translateUi(lang, correctUi(Object.fromEntries(rows.map((r) => [r.key, r.value])))));
+      return res.status(200).json(addInteractions(translateUi(lang, correctUi(Object.fromEntries(rows.map((r) => [r.key, r.value]))))));
     }
 
     const { rows } = await sql`
@@ -36,7 +37,8 @@ export default async function handler(req, res) {
       dict[r.key] = r.value;
     });
 
-    res.status(200).json(correctUi(dict));
+    // The build reads the database text and adds the text that lives in code itself.
+    res.status(200).json(req.query.source === 'db' ? correctUi(dict) : addInteractions(correctUi(dict)));
   } catch (err) {
     console.error('API Error:', err);
     res.status(500).json({ error: 'Internal Database Error' });

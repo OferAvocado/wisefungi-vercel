@@ -232,6 +232,87 @@
         ],
         "doctor_consultation": "Physician advice is recommended if using hormonal medications or undergoing invasive skin treatments."
       }
+    },
+    "maitake": {
+      "name": "Maitake",
+      "subtitle": "Grifola frondosa - The Dancing Mushroom",
+      "image": "/assets/maitake-v1.webp",
+      "detailed_data": {
+        "about": "Maitake is an edible and medicinal mushroom that grows as a large cluster of wavy brown and gray caps, overlapping like feathers. Its Japanese name means \"dancing mushroom\": the story says that people who found it in the forest danced for joy. In English it is also called \"hen of the woods\".",
+        "benefits": [
+          "Immune system support",
+          "Early findings on memory support",
+          "Blood sugar balance: early findings in a few people",
+          "Early findings on ovulation in polycystic ovary syndrome"
+        ],
+        "conditions": [
+          "Weak immunity · tested in people",
+          "Winter illness: possibly fewer days of fever and runny nose · tested in people",
+          "Age-related cognitive decline · tested in people",
+          "Polycystic ovary syndrome (PCOS) · tested in people",
+          "Type 2 diabetes: tested in only a few people · tested in people"
+        ],
+        "usage": "Can be consumed as a liquid extract or capsules.\nIt is recommended to take in the morning on an empty stomach.\nDo not eat for about an hour or two after that.\nIt can also be eaten as food, well cooked.",
+        "dosage": "In capsules: 500–1500 mg per day.\nIn extract: 1–3 ml per day.\n*The dosage is general and must be customized according to how the body reacts to the mushroom.",
+        "contraindications": [
+          "Diabetes medication: blood sugar may drop too low.",
+          "Blood thinners (warfarin, aspirin): the risk of bleeding may rise.",
+          "Blood pressure medication: blood pressure may drop too low.",
+          "Before surgery or a tooth extraction: stop two weeks ahead and tell the doctor.",
+          "Active autoimmune diseases: may stimulate the immune system.",
+          "Arthritis: maitake may make it worse. Ask a doctor first.",
+          "Known sensitivity to mushrooms."
+        ],
+        "doctor_consultation": [
+          "Regular use of prescription medication.",
+          "Use of immunosuppressive drugs (after a transplant).",
+          "During cancer treatment: always coordinate with the oncologist.",
+          "Blood diseases such as myelodysplastic syndrome: only with your hematologist.",
+          "Pregnancy, breastfeeding or planning a pregnancy.",
+          "Children under the age of 18."
+        ]
+      }
+    },
+    "shiitake": {
+      "name": "Shiitake",
+      "subtitle": "Lentinula edodes - The Fragrant Mushroom",
+      "image": "/assets/shiitake-v1.webp",
+      "detailed_data": {
+        "about": "Shiitake is an edible and medicinal mushroom with a rounded brown cap, pale scales near the edge and a deep aroma. The name is Japanese: shii is the tree it grows on, and take means mushroom. In China it is called xianggu, \"the fragrant mushroom\". It is one of the most widely eaten mushrooms in the world.",
+        "benefits": [
+          "Immune system support",
+          "Antioxidant activity, also measured in people's blood",
+          "A nourishing edible mushroom, with vitamin D after exposure to the sun",
+          "Support for the balance of gut bacteria"
+        ],
+        "conditions": [
+          "Weak immunity · tested in people",
+          "HPV: AHCC extract (does not replace screening or vaccination) · tested in people",
+          "Genital warts: AHCC extract may reduce their return after removal · tested in people",
+          "Cholesterol and blood fats: mixed findings · tested in people",
+          "Seasonal allergy (hay fever) · tested in people"
+        ],
+        "usage": "Can be consumed as a liquid extract or capsules.\nIt is recommended to take in the morning on an empty stomach.\nDo not eat for about an hour or two after that.\nIt can also be eaten as food, well cooked.",
+        "dosage": "In capsules: 500–1500 mg per day.\nIn extract: 1–3 ml per day.\n*The dosage is general and must be customized according to how the body reacts to the mushroom.",
+        "contraindications": [
+          "Raw or undercooked shiitake: may cause an itchy, striped rash.",
+          "Gout: dried shiitake is very high in purines and may make it worse.",
+          "Large pieces: chew well. A piece swallowed whole may block the bowel.",
+          "Blood thinners (warfarin, aspirin): the risk of bleeding may rise.",
+          "Before surgery or a tooth extraction: stop two weeks ahead and tell the doctor.",
+          "Active autoimmune diseases: may stimulate the immune system.",
+          "Known sensitivity to mushrooms."
+        ],
+        "doctor_consultation": [
+          "Regular use of prescription medication.",
+          "Use of immunosuppressive drugs (after a transplant).",
+          "During cancer treatment: always coordinate with the oncologist.",
+          "Use of diabetes medication.",
+          "A high level of eosinophils (a type of white blood cell) in a blood test.",
+          "Pregnancy, breastfeeding or planning a pregnancy.",
+          "Children under the age of 18."
+        ]
+      }
     }
   }
 }

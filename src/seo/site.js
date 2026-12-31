@@ -14,15 +14,15 @@ export const isRtl = (lang) => lang === 'he' || lang === 'ar';
 // visitor picked wins over the one of the country they are in.
 export const rememberLang = (lang) => { document.cookie = `wf_lang=${lang};path=/;max-age=31536000;samesite=lax`; };
 const extra = (field) => Object.fromEntries(EXTRA_LANGS.map((l) => [l, EXTRA[l][field]]));
-export const MUSHROOM_IDS = ['reishi', 'lions_mane', 'cordyceps', 'chaga', 'turkey_tail', 'tremella'];
+export const MUSHROOM_IDS = ['reishi', 'lions_mane', 'cordyceps', 'chaga', 'turkey_tail', 'tremella', 'maitake', 'shiitake'];
 export const LANG_LABELS = { he: 'עברית', en: 'English', es: 'Español', ru: 'Русский', ...extra('label') };
 const LOCALES = { he: 'he_IL', en: 'en_US', es: 'es_ES', ru: 'ru_RU', ...extra('locale') };
 
 export const NAMES = {
-  he: { reishi: 'ריישי', lions_mane: 'רעמת האריה', cordyceps: 'קורדיספס', chaga: "צ'אגה", turkey_tail: 'זנב התרנגול', tremella: 'טרמלה' },
-  en: { reishi: 'Reishi', lions_mane: "Lion's Mane", cordyceps: 'Cordyceps', chaga: 'Chaga', turkey_tail: 'Turkey Tail', tremella: 'Tremella' },
-  es: { reishi: 'Reishi', lions_mane: 'Melena de León', cordyceps: 'Cordyceps', chaga: 'Chaga', turkey_tail: 'Cola de Pavo', tremella: 'Tremella' },
-  ru: { reishi: 'Рейши', lions_mane: 'Ежовик гребенчатый', cordyceps: 'Кордицепс', chaga: 'Чага', turkey_tail: 'Траметес разноцветный', tremella: 'Тремелла' },
+  he: { reishi: 'ריישי', lions_mane: 'רעמת האריה', cordyceps: 'קורדיספס', chaga: "צ'אגה", turkey_tail: 'זנב התרנגול', tremella: 'טרמלה', maitake: 'מאיטקה', shiitake: 'שיטאקי' },
+  en: { reishi: 'Reishi', lions_mane: "Lion's Mane", cordyceps: 'Cordyceps', chaga: 'Chaga', turkey_tail: 'Turkey Tail', tremella: 'Tremella', maitake: 'Maitake', shiitake: 'Shiitake' },
+  es: { reishi: 'Reishi', lions_mane: 'Melena de León', cordyceps: 'Cordyceps', chaga: 'Chaga', turkey_tail: 'Cola de Pavo', tremella: 'Tremella', maitake: 'Maitake', shiitake: 'Shiitake' },
+  ru: { reishi: 'Рейши', lions_mane: 'Ежовик гребенчатый', cordyceps: 'Кордицепс', chaga: 'Чага', turkey_tail: 'Траметес разноцветный', tremella: 'Тремелла', maitake: 'Майтаке', shiitake: 'Шиитаке' },
   ...extra('names')
 };
 
@@ -33,7 +33,9 @@ export const ALIASES = {
   cordyceps: ['Cordyceps militaris', 'Cordyceps', 'קורדיספס'],
   chaga: ['Inonotus obliquus', 'Chaga', "צ'אגה"],
   turkey_tail: ['Trametes versicolor', 'Coriolus versicolor', 'Turkey Tail', 'Yun Zhi', 'זנב התרנגול', 'טרמטס', 'Schmetterlingstramete', 'ذيل الديك الرومي'],
-  tremella: ['Tremella fuciformis', 'Snow mushroom', 'Silver ear', 'טרמלה', 'פטריית השלג']
+  tremella: ['Tremella fuciformis', 'Snow mushroom', 'Silver ear', 'טרמלה', 'פטריית השלג'],
+  maitake: ['Grifola frondosa', 'Maitake', 'Hen of the woods', 'Hui Shu Hua', 'מאיטקה', 'תרנגולת היער', 'Гриб-баран', 'Klapperschwamm', 'Poule des bois', 'Grifone', 'المايتاكي'],
+  shiitake: ['Lentinula edodes', 'Shiitake', 'Xianggu', 'שיטאקי', 'שיטקה', 'Шиитаке', 'Shiitaké', 'Lentin du chêne', 'الشيتاكي']
 };
 
 const T = {

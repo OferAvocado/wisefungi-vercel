@@ -10,7 +10,9 @@ export const EXTRA = {
       "cordyceps": "الكورديسيبس",
       "chaga": "الشاغا",
       "turkey_tail": "ذيل الديك الرومي",
-      "tremella": "التريميلا"
+      "tremella": "التريميلا",
+      "maitake": "المايتاكي",
+      "shiitake": "الشيتاكي"
     },
     "ui": {
       "homeTitle": "الفطر الطبي: دليل الريشي وعرف الأسد والكورديسيبس والشاغا",
@@ -47,7 +49,9 @@ export const EXTRA = {
       "cordyceps": "Cordyceps",
       "chaga": "Chaga",
       "turkey_tail": "Queue de dinde",
-      "tremella": "Tremella"
+      "tremella": "Tremella",
+      "maitake": "Maitake",
+      "shiitake": "Shiitake"
     },
     "ui": {
       "homeTitle": "Champignons médicinaux : reishi, hydne hérisson, cordyceps, chaga",
@@ -84,7 +88,9 @@ export const EXTRA = {
       "cordyceps": "Cordyceps",
       "chaga": "Chaga",
       "turkey_tail": "Schmetterlingstramete",
-      "tremella": "Tremella"
+      "tremella": "Tremella",
+      "maitake": "Maitake",
+      "shiitake": "Shiitake"
     },
     "ui": {
       "homeTitle": "Heilpilze im Überblick: Reishi, Igelstachelbart, Cordyceps",
@@ -121,7 +127,9 @@ export const EXTRA = {
       "cordyceps": "Cordyceps",
       "chaga": "Chaga",
       "turkey_tail": "Cauda de Peru",
-      "tremella": "Tremella"
+      "tremella": "Tremella",
+      "maitake": "Maitake",
+      "shiitake": "Shiitake"
     },
     "ui": {
       "homeTitle": "Cogumelos medicinais: Reishi, Juba de Leão e Cordyceps",
@@ -158,7 +166,9 @@ export const EXTRA = {
       "cordyceps": "Cordyceps",
       "chaga": "Chaga",
       "turkey_tail": "Coda di tacchino",
-      "tremella": "Tremella"
+      "tremella": "Tremella",
+      "maitake": "Maitake",
+      "shiitake": "Shiitake"
     },
     "ui": {
       "homeTitle": "Funghi medicinali: Reishi, Criniera di leone, Cordyceps",

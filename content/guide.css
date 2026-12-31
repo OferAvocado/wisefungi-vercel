@@ -21,6 +21,13 @@ thead th{color:#fff;background:#122318}
 tbody tr:last-child>*{border-bottom:0}
 .b{display:inline-block;white-space:nowrap;font-weight:700;font-size:.92rem}
 .do_not_combine{color:#fca5a5}.use_caution{color:#fcd34d}.ask{color:#7dd3fc}.insufficient,.none{color:#cbd5e1;font-weight:400}
+.matrix :is(th,td){padding:.7rem .5rem}
+.matrix th:first-child{padding-inline-start:.85rem;position:sticky;inset-inline-start:0}
+.matrix tbody th{background:#09140c}
+.acc-high-contrast .matrix tbody th{background:#000}
+.matrix .b{white-space:normal}
+.matrix{background:linear-gradient(90deg,#09140c 50%,transparent) 0 0/2.5rem 100% no-repeat local,linear-gradient(-90deg,#09140c 50%,transparent) 100% 0/2.5rem 100% no-repeat local,linear-gradient(90deg,rgba(74,222,128,.28),transparent) 0 0/1.5rem 100% no-repeat,linear-gradient(-90deg,rgba(74,222,128,.28),transparent) 100% 0/1.5rem 100% no-repeat}
+@media(min-width:56rem){.matrix{margin-inline:calc((100% - min(74rem,100vw - 3rem))/2)}.matrix thead th{width:11%}}
 .note{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.15);color:#cbd5e1}
 footer{background:#0a140c;border-top:1px solid rgba(255,255,255,.15);padding:.5rem 1.25rem 2rem}
 footer nav{max-width:52rem;margin:0 auto}

@@ -44,6 +44,8 @@ const hardcodedNames = {
   turkey_tail: { en: 'Turkey Tail', es: 'Cola de Pavo', ru: 'Хвост индейки' },
   lions_mane: { en: "Lion's Mane", es: "Melena de León", ru: "Львиная грива" },
   tremella: { en: 'Tremella', es: 'Tremella', ru: 'Тремелла' },
+  maitake: { en: 'Maitake', es: 'Maitake', ru: 'Майтаке' },
+  shiitake: { en: 'Shiitake', es: 'Shiitake', ru: 'Шиитаке' },
   cordyceps: { en: 'Cordyceps', es: 'Cordyceps', ru: 'Кордицепс' },
   chaga: { en: 'Chaga', es: 'Chaga', ru: 'Чага' },
   reishi: { en: 'Reishi', es: 'Reishi', ru: 'Рейши' }

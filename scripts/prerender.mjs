@@ -12,6 +12,7 @@ import { correctAbout, correctBenefits, correctConditions, correctDosage, correc
 import { withFallbackDetails } from '../api/_lib/fallback_content.js';
 import { translateFungi, translateInteractions } from '../api/_lib/i18n/index.js';
 import { applyPages } from '../api/_lib/pages/index.js';
+import { addInteractions, addMushrooms } from '../api/_lib/added/index.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -37,22 +38,30 @@ async function getJson(url) {
 
 // The text lives in the site's database. If it can't be read, the copy in
 // content/snapshot.json is used, so that a deployment never goes out empty.
+// Mushrooms that live in code are added to what was read.
+const withAdded = ({ fungi, ui: texts }) => ({
+  fungi: Object.fromEntries(Object.entries(fungi).map(([l, x]) => [l, addMushrooms(l, x)])),
+  ui: Object.fromEntries(Object.entries(texts).map(([l, x]) => [l, addInteractions(x)]))
+});
 async function loadContent() {
-  if (SOURCE === 'snapshot') return read('content/snapshot.json');
+  if (SOURCE === 'snapshot') return withAdded(read('content/snapshot.json'));
   try {
     const content = { fungi: {}, ui: {} };
     for (const lang of DB_LANGS) {
       content.fungi[lang] = await getJson(`${SOURCE}/api/fungi?lang=${lang}&source=db`);
-      content.ui[lang] = await getJson(`${SOURCE}/api/ui?lang=${lang}`);
+      content.ui[lang] = await getJson(`${SOURCE}/api/ui?lang=${lang}&source=db`);
+    }
+    const all = withAdded(content);
+    for (const lang of DB_LANGS) {
       for (const id of MUSHROOM_IDS) {
-        if (!content.fungi[lang][id]?.detailed_data?.about) throw new Error(`no ${lang} text for ${id}`);
+        if (!all.fungi[lang][id]?.detailed_data?.about) throw new Error(`no ${lang} text for ${id}`);
       }
     }
     console.log(`Content loaded from ${SOURCE}`);
-    return content;
+    return all;
   } catch (err) {
     console.warn(`Live content unavailable (${err.message}). Using content/snapshot.json`);
-    return read('content/snapshot.json');
+    return withAdded(read('content/snapshot.json'));
   }
 }
 
@@ -101,7 +110,7 @@ const interactions = Object.fromEntries(MUSHROOM_IDS.map((id) => {
     try { return [id, JSON.parse(content.ui[l][`int_${id}`])]; } catch { /* try the next language */ }
   }
   const bundled = read('src/assets/original_interactions.json');
-  return [id, bundled[{ reishi: 'Reishi', lions_mane: "Lion's Mane", cordyceps: 'Cordyceps', chaga: 'Chaga', turkey_tail: 'Turkey Tail', tremella: 'Tremella' }[id]]];
+  return [id, bundled[{ reishi: 'Reishi', lions_mane: "Lion's Mane", cordyceps: 'Cordyceps', chaga: 'Chaga', turkey_tail: 'Turkey Tail', tremella: 'Tremella', maitake: 'Maitake', shiitake: 'Shiitake' }[id]]];
 }));
 
 // The other languages are the English text, translated by the same code as the API.
@@ -109,7 +118,7 @@ const original = { ...interactions };
 const database = { ...content.fungi };
 for (const lang of DB_LANGS) content.fungi[lang] = applyPages(lang, database[lang]);
 for (const lang of EXTRA_LANGS) {
-  content.fungi[lang] = applyPages(lang, translateFungi(lang, database.en), database.en, 'en');
+  content.fungi[lang] = addMushrooms(lang, applyPages(lang, translateFungi(lang, database.en), database.en, 'en'), database.en);
   content.ui[lang] = {};
   for (const id of MUSHROOM_IDS) {
     interactions[id] = translateInteractions(lang, interactions[id]);
@@ -192,7 +201,7 @@ ${groups.join('\n')}
 }
 
 // ---------- guides ----------
-const table = (head, rows) => `<div class="scroll"><table><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+const table = (head, rows, extra = '') => `<div class="scroll${extra}"><table><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
 const link = (lang, id, tab) => a(mushroomPath(lang, id, tab), nameOf(lang, id));
 
 function dose(lang, id) {
@@ -235,7 +244,7 @@ function guideTable(lang, spec) {
   }
   if (kind === 'matrix') {
     const worst = (id, re) => { const e = medEntries(id, re); return CATS.find((c) => e.some((x) => x.cat === c)) || 'none'; };
-    return table([L.medication, ...MUSHROOM_IDS.map((id) => nameOf(lang, id))], Object.values(MEDS).map((med) => [esc(med[lang]), ...MUSHROOM_IDS.map((id) => badge(lang, worst(id, med.re)))]));
+    return table([L.medication, ...MUSHROOM_IDS.map((id) => nameOf(lang, id))], Object.values(MEDS).map((med) => [esc(med[lang]), ...MUSHROOM_IDS.map((id) => badge(lang, worst(id, med.re)))]), ' matrix');
   }
   if (kind === 'conditions') {
     const cell = (ids, tab) => ids.map((id) => link(lang, id, tab)).join('<br>');
@@ -359,8 +368,12 @@ ${pages.map((p) => `  <url><loc>${p.url}</loc><priority>${p.priority}</priority>
 const BOTS = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'CCBot', 'meta-externalagent', '*'];
 out('robots.txt', `${BOTS.map((b) => `User-agent: ${b}`).join('\n')}\nAllow: /\nDisallow: /admin\n\nSitemap: ${BASE_URL}/sitemap.xml\n`);
 out(`${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
-const only = (o) => Object.fromEntries(DB_LANGS.map((l) => [l, o[l]]));
-out('content-snapshot.json', JSON.stringify({ fungi: only(database), ui: only(content.ui) }));
+// A copy of the database text. What the build added from code is left out.
+const fromDatabase = (texts, add) => Object.fromEntries(DB_LANGS.map((l) => {
+  const code = add(l);
+  return [l, Object.fromEntries(Object.entries(texts[l]).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(code[k])))];
+}));
+out('content-snapshot.json', JSON.stringify({ fungi: fromDatabase(database, (l) => addMushrooms(l, {})), ui: fromDatabase(content.ui, () => addInteractions({})) }));
 
 const mdLinks = (lang) => [
   ...MUSHROOM_IDS.map((id) => `- [${nameOf(lang, id)}](${BASE_URL}${mushroomPath(lang, id)}): ${KNOWN_FOR[lang][id]}`),

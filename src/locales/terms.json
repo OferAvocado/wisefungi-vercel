@@ -75,7 +75,17 @@
     "focus": "focus",
     "sleep": "sleep",
     "brain fog": "brain fog",
-    "multiple sclerosis": "multiple sclerosis"
+    "multiple sclerosis": "multiple sclerosis",
+    "maitake": "Maitake",
+    "shiitake": "Shiitake",
+    "grifola frondosa": "Grifola frondosa",
+    "lentinula edodes": "Lentinula edodes",
+    "pcos": "PCOS",
+    "osteoporosis": "osteoporosis",
+    "allergy": "allergy",
+    "obesity": "obesity",
+    "fatty liver": "fatty liver",
+    "gum inflammation": "gum inflammation"
   },
   "he": {},
   "es": {},
@@ -146,7 +156,15 @@
     "focus": "التركيز",
     "sleep": "النوم",
     "brain fog": "ضبابية الذهن",
-    "multiple sclerosis": "التصلب المتعدد"
+    "multiple sclerosis": "التصلب المتعدد",
+    "maitake": "المايتاكي",
+    "shiitake": "الشيتاكي",
+    "pcos": "تكيّس المبايض",
+    "osteoporosis": "هشاشة العظام",
+    "allergy": "الحساسية",
+    "obesity": "السمنة",
+    "fatty liver": "الكبد الدهني",
+    "gum inflammation": "التهاب اللثة"
   },
   "fr": {
     "leaky gut": "intestin perméable",
@@ -215,7 +233,15 @@
     "focus": "concentration",
     "sleep": "sommeil",
     "brain fog": "brouillard mental",
-    "multiple sclerosis": "sclérose en plaques"
+    "multiple sclerosis": "sclérose en plaques",
+    "maitake": "Maitake",
+    "shiitake": "Shiitake",
+    "pcos": "syndrome des ovaires polykystiques",
+    "osteoporosis": "ostéoporose",
+    "allergy": "allergie",
+    "obesity": "obésité",
+    "fatty liver": "stéatose hépatique",
+    "gum inflammation": "inflammation des gencives"
   },
   "de": {
     "leaky gut": "Leaky Gut",
@@ -284,7 +310,15 @@
     "focus": "Konzentration",
     "sleep": "Schlaf",
     "brain fog": "Gehirnnebel",
-    "multiple sclerosis": "Multiple Sklerose"
+    "multiple sclerosis": "Multiple Sklerose",
+    "maitake": "Maitake",
+    "shiitake": "Shiitake",
+    "pcos": "Polyzystisches Ovarialsyndrom",
+    "osteoporosis": "Osteoporose",
+    "allergy": "Allergie",
+    "obesity": "Übergewicht",
+    "fatty liver": "Fettleber",
+    "gum inflammation": "Zahnfleischentzündung"
   },
   "pt": {
     "leaky gut": "intestino permeável",
@@ -353,7 +387,15 @@
     "focus": "foco",
     "sleep": "sono",
     "brain fog": "névoa mental",
-    "multiple sclerosis": "esclerose múltipla"
+    "multiple sclerosis": "esclerose múltipla",
+    "maitake": "Maitake",
+    "shiitake": "Shiitake",
+    "pcos": "síndrome dos ovários policísticos",
+    "osteoporosis": "osteoporose",
+    "allergy": "alergia",
+    "obesity": "obesidade",
+    "fatty liver": "gordura no fígado",
+    "gum inflammation": "inflamação na gengiva"
   },
   "it": {
     "leaky gut": "intestino permeabile",
@@ -422,6 +464,14 @@
     "focus": "concentrazione",
     "sleep": "sonno",
     "brain fog": "annebbiamento mentale",
-    "multiple sclerosis": "sclerosi multipla"
+    "multiple sclerosis": "sclerosi multipla",
+    "maitake": "Maitake",
+    "shiitake": "Shiitake",
+    "pcos": "sindrome dell'ovaio policistico",
+    "osteoporosis": "osteoporosi",
+    "allergy": "allergia",
+    "obesity": "obesità",
+    "fatty liver": "fegato grasso",
+    "gum inflammation": "infiammazione delle gengive"
   }
 }

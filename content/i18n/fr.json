@@ -31,7 +31,9 @@
   "cordyceps": "Énergie, endurance et respiration",
   "chaga": "Antioxydants et tisane traditionnelle",
   "turkey_tail": "Immunité et intestins",
-  "tremella": "Hydratation de la peau et articulations"
+  "tremella": "Hydratation de la peau et articulations",
+  "maitake": "Système immunitaire et équilibre de la glycémie",
+  "shiitake": "Système immunitaire et nutrition"
  },
  "meds": {
   "anticoagulants": "Anticoagulants",
@@ -47,7 +49,9 @@
   "cordyceps": "Le matin, à jeun",
   "chaga": "Le matin, à jeun",
   "turkey_tail": "Le matin, à jeun",
-  "tremella": "Le matin ou le soir"
+  "tremella": "Le matin ou le soir",
+  "maitake": "Le matin, à jeun",
+  "shiitake": "Le matin, à jeun"
  },
  "guides": {
   "mushrooms-for-sleep": {
@@ -267,7 +271,7 @@
   },
   "who-should-avoid": {
    "title": "Qui ne devrait pas prendre de champignons médicinaux ?",
-   "description": "Contre-indications du reishi, de l'hydne hérisson, du cordyceps, du chaga, de la queue de dinde et du tremella : médicaments, grossesse, opération, reins.",
+   "description": "Contre-indications du reishi, de l'hydne hérisson, du cordyceps, du chaga, de la queue de dinde, du tremella, du maitake et du shiitake : médicaments, grossesse, opération, reins.",
    "intro": "Les champignons médicinaux ne conviennent pas à tout le monde. Anticoagulants, médicaments du diabète, antidépresseurs, opération prévue, grossesse et maladie rénale sont les principales raisons de s'arrêter et de demander l'avis d'un médecin.",
    "sections": [
     {
@@ -293,7 +297,7 @@
    "faq": [
     [
      "Peut-on prendre des champignons médicinaux pendant la grossesse ?",
-     "Pas sans l'avis d'un médecin. Pour les six champignons, ce site conseille de demander d'abord si vous êtes enceinte, si vous allaitez ou si vous prévoyez une grossesse."
+     "Pas sans l'avis d'un médecin. Pour les huit champignons, ce site conseille de demander d'abord si vous êtes enceinte, si vous allaitez ou si vous prévoyez une grossesse."
     ],
     [
      "Quel champignon est déconseillé en cas de maladie rénale ?",
@@ -307,11 +311,11 @@
   },
   "medicinal-mushrooms": {
    "title": "Champignons médicinaux : le guide complet du débutant",
-   "description": "Que sont les champignons médicinaux, en quoi diffèrent reishi, hydne hérisson, cordyceps, chaga, queue de dinde et tremella, comment les prendre et qui doit être prudent.",
-   "intro": "Les champignons médicinaux sont utilisés en médecine traditionnelle, surtout en Chine et au Japon, pour soutenir la santé. Les six plus courants sont le reishi, l'hydne hérisson, le cordyceps, le chaga, la queue de dinde et le tremella. Ils ne sont pas psychédéliques, et chacun a son propre usage.",
+   "description": "Que sont les champignons médicinaux, en quoi diffèrent reishi, hydne hérisson, cordyceps, chaga, queue de dinde, tremella, maitake et shiitake, comment les prendre et qui doit être prudent.",
+   "intro": "Les champignons médicinaux sont utilisés en médecine traditionnelle, surtout en Chine et au Japon, pour soutenir la santé. Huit des plus connus sont le reishi, l'hydne hérisson, le cordyceps, le chaga, la queue de dinde, le tremella, le maitake et le shiitake. Ils ne sont pas psychédéliques, et chacun a son propre usage.",
    "sections": [
     {
-     "h": "Les six champignons en un coup d'œil",
+     "h": "Les huit champignons en un coup d'œil",
      "table": "overview"
     },
     {
@@ -329,14 +333,15 @@
       "Les femmes enceintes, qui allaitent ou qui prévoient une grossesse.",
       "Les moins de 18 ans.",
       "Les personnes sensibles aux champignons.",
-      "Les personnes atteintes d'une maladie rénale : le chaga est riche en oxalates."
+      "Les personnes atteintes d'une maladie rénale : le chaga est riche en oxalates.",
+      "Les personnes qui ont la goutte : le shiitake séché est très riche en purines."
      ]
     }
    ],
    "faq": [
     [
      "Les champignons médicinaux sont-ils psychédéliques ?",
-     "Non. Le reishi, l'hydne hérisson, le cordyceps, le chaga, la queue de dinde et le tremella ne sont pas psychoactifs et ne provoquent pas d'hallucinations."
+     "Non. Le reishi, l'hydne hérisson, le cordyceps, le chaga, la queue de dinde, le tremella, le maitake et le shiitake ne sont pas psychoactifs et ne provoquent pas d'hallucinations."
     ],
     [
      "Par quel champignon médicinal commencer ?",
@@ -351,13 +356,13 @@
   "which-mushroom": {
    "title": "Quel champignon médicinal choisir selon votre objectif ?",
    "description": "Comment choisir un champignon médicinal selon ce que vous voulez soutenir : sommeil, concentration, énergie, immunité, intestins ou peau, et que vérifier avant.",
-   "intro": "Choisissez selon votre objectif : reishi pour le sommeil et le calme, hydne hérisson pour la concentration et la mémoire, cordyceps pour l'énergie, queue de dinde pour l'immunité et les intestins, chaga pour les antioxydants et tremella pour la peau.",
+   "intro": "Choisissez selon votre objectif : reishi pour le sommeil et le calme, hydne hérisson pour la concentration et la mémoire, cordyceps pour l'énergie, queue de dinde pour l'immunité et les intestins, chaga pour les antioxydants, tremella pour la peau, maitake pour l'immunité et l'équilibre de la glycémie, et shiitake pour l'immunité et la nutrition.",
    "sections": [
     {
      "h": "Pour le sommeil et le calme : le reishi",
      "link": "reishi",
      "p": [
-      "Le reishi est considéré comme le plus apaisant des six et se prend le soir. Il convient moins si vous prenez des anticoagulants ou un traitement du diabète ou de la tension."
+      "Le reishi est considéré comme le plus apaisant des huit et se prend le soir. Il convient moins si vous prenez des anticoagulants ou un traitement du diabète ou de la tension."
      ]
     },
     {
@@ -394,6 +399,20 @@
      "p": [
       "Le tremella, le « champignon de la beauté », est connu pour retenir l'eau et sert à soutenir l'hydratation de la peau. Il se prend le matin ou le soir."
      ]
+    },
+    {
+     "h": "Pour l'immunité et l'équilibre de la glycémie : le maitake",
+     "link": "maitake",
+     "p": [
+      "Le maitake est un champignon comestible, testé pour l'immunité, la glycémie et la mémoire. Il se prend le matin. Si vous prenez un traitement du diabète ou des anticoagulants, parlez-en d'abord à un médecin."
+     ]
+    },
+    {
+     "h": "Pour l'immunité et la nutrition : le shiitake",
+     "link": "shiitake",
+     "p": [
+      "Le shiitake est un champignon comestible et nourrissant, utilisé pour soutenir le système immunitaire. Mangez-le toujours bien cuit, car cru il peut provoquer une éruption. Si vous avez la goutte, attention au shiitake séché."
+     ]
     }
    ],
    "faq": [
@@ -417,7 +436,7 @@
   },
   "dosage": {
    "title": "Dosage des champignons médicinaux : combien et quand",
-   "description": "Tableau de dosage du reishi, de l'hydne hérisson, du cordyceps, du chaga, de la queue de dinde et du tremella, en gélules et en extrait, avec le bon moment.",
+   "description": "Tableau de dosage du reishi, de l'hydne hérisson, du cordyceps, du chaga, de la queue de dinde, du tremella, du maitake et du shiitake, en gélules et en extrait, avec le bon moment.",
    "intro": "Le tableau indique la dose habituelle de chaque champignon, en gélules et en extrait liquide. Ce sont des fourchettes générales. Commencez par le bas et adaptez selon la réaction de votre corps.",
    "sections": [
     {
@@ -479,7 +498,7 @@
    "faq": [
     [
      "Quels champignons sont risqués avec les anticoagulants ?",
-     "Le reishi, l'hydne hérisson, le cordyceps et le chaga sont signalés sur ce site comme à éviter avec les anticoagulants tels que la warfarine."
+     "Le reishi, l'hydne hérisson, le cordyceps, le chaga et le maitake sont signalés sur ce site comme à éviter avec les anticoagulants tels que la warfarine. Le shiitake demande de la prudence."
     ],
     [
      "Peut-on prendre des champignons médicinaux avec un traitement du diabète ?",
@@ -493,8 +512,8 @@
   },
   "blood-thinners": {
    "title": "Champignons médicinaux et anticoagulants : les risques",
-   "description": "Reishi, hydne hérisson, cordyceps et chaga avec warfarine, aspirine ou clopidogrel : le risque, ce que l'on sait de chacun et que faire avant une opération.",
-   "intro": "Le reishi, l'hydne hérisson, le cordyceps et le chaga ne doivent pas être associés aux médicaments qui fluidifient le sang, comme la warfarine, l'aspirine ou le clopidogrel. Ils peuvent augmenter le risque de saignement.",
+   "description": "Reishi, hydne hérisson, cordyceps, chaga et maitake avec warfarine, aspirine ou clopidogrel : le risque, ce que l'on sait de chacun et que faire avant une opération.",
+   "intro": "Le reishi, l'hydne hérisson, le cordyceps, le chaga et le maitake ne doivent pas être associés aux médicaments qui fluidifient le sang, comme la warfarine, l'aspirine ou le clopidogrel. Ils peuvent augmenter le risque de saignement.",
    "sections": [
     {
      "h": "Ce que l'on sait de chaque champignon",
@@ -520,13 +539,13 @@
     ],
     [
      "Existe-t-il un champignon sans risque avec la warfarine ?",
-     "Sans avis médical, aucun champignon ne peut être considéré comme sûr avec la warfarine. Pour la queue de dinde et le tremella, on manque simplement d'informations."
+     "Sans avis médical, aucun champignon ne peut être considéré comme sûr avec la warfarine. Pour la queue de dinde et le tremella, on manque simplement d'informations, et le shiitake demande de la prudence."
     ]
    ]
   },
   "diabetes-medication": {
    "title": "Champignons médicinaux et diabète : à surveiller",
-   "description": "Pourquoi le reishi, le chaga, le cordyceps, l'hydne hérisson et la queue de dinde demandent de la prudence avec l'insuline et la metformine. Signes d'hypoglycémie.",
+   "description": "Pourquoi le reishi, le chaga, le cordyceps, l'hydne hérisson, la queue de dinde, le maitake et le shiitake demandent de la prudence avec l'insuline et la metformine. Signes d'hypoglycémie.",
    "intro": "Plusieurs champignons médicinaux peuvent faire baisser la glycémie. Avec l'insuline, la metformine ou un autre antidiabétique, elle peut descendre trop bas. Sur ce site, le chaga est classé « à éviter », et les autres demandent de la prudence.",
    "sections": [
     {
@@ -615,7 +634,7 @@
    {
     "h": "Ce que vous trouverez ici",
     "p": [
-     "Des informations sur six champignons : reishi, hydne hérisson, cordyceps, chaga, queue de dinde et tremella. Chacun a une page sur ses usages, son dosage et ses contre-indications, et une autre sur son association avec des médicaments et des compléments. Le site est disponible en neuf langues."
+     "Des informations sur huit champignons : reishi, hydne hérisson, cordyceps, chaga, queue de dinde, tremella, maitake et shiitake. Chacun a une page sur ses usages, son dosage et ses contre-indications, et une autre sur son association avec des médicaments et des compléments. Le site est disponible en neuf langues."
     ]
    },
    {

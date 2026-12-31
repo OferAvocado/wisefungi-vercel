@@ -166,7 +166,7 @@ export const MORE_GUIDES = {
     image: 'lions_mane',
     he: {
       title: 'פטריות מרפא ונוגדי דיכאון: מה אסור לשלב',
-      description: 'רעמת האריה עם ציפרלקס, פרוזאק ונוגדי דיכאון אחרים, קורדיספס עם MAOI, ומה ידוע על שאר הפטריות. טבלה לשש פטריות.',
+      description: 'רעמת האריה עם ציפרלקס, פרוזאק ונוגדי דיכאון אחרים, קורדיספס עם MAOI, ומה ידוע על שאר הפטריות. טבלה לשמונה פטריות.',
       intro: 'אל תשלבו רעמת האריה עם נוגדי דיכאון מסוג SSRI,‏ SNRI,‏ TCA או MAOI. השילוב מסוכן והמחקר עליו מוגבל. גם קורדיספס עם MAOI אסור. ואל תפסיקו תרופה כדי לקחת פטרייה.',
       sections: [
         { h: 'מה ידוע על כל פטרייה', table: 'med:psych' },
@@ -178,7 +178,7 @@ export const MORE_GUIDES = {
     },
     en: {
       title: 'Medicinal Mushrooms and Antidepressants: What to Avoid',
-      description: 'Lion\'s Mane with Prozac, Cipralex and other antidepressants, Cordyceps with MAOIs, and what is known about the other mushrooms. Six-mushroom table.',
+      description: 'Lion\'s Mane with Prozac, Cipralex and other antidepressants, Cordyceps with MAOIs, and what is known about the other mushrooms. Eight-mushroom table.',
       intro: 'Do not combine Lion\'s Mane with SSRI, SNRI, TCA or MAOI antidepressants. The combination is dangerous and research on it is limited. Cordyceps must not be taken with MAOIs either. Never stop a medication in order to take a mushroom.',
       sections: [
         { h: 'What is known about each mushroom', table: 'med:psych' },
@@ -190,7 +190,7 @@ export const MORE_GUIDES = {
     },
     es: {
       title: 'Hongos medicinales y antidepresivos: qué evitar',
-      description: 'Melena de León con Prozac, Cipralex y otros antidepresivos, Cordyceps con IMAO y qué se sabe de los demás hongos. Tabla de seis hongos.',
+      description: 'Melena de León con Prozac, Cipralex y otros antidepresivos, Cordyceps con IMAO y qué se sabe de los demás hongos. Tabla de ocho hongos.',
       intro: 'No combines la Melena de León con antidepresivos ISRS, IRSN, ATC o IMAO. La combinación es peligrosa y la investigación es limitada. Tampoco se debe tomar Cordyceps con IMAO. Nunca dejes un medicamento para tomar un hongo.',
       sections: [
         { h: 'Qué se sabe de cada hongo', table: 'med:psych' },
@@ -202,7 +202,7 @@ export const MORE_GUIDES = {
     },
     ru: {
       title: 'Лечебные грибы и антидепрессанты: что нельзя сочетать',
-      description: 'Ежовик с Прозаком, Ципралексом и другими антидепрессантами, кордицепс с ИМАО и что известно об остальных грибах. Таблица по шести грибам.',
+      description: 'Ежовик с Прозаком, Ципралексом и другими антидепрессантами, кордицепс с ИМАО и что известно об остальных грибах. Таблица по восьми грибам.',
       intro: 'Не сочетайте ежовик гребенчатый с антидепрессантами СИОЗС, СИОЗСН, ТЦА или ИМАО. Это опасно, а исследований мало. Кордицепс также нельзя принимать с ИМАО. Никогда не прекращайте приём лекарства ради гриба.',
       sections: [
         { h: 'Что известно о каждом грибе', table: 'med:psych' },
@@ -216,47 +216,47 @@ export const MORE_GUIDES = {
   'who-should-avoid': {
     he: {
       title: 'מי לא צריך לקחת פטריות מרפא? התוויות נגד',
-      description: 'התוויות נגד לריישי, רעמת האריה, קורדיספס, צ\'אגה, זנב התרנגול וטרמלה: תרופות, הריון, ניתוח, מחלת כליות ומחלות אוטואימוניות.',
+      description: 'התוויות נגד לריישי, רעמת האריה, קורדיספס, צ\'אגה, זנב התרנגול, טרמלה, מאיטקה ושיטאקי: תרופות, הריון, ניתוח, מחלת כליות ומחלות אוטואימוניות.',
       intro: 'פטריות מרפא לא מתאימות לכולם. מדללי דם, תרופות לסוכרת, נוגדי דיכאון, ניתוח קרוב, הריון ומחלת כליות הם הסיבות העיקריות לעצור ולשאול רופא.',
       sections: [
         { h: 'התוויות נגד לכל פטרייה', table: 'contra' },
         { h: 'כללים שנכונים לכולן', list: ['לא לוקחים אם יש רגישות ידועה לפטריות.', 'מפסיקים שבועיים לפני ניתוח.', 'בהריון, בהנקה ובתכנון הריון שואלים רופא קודם.', 'מתחת לגיל 18 רק בייעוץ רפואי.'] },
         { h: 'מתי להפסיק מיד', p: ['פריחה, נפיחות, קושי בנשימה או דימום חריג הם סיבה להפסיק ולפנות לעזרה רפואית.'] }
       ],
-      faq: [['אפשר לקחת פטריות מרפא בהריון?', 'לא בלי רופא. ההמלצה באתר לכל שש הפטריות היא להתייעץ קודם בהריון, בהנקה ובתכנון הריון.'], ['איזו פטרייה לא מתאימה לחולי כליות?', 'צ\'אגה. היא עשירה באוקסלטים ועלולה להעמיס על הכליות.'], ['אפשר לתת פטריות מרפא לילדים?', 'מתחת לגיל 18 רק אחרי התייעצות עם רופא.']]
+      faq: [['אפשר לקחת פטריות מרפא בהריון?', 'לא בלי רופא. ההמלצה באתר לכל שמונה הפטריות היא להתייעץ קודם בהריון, בהנקה ובתכנון הריון.'], ['איזו פטרייה לא מתאימה לחולי כליות?', 'צ\'אגה. היא עשירה באוקסלטים ועלולה להעמיס על הכליות.'], ['אפשר לתת פטריות מרפא לילדים?', 'מתחת לגיל 18 רק אחרי התייעצות עם רופא.']]
     },
     en: {
       title: 'Who Should Not Take Medicinal Mushrooms?',
-      description: 'Contraindications for Reishi, Lion\'s Mane, Cordyceps, Chaga, Turkey Tail and Tremella: medication, pregnancy, surgery, kidney disease and autoimmune disease.',
+      description: 'Contraindications for Reishi, Lion\'s Mane, Cordyceps, Chaga, Turkey Tail, Tremella, Maitake and Shiitake: medication, pregnancy, surgery, kidney disease and autoimmune disease.',
       intro: 'Medicinal mushrooms are not for everyone. Blood thinners, diabetes medication, antidepressants, upcoming surgery, pregnancy and kidney disease are the main reasons to stop and ask a doctor.',
       sections: [
         { h: 'Contraindications by mushroom', table: 'contra' },
         { h: 'Rules that apply to all of them', list: ['Do not take them if you are sensitive to mushrooms.', 'Stop two weeks before surgery.', 'Ask a doctor first if you are pregnant, breastfeeding or planning a pregnancy.', 'Under 18, only with medical advice.'] },
         { h: 'When to stop right away', p: ['A rash, swelling, trouble breathing or unusual bleeding is a reason to stop and get medical help.'] }
       ],
-      faq: [['Can I take medicinal mushrooms while pregnant?', 'Not without a doctor. For all six mushrooms this site advises asking first if you are pregnant, breastfeeding or planning a pregnancy.'], ['Which mushroom is unsuitable for kidney disease?', 'Chaga. It is rich in oxalates and may overload the kidneys.'], ['Can children take medicinal mushrooms?', 'Under 18, only after talking to a doctor.']]
+      faq: [['Can I take medicinal mushrooms while pregnant?', 'Not without a doctor. For all eight mushrooms this site advises asking first if you are pregnant, breastfeeding or planning a pregnancy.'], ['Which mushroom is unsuitable for kidney disease?', 'Chaga. It is rich in oxalates and may overload the kidneys.'], ['Can children take medicinal mushrooms?', 'Under 18, only after talking to a doctor.']]
     },
     es: {
       title: '¿Quién no debe tomar hongos medicinales?',
-      description: 'Contraindicaciones de Reishi, Melena de León, Cordyceps, Chaga, Cola de Pavo y Tremella: medicación, embarazo, cirugía, riñón y enfermedades autoinmunes.',
+      description: 'Contraindicaciones de Reishi, Melena de León, Cordyceps, Chaga, Cola de Pavo, Tremella, Maitake y Shiitake: medicación, embarazo, cirugía, riñón y enfermedades autoinmunes.',
       intro: 'Los hongos medicinales no son para todo el mundo. Los anticoagulantes, los fármacos para la diabetes, los antidepresivos, una operación próxima, el embarazo y la enfermedad renal son las razones principales para parar y preguntar al médico.',
       sections: [
         { h: 'Contraindicaciones de cada hongo', table: 'contra' },
         { h: 'Reglas para todos', list: ['No los tomes si eres sensible a los hongos.', 'Déjalos dos semanas antes de una operación.', 'Pregunta antes al médico si estás embarazada, das el pecho o planeas un embarazo.', 'Menores de 18 años, solo con consejo médico.'] },
         { h: 'Cuándo parar de inmediato', p: ['Un sarpullido, hinchazón, dificultad para respirar o un sangrado inusual son motivo para parar y pedir ayuda médica.'] }
       ],
-      faq: [['¿Puedo tomar hongos medicinales en el embarazo?', 'No sin un médico. Para los seis hongos, este sitio aconseja consultar antes en el embarazo, la lactancia o si planeas un embarazo.'], ['¿Qué hongo no conviene con enfermedad renal?', 'El Chaga. Es rico en oxalatos y puede sobrecargar los riñones.'], ['¿Los niños pueden tomar hongos medicinales?', 'Menores de 18 años, solo después de hablar con un médico.']]
+      faq: [['¿Puedo tomar hongos medicinales en el embarazo?', 'No sin un médico. Para los ocho hongos, este sitio aconseja consultar antes en el embarazo, la lactancia o si planeas un embarazo.'], ['¿Qué hongo no conviene con enfermedad renal?', 'El Chaga. Es rico en oxalatos y puede sobrecargar los riñones.'], ['¿Los niños pueden tomar hongos medicinales?', 'Menores de 18 años, solo después de hablar con un médico.']]
     },
     ru: {
       title: 'Кому нельзя принимать лечебные грибы?',
-      description: 'Противопоказания рейши, ежовика, кордицепса, чаги, траметеса и тремеллы: лекарства, беременность, операция, болезни почек и аутоиммунные заболевания.',
+      description: 'Противопоказания рейши, ежовика, кордицепса, чаги, траметеса, тремеллы, майтаке и шиитаке: лекарства, беременность, операция, болезни почек и аутоиммунные заболевания.',
       intro: 'Лечебные грибы подходят не всем. Антикоагулянты, препараты от диабета, антидепрессанты, скорая операция, беременность и болезни почек — главные причины остановиться и спросить врача.',
       sections: [
         { h: 'Противопоказания по каждому грибу', table: 'contra' },
         { h: 'Правила для всех', list: ['Не принимайте при чувствительности к грибам.', 'Прекратите за две недели до операции.', 'При беременности, кормлении и планировании беременности сначала спросите врача.', 'До 18 лет только по совету врача.'] },
         { h: 'Когда прекратить немедленно', p: ['Сыпь, отёк, затруднённое дыхание или необычное кровотечение — повод прекратить приём и обратиться за помощью.'] }
       ],
-      faq: [['Можно ли принимать лечебные грибы при беременности?', 'Не без врача. По всем шести грибам сайт советует сначала проконсультироваться при беременности, кормлении и планировании беременности.'], ['Какой гриб не подходит при болезнях почек?', 'Чага. Она богата оксалатами и может перегружать почки.'], ['Можно ли давать лечебные грибы детям?', 'До 18 лет только после консультации с врачом.']]
+      faq: [['Можно ли принимать лечебные грибы при беременности?', 'Не без врача. По всем восьми грибам сайт советует сначала проконсультироваться при беременности, кормлении и планировании беременности.'], ['Какой гриб не подходит при болезнях почек?', 'Чага. Она богата оксалатами и может перегружать почки.'], ['Можно ли давать лечебные грибы детям?', 'До 18 лет только после консультации с врачом.']]
     }
   }
 };

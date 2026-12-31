@@ -38,5 +38,17 @@ export default {
     conditions: [['mildMemory', 'h'], ['sugar', 'h'], ['drySkin', 'l'], ['wrinkles', 'l'], ['elasticity', 'l'], ['dull', 'l'], ['eczema', 'l'], ['psoriasis', 't'], ['scleroderma', 't'], ['joints', 't'], ['connective', 't'], ['fascia', 't'], ['hair', 't'], ['vision', 't']],
     contraindications: ['surgery', 'sensitivity'],
     doctor: ['diabetes', 'blood', 'immuno', 'skin', 'pregnancy', 'children']
+  },
+  maitake: {
+    benefits: ['immune', 'memoryEarly', 'sugarEarly', 'ovulation', 'oncology', 'foodMaitake', 'heartLab', 'gutLab', 'antiox'],
+    conditions: [['weakImmunity', 'h'], ['winterDays', 'h'], ['decline', 'h'], ['pcos', 'h'], ['diabetesFew', 'h'], ['cancerWith', 'h'], ['chemoEffects', 'h'], ['insulin', 'l'], ['pressure', 'l'], ['cholesterol', 'l'], ['obesity', 'l'], ['fattyLiver', 'l'], ['kidney', 'l'], ['colitis', 'l'], ['lowMood', 'l'], ['dementia', 'l'], ['parkinson', 'l'], ['allergies', 'l'], ['eczema', 'l'], ['inflammation', 'l'], ['osteoporosis', 'l'], ['infections', 'l'], ['aging', 'l'], ['digestionTrad', 't'], ['hemorrhoids', 't'], ['crohn', 't'], ['ibs', 't'], ['fatigue', 't'], ['fibroEnergy', 't'], ['fibroFog', 't'], ['stress', 't'], ['menopause', 't']],
+    contraindications: ['diabetes', 'blood', 'pressure', 'surgery', 'autoimmune', 'joints', 'sensitivity'],
+    doctor: ['prescription', 'immuno', 'oncologist', 'bloodDisease', 'pregnancy', 'children']
+  },
+  shiitake: {
+    benefits: ['immune', 'antioxBlood', 'foodShiitake', 'gutBalance', 'mouth', 'fatsMixed', 'oncology', 'brainLab'],
+    conditions: [['weakImmunity', 'h'], ['hpvAhcc', 'h'], ['warts', 'h'], ['lipids', 'h'], ['hayFever', 'h'], ['gums', 'h'], ['liverAlcohol', 'h'], ['sleepStress', 'h'], ['cancerWith', 'h'], ['chemoEffects', 'h'], ['winter', 'l'], ['pressure', 'l'], ['diabetes2', 'l'], ['obesity', 'l'], ['fattyLiver', 'l'], ['colitis', 'l'], ['lowMood', 'l'], ['stress', 'l'], ['dementia', 'l'], ['ms', 'l'], ['asthmaAllergy', 'l'], ['eczema', 'l'], ['arthritis', 'l'], ['osteoporosis', 'l'], ['muscle', 'l'], ['fatigue', 'l'], ['candida', 'l'], ['herpes', 'l'], ['wrinkles', 'l'], ['crohn', 't'], ['ibs', 't'], ['fibroEnergy', 't'], ['fibroFog', 't']],
+    contraindications: ['raw', 'goutPurines', 'pieces', 'blood', 'surgery', 'autoimmune', 'sensitivity'],
+    doctor: ['prescription', 'immuno', 'oncologist', 'diabetes', 'eosinophils', 'pregnancy', 'children']
   }
 };

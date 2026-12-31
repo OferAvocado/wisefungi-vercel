@@ -707,6 +707,22 @@ to {
   --tag-bg: rgba(255,255,255,.1);
   --mush-border: rgba(100, 140, 80, .4)}
 
+.maitake {
+  --mush-top: #7fbccb;
+  --mush-bottom: #b3dde5;
+  --mush-text: #2e1a0e;
+  --mush-subtext: #2e1a0e;
+  --tag-bg: rgba(46, 26, 14, .08);
+  --mush-border: rgba(46, 26, 14, .3)}
+
+.shiitake {
+  --mush-top: #b98a35;
+  --mush-bottom: #4a2a12;
+  --mush-text: #FFFFFF;
+  --mush-subtext: rgba(255,255,255,.85);
+  --tag-bg: rgba(255,255,255,.1);
+  --mush-border: rgba(224, 178, 90, .45)}
+
 .bento-card {
   height:576px;
   padding:0;
@@ -836,6 +852,20 @@ to {
 @media (min-width: 1024px) {
   .bento-grid {
   grid-template-columns:repeat(3,1fr)}
+
+/* Three cards in a row, on six thin columns: one or two cards that are left for the
+   last row stand in its middle */
+html:not(.acc-large-text) .bento-grid {
+  grid-template-columns:repeat(6,minmax(0,1fr))}
+
+html:not(.acc-large-text) .bento-card {
+  grid-column:span 2}
+
+html:not(.acc-large-text) .bento-card:nth-child(3n+4):nth-last-child(2) {
+  grid-column:2 / span 2}
+
+html:not(.acc-large-text) .bento-card:nth-child(3n+4):last-child {
+  grid-column:3 / span 2}
 
 }
 
@@ -2866,6 +2896,182 @@ html.acc-text-spacing:not([lang=ar]) body * {
   color:#401825!important;
   transform:translateY(-3px)!important;
   box-shadow:0 10px 20px #a8627866!important}
+
+/* Maitake: light blue with dark brown text */
+.maitake.modal-overlay {
+  background:linear-gradient(180deg,#6fa9b9,#4b8595)!important}
+
+.maitake.modal-content {
+  background:transparent!important}
+
+.maitake .modal-title,.maitake .modal-scientific {
+  color:#2e1a0e!important}
+
+.maitake .floating-back-btn,.maitake .floating-lang-btn {
+  border-color:#5c361880!important;
+  color:#4a2b14!important;
+  background:#e6f4f7d9!important}
+
+.maitake .floating-back-btn:hover,.maitake .floating-lang-btn:hover {
+  background:#e6f4f7fa!important;
+  border-color:#5c3618cc!important}
+
+.maitake .modal-lang-dropdown {
+  background:#e6f4f7fa!important;
+  border-color:#5c361866!important;
+  border-width:1.5px!important}
+
+.maitake .lang-option {
+  color:#4a2b14!important}
+
+.maitake .lang-option:hover {
+  background:#5c36181a!important}
+
+.maitake .lang-option.active {
+  background:#5c361833!important;
+  color:#4a2b14!important}
+
+.bento-card.maitake,.bento-card.maitake * {
+  font-weight:900!important}
+
+.bento-card.maitake .card-title,.maitake .modal-title {
+  font-weight:900!important;
+  letter-spacing:-.02em}
+
+.bento-card.maitake .card-subtitle,.bento-card.maitake .card-subtitle b,.bento-card.maitake .card-subtitle strong {
+  font-size:1.35rem!important;
+  line-height:1.5!important;
+  color:#2e1a0e!important}
+
+.bento-card.maitake .card-subtitle span {
+  font-size:1.15rem!important;
+  color:#2e1a0e!important;
+  opacity:1!important}
+
+.maitake .tab-btn {
+  color:#4a2b14!important;
+  border:2px solid #3d2411!important;
+  background:#aad3dc!important;
+  opacity:1!important}
+
+.maitake .tab-btn:hover {
+  background:#c6e5eb!important;
+  border-color:#2e1a0e!important}
+
+.maitake .tab-btn.active {
+  background:#d6eef3!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.2)!important}
+
+.maitake .interaction-search-bar {
+  border:2px solid #3d2411!important;
+  background:#24434c!important}
+
+.maitake .interaction-search-input {
+  color:#fff!important}
+
+.maitake .interaction-search-input::placeholder {
+  color:rgba(255,255,255,.7)!important}
+
+.maitake .interaction-search-btn {
+  background:rgba(255,255,255,.15)!important;
+  color:#fff!important}
+
+.maitake .interaction-search-btn:hover {
+  background:rgba(255,255,255,.25)!important}
+
+.maitake .completion-tag {
+  background:#e6f4f7fa!important;
+  border-color:#5c361880!important;
+  color:#4a2b14!important}
+
+.maitake .completion-tag:hover {
+  background:#5c3618!important;
+  color:#fff!important;
+  transform:translateY(-3px)!important;
+  box-shadow:0 10px 20px #5c361833!important}
+
+.maitake .fade-line {
+  background:linear-gradient(90deg,transparent 0%,rgba(46,26,14,.8) 50%,transparent 100%)!important}
+
+.maitake .admin-edit-input {
+  color:#1a1a1a!important;
+  background:#0000000d!important;
+  border-color:#1a1a1a33!important}
+
+body.acc-high-contrast .maitake .modal-title,body.acc-high-contrast .bento-card.maitake .card-subtitle :is(b,strong,span) {
+  color:#fff!important}
+
+/* Shiitake: brown and gold */
+.shiitake.modal-overlay {
+  background:linear-gradient(180deg,#80551f,#4a2a12)!important}
+
+.shiitake.modal-content {
+  background:transparent!important}
+
+.shiitake .floating-back-btn,.shiitake .floating-lang-btn {
+  border-color:#f0c96b99!important;
+  color:#fdf0cf!important;
+  background:#6b4520b3!important}
+
+.shiitake .floating-back-btn:hover,.shiitake .floating-lang-btn:hover {
+  background:#6b4520e6!important;
+  border-color:#f0c96b!important}
+
+.shiitake .modal-lang-dropdown {
+  background:#4f3016f2!important;
+  border-color:#f0c96b66!important;
+  border-width:1.5px!important}
+
+.shiitake .lang-option:hover {
+  background:#f0c96b26!important}
+
+.shiitake .lang-option.active {
+  background:#f0c96b4d!important;
+  color:#fff!important}
+
+.shiitake .tab-btn {
+  border-color:#f0c96b66!important;
+  color:#fdf0cf!important;
+  background:#6b4520!important;
+  opacity:1!important}
+
+.shiitake .tab-btn:hover {
+  background:#7d5329!important;
+  border-color:#f0c96bcc!important;
+  opacity:1!important}
+
+.shiitake .tab-btn.active {
+  border-color:#f0c96b!important;
+  color:#fff!important;
+  background:#8a5f26!important;
+  opacity:1!important}
+
+.shiitake .interaction-search-bar {
+  border-color:#f0c96b4d!important;
+  background:#6b4520bf!important}
+
+.shiitake .interaction-search-input {
+  color:#fff!important}
+
+.shiitake .interaction-search-input::placeholder {
+  color:#fff9!important}
+
+.shiitake .interaction-search-btn {
+  background:#f0c96b40!important}
+
+.shiitake .interaction-search-btn:hover {
+  background:#f0c96b66!important}
+
+.shiitake .completion-tag {
+  background:#6b4520f2!important;
+  border-color:#f0c96b80!important;
+  color:#fdf0cf!important}
+
+.shiitake .completion-tag:hover {
+  background:#f0c96b!important;
+  color:#3a2010!important;
+  transform:translateY(-3px)!important;
+  box-shadow:0 10px 20px #6b452066!important}
 
 .lions_mane .floating-back-btn,.lions_mane .floating-lang-btn {
   border-color:#8b5c1a80!important;

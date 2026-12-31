@@ -31,7 +31,9 @@
   "cordyceps": "Energie, Ausdauer und Atmung",
   "chaga": "Antioxidantien und traditioneller Tee",
   "turkey_tail": "Immunsystem und Darm",
-  "tremella": "Feuchtigkeit der Haut und Gelenke"
+  "tremella": "Feuchtigkeit der Haut und Gelenke",
+  "maitake": "Immunsystem und Blutzucker",
+  "shiitake": "Immunsystem und Nährstoffe"
  },
  "meds": {
   "anticoagulants": "Blutverdünner",
@@ -47,7 +49,9 @@
   "cordyceps": "Morgens auf nüchternen Magen",
   "chaga": "Morgens auf nüchternen Magen",
   "turkey_tail": "Morgens auf nüchternen Magen",
-  "tremella": "Morgens oder abends"
+  "tremella": "Morgens oder abends",
+  "maitake": "Morgens auf nüchternen Magen",
+  "shiitake": "Morgens auf nüchternen Magen"
  },
  "guides": {
   "mushrooms-for-sleep": {
@@ -267,7 +271,7 @@
   },
   "who-should-avoid": {
    "title": "Wer sollte keine Heilpilze nehmen?",
-   "description": "Gegenanzeigen für Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella: Medikamente, Schwangerschaft, Operation, Nieren.",
+   "description": "Gegenanzeigen für Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete, Tremella, Maitake und Shiitake: Medikamente, Schwangerschaft, Operation, Nieren.",
    "intro": "Heilpilze sind nicht für alle geeignet. Blutverdünner, Diabetesmedikamente, Antidepressiva, eine geplante Operation, Schwangerschaft und Nierenerkrankungen sind die wichtigsten Gründe, zu warten und ärztlichen Rat zu holen.",
    "sections": [
     {
@@ -293,7 +297,7 @@
    "faq": [
     [
      "Kann ich in der Schwangerschaft Heilpilze nehmen?",
-     "Nicht ohne ärztlichen Rat. Bei allen sechs Pilzen rät diese Seite, vorher zu fragen, wenn du schwanger bist, stillst oder eine Schwangerschaft planst."
+     "Nicht ohne ärztlichen Rat. Bei allen acht Pilzen rät diese Seite, vorher zu fragen, wenn du schwanger bist, stillst oder eine Schwangerschaft planst."
     ],
     [
      "Welcher Pilz ist bei Nierenerkrankungen ungeeignet?",
@@ -307,11 +311,11 @@
   },
   "medicinal-mushrooms": {
    "title": "Heilpilze: der komplette Ratgeber für Einsteiger",
-   "description": "Was Heilpilze sind, wie sich Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella unterscheiden und wer vorsichtig sein sollte.",
-   "intro": "Heilpilze (auch Vitalpilze genannt) werden in der traditionellen Medizin, vor allem in China und Japan, zur Unterstützung der Gesundheit verwendet. Die sechs bekanntesten sind Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella. Sie sind nicht psychedelisch, und jeder wird für etwas anderes genommen.",
+   "description": "Was Heilpilze sind, wie sich Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete, Tremella, Maitake und Shiitake unterscheiden und wer vorsichtig sein sollte.",
+   "intro": "Heilpilze (auch Vitalpilze genannt) werden in der traditionellen Medizin, vor allem in China und Japan, zur Unterstützung der Gesundheit verwendet. Acht der bekanntesten sind Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete, Tremella, Maitake und Shiitake. Sie sind nicht psychedelisch, und jeder wird für etwas anderes genommen.",
    "sections": [
     {
-     "h": "Die sechs Pilze auf einen Blick",
+     "h": "Die acht Pilze auf einen Blick",
      "table": "overview"
     },
     {
@@ -329,14 +333,15 @@
       "Alle, die schwanger sind, stillen oder eine Schwangerschaft planen.",
       "Kinder und Jugendliche unter 18.",
       "Alle, die empfindlich auf Pilze reagieren.",
-      "Menschen mit Nierenerkrankungen: Chaga enthält viele Oxalate."
+      "Menschen mit Nierenerkrankungen: Chaga enthält viele Oxalate.",
+      "Menschen mit Gicht: Getrockneter Shiitake enthält sehr viele Purine."
      ]
     }
    ],
    "faq": [
     [
      "Sind Heilpilze psychedelisch?",
-     "Nein. Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella sind nicht psychoaktiv und lösen keine Halluzinationen aus."
+     "Nein. Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete, Tremella, Maitake und Shiitake sind nicht psychoaktiv und lösen keine Halluzinationen aus."
     ],
     [
      "Mit welchem Heilpilz soll ich anfangen?",
@@ -351,13 +356,13 @@
   "which-mushroom": {
    "title": "Welcher Heilpilz passt zu mir? Auswahl nach Ziel",
    "description": "So wählst du einen Heilpilz danach aus, was du unterstützen willst: Schlaf, Konzentration, Energie, Immunsystem, Darm oder Haut, und was du vorher prüfst.",
-   "intro": "Wähle nach deinem Ziel: Reishi für Schlaf und Ruhe, Igelstachelbart für Konzentration und Gedächtnis, Cordyceps für Energie, Schmetterlingstramete für Immunsystem und Darm, Chaga für Antioxidantien und Tremella für die Haut.",
+   "intro": "Wähle nach deinem Ziel: Reishi für Schlaf und Ruhe, Igelstachelbart für Konzentration und Gedächtnis, Cordyceps für Energie, Schmetterlingstramete für Immunsystem und Darm, Chaga für Antioxidantien, Tremella für die Haut, Maitake für Immunsystem und Blutzucker und Shiitake für Immunsystem und Nährstoffe.",
    "sections": [
     {
      "h": "Für Schlaf und Ruhe: Reishi",
      "link": "reishi",
      "p": [
-      "Reishi gilt als der beruhigendste der sechs und wird abends genommen. Er ist weniger geeignet, wenn du Blutverdünner, Diabetes- oder Blutdruckmedikamente nimmst."
+      "Reishi gilt als der beruhigendste der acht und wird abends genommen. Er ist weniger geeignet, wenn du Blutverdünner, Diabetes- oder Blutdruckmedikamente nimmst."
      ]
     },
     {
@@ -394,6 +399,20 @@
      "p": [
       "Tremella, der „Schönheitspilz“, ist dafür bekannt, Wasser zu speichern, und unterstützt die Feuchtigkeit der Haut. Man nimmt ihn morgens oder abends."
      ]
+    },
+    {
+     "h": "Für Immunsystem und Blutzucker: Maitake",
+     "link": "maitake",
+     "p": [
+      "Maitake ist ein Speisepilz, der im Zusammenhang mit Immunsystem, Blutzucker und Gedächtnis getestet wurde. Man nimmt ihn morgens. Wenn du Diabetesmedikamente oder Blutverdünner nimmst, sprich vorher mit deiner Arztpraxis."
+     ]
+    },
+    {
+     "h": "Für Immunsystem und Nährstoffe: Shiitake",
+     "link": "shiitake",
+     "p": [
+      "Shiitake ist ein nahrhafter Speisepilz und wird zur Unterstützung des Immunsystems verwendet. Iss ihn immer gut durchgegart, denn roh kann er einen Ausschlag auslösen. Bei Gicht ist mit getrocknetem Shiitake Vorsicht geboten."
+     ]
     }
    ],
    "faq": [
@@ -417,7 +436,7 @@
   },
   "dosage": {
    "title": "Heilpilze richtig dosieren: wie viel und wann",
-   "description": "Dosierungstabelle für Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella als Kapseln und Extrakt, mit der passenden Tageszeit.",
+   "description": "Dosierungstabelle für Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete, Tremella, Maitake und Shiitake als Kapseln und Extrakt, mit der passenden Tageszeit.",
    "intro": "Die Tabelle zeigt die übliche Dosis für jeden Pilz, als Kapseln und als flüssigen Extrakt. Das sind allgemeine Bereiche. Fang niedrig an und passe die Menge daran an, wie dein Körper reagiert.",
    "sections": [
     {
@@ -479,7 +498,7 @@
    "faq": [
     [
      "Welche Pilze sind mit Blutverdünnern riskant?",
-     "Reishi, Igelstachelbart, Cordyceps und Chaga sind auf dieser Seite als Pilze markiert, die man nicht mit Gerinnungshemmern wie Warfarin kombinieren soll."
+     "Reishi, Igelstachelbart, Cordyceps, Chaga und Maitake sind auf dieser Seite als Pilze markiert, die man nicht mit Gerinnungshemmern wie Warfarin kombinieren soll. Bei Shiitake ist Vorsicht nötig."
     ],
     [
      "Kann ich Heilpilze mit Diabetesmedikamenten nehmen?",
@@ -493,8 +512,8 @@
   },
   "blood-thinners": {
    "title": "Heilpilze und Blutverdünner: Was du nicht kombinierst",
-   "description": "Reishi, Igelstachelbart, Cordyceps und Chaga mit Warfarin, Aspirin oder Clopidogrel: das Risiko, was bekannt ist und was vor einer Operation zu tun ist.",
-   "intro": "Reishi, Igelstachelbart, Cordyceps und Chaga sollten nicht mit Blutverdünnern wie Warfarin, Aspirin oder Clopidogrel kombiniert werden. Sie können das Blutungsrisiko erhöhen.",
+   "description": "Reishi, Igelstachelbart, Cordyceps, Chaga und Maitake mit Warfarin, Aspirin oder Clopidogrel: das Risiko, was bekannt ist und was vor einer Operation zu tun ist.",
+   "intro": "Reishi, Igelstachelbart, Cordyceps, Chaga und Maitake sollten nicht mit Blutverdünnern wie Warfarin, Aspirin oder Clopidogrel kombiniert werden. Sie können das Blutungsrisiko erhöhen.",
    "sections": [
     {
      "h": "Was über jeden Pilz bekannt ist",
@@ -520,13 +539,13 @@
     ],
     [
      "Ist irgendein Pilz mit Warfarin sicher?",
-     "Ohne ärztlichen Rat kann man keinen Pilz mit Warfarin als sicher bezeichnen. Zu Schmetterlingstramete und Tremella gibt es einfach zu wenig Informationen."
+     "Ohne ärztlichen Rat kann man keinen Pilz mit Warfarin als sicher bezeichnen. Zu Schmetterlingstramete und Tremella gibt es einfach zu wenig Informationen, und bei Shiitake ist Vorsicht nötig."
     ]
    ]
   },
   "diabetes-medication": {
    "title": "Heilpilze und Diabetesmedikamente: Worauf achten?",
-   "description": "Warum Reishi, Chaga, Cordyceps, Igelstachelbart und Schmetterlingstramete mit Insulin und Metformin Vorsicht brauchen, und woran du Unterzuckerung erkennst.",
+   "description": "Warum Reishi, Chaga, Cordyceps, Igelstachelbart, Schmetterlingstramete, Maitake und Shiitake mit Insulin und Metformin Vorsicht brauchen, und woran du Unterzuckerung erkennst.",
    "intro": "Mehrere Heilpilze können den Blutzucker senken. Zusammen mit Insulin, Metformin oder einem anderen Diabetesmittel kann er zu stark fallen. Chaga ist auf dieser Seite als „nicht kombinieren“ markiert, bei den anderen ist Vorsicht nötig.",
    "sections": [
     {
@@ -615,7 +634,7 @@
    {
     "h": "Was du hier findest",
     "p": [
-     "Informationen zu sechs Pilzen: Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete und Tremella. Zu jedem gibt es eine Seite über Anwendung, Dosierung und Gegenanzeigen und eine eigene Seite über die Kombination mit Medikamenten und Ergänzungsmitteln. Die Website gibt es in neun Sprachen."
+     "Informationen zu acht Pilzen: Reishi, Igelstachelbart, Cordyceps, Chaga, Schmetterlingstramete, Tremella, Maitake und Shiitake. Zu jedem gibt es eine Seite über Anwendung, Dosierung und Gegenanzeigen und eine eigene Seite über die Kombination mit Medikamenten und Ergänzungsmitteln. Die Website gibt es in neun Sprachen."
     ]
    },
    {

@@ -4,6 +4,8 @@ import { correctName, correctSubtitle, correctConditions, correctAbout, correctB
 import { withFallbackDetails } from './_lib/fallback_content.js';
 import { isOverlay, translateFungi } from './_lib/i18n/index.js';
 import { applyPages } from './_lib/pages/index.js';
+import { addMushrooms } from './_lib/added/index.js';
+import { MUSHROOMS } from './_lib/added/text.js';
 
 export default async function handler(req, res) {
   // Use manual URL parsing for maximum compatibility across environments
@@ -21,6 +23,20 @@ export default async function handler(req, res) {
         const { lang, data } = req.body;
         // These languages have no database row to update.
         if (isOverlay(lang)) return res.status(400).json({ error: 'This language is translated in code. Edit the Hebrew or English page instead.' });
+        // A mushroom from api/_lib/added has no rows yet: its first save creates them.
+        const added = MUSHROOMS[slug];
+        if (added) {
+          await sql`
+            INSERT INTO fungi (slug, scientific_name, featured_image, status, sort_order)
+            SELECT ${slug}, ${added.scientific_name}, ${data.image || null}, status, (SELECT MAX(sort_order) + 1 FROM fungi)
+            FROM fungi WHERE slug = 'reishi' AND NOT EXISTS (SELECT 1 FROM fungi WHERE slug = ${slug});
+          `;
+          await sql`
+            INSERT INTO fungi_translations (fungi_id, language_code, name, tagline, about_this_mushroom, how_to_use, recommended_dosage)
+            SELECT f.id, ${lang}, ${data.name}, ${data.subtitle}, ${data.about}, ${data.usage}, ${data.dosage} FROM fungi f
+            WHERE f.slug = ${slug} AND NOT EXISTS (SELECT 1 FROM fungi_translations ft WHERE ft.fungi_id = f.id AND ft.language_code = ${lang});
+          `;
+        }
         await sql`
           UPDATE fungi_translations 
           SET 
@@ -247,7 +263,9 @@ export default async function handler(req, res) {
         'chaga': '/assets/chaga-v3.webp',
         'turkey_tail': '/assets/turkey_tail-v2.webp',
         'turkey-tail': '/assets/turkey_tail-v2.webp',
-        'tremella': '/assets/tremella-v3.webp'
+        'tremella': '/assets/tremella-v3.webp',
+        'maitake': '/assets/maitake-v1.webp',
+        'shiitake': '/assets/shiitake-v1.webp'
       };
 
       const detailImageMap = {
@@ -258,7 +276,9 @@ export default async function handler(req, res) {
         'chaga': '/assets/chaga_detail.webp',
         'turkey_tail': '/assets/turkey_tail_detail.webp',
         'turkey-tail': '/assets/turkey_tail_detail.webp',
-        'tremella': '/assets/tremella_detail.webp'
+        'tremella': '/assets/tremella_detail.webp',
+        'maitake': '/assets/maitake_detail.webp',
+        'shiitake': '/assets/shiitake_detail.webp'
       };
 
       mushroomsObj[row.slug] = {
@@ -282,9 +302,9 @@ export default async function handler(req, res) {
     });
 
     const shown = isOverlay(requestedLang) ? translateFungi(requestedLang, mushroomsObj) : mushroomsObj;
-    // The build reads the database text and adds the approved page text itself.
+    // The build reads the database text and adds the text that lives in code itself.
     if (req.query.source === 'db') return res.status(200).json(shown);
-    res.status(200).json(applyPages(requestedLang, shown, mushroomsObj, lang));
+    res.status(200).json(addMushrooms(requestedLang, applyPages(requestedLang, shown, mushroomsObj, lang), mushroomsObj));
   } catch (error) {
     console.error('API Error:', error);
     res.status(500).json({ error: 'Internal Database Error', details: error.message });
