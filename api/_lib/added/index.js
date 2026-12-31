@@ -15,9 +15,9 @@ function build(lang, slug) {
     name: m.name[lang],
     subtitle: m.subtitle[lang],
     scientific_name: m.scientific_name,
-    image: `/assets/${slug}-v1.webp`,
+    image: `/assets/${slug}-v2.webp`,
     keywords: [...new Set(words)],
-    detailed_data: { ...pageText(lang, slug), usage: USAGE[lang], dosage: DOSAGE[lang], detail_image: `/assets/${slug}_detail.webp` }
+    detailed_data: { ...pageText(lang, slug), usage: USAGE[lang], dosage: DOSAGE[lang], detail_image: `/assets/${slug}_detail_v2.webp` }
   };
 }
 

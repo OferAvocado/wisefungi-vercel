@@ -264,8 +264,8 @@ export default async function handler(req, res) {
         'turkey_tail': '/assets/turkey_tail-v2.webp',
         'turkey-tail': '/assets/turkey_tail-v2.webp',
         'tremella': '/assets/tremella-v3.webp',
-        'maitake': '/assets/maitake-v1.webp',
-        'shiitake': '/assets/shiitake-v1.webp'
+        'maitake': '/assets/maitake-v2.webp',
+        'shiitake': '/assets/shiitake-v2.webp'
       };
 
       const detailImageMap = {
@@ -277,8 +277,8 @@ export default async function handler(req, res) {
         'turkey_tail': '/assets/turkey_tail_detail.webp',
         'turkey-tail': '/assets/turkey_tail_detail.webp',
         'tremella': '/assets/tremella_detail.webp',
-        'maitake': '/assets/maitake_detail.webp',
-        'shiitake': '/assets/shiitake_detail.webp'
+        'maitake': '/assets/maitake_detail_v2.webp',
+        'shiitake': '/assets/shiitake_detail_v2.webp'
       };
 
       mushroomsObj[row.slug] = {

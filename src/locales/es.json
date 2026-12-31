@@ -235,7 +235,7 @@
     "maitake": {
       "name": "Maitake",
       "subtitle": "Grifola frondosa - El hongo danzante",
-      "image": "/assets/maitake-v1.webp",
+      "image": "/assets/maitake-v2.webp",
       "detailed_data": {
         "about": "El maitake es un hongo comestible y medicinal que crece como un gran racimo de sombreros ondulados, marrones y grises, superpuestos como plumas. Su nombre japonés significa «hongo danzante»: según la historia, quien lo encontraba en el bosque bailaba de alegría. En inglés también se llama «gallina del bosque».",
         "benefits": [
@@ -275,7 +275,7 @@
     "shiitake": {
       "name": "Shiitake",
       "subtitle": "Lentinula edodes - El hongo fragante",
-      "image": "/assets/shiitake-v1.webp",
+      "image": "/assets/shiitake-v2.webp",
       "detailed_data": {
         "about": "El shiitake es un hongo comestible y medicinal con un sombrero marrón y redondeado, escamas claras cerca del borde y un aroma intenso. El nombre es japonés: shii es el árbol en el que crece y take significa hongo. En China se llama xianggu, «el hongo fragante». Es uno de los hongos que más se comen en el mundo.",
         "benefits": [
