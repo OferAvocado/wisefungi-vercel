@@ -278,7 +278,7 @@ export default async function handler(req, res) {
         'turkey-tail': '/assets/turkey_tail_detail.webp',
         'tremella': '/assets/tremella_detail.webp',
         'maitake': '/assets/maitake_detail_v3.webp',
-        'shiitake': '/assets/shiitake_detail_v2.webp'
+        'shiitake': '/assets/shiitake_detail_v3.webp'
       };
 
       mushroomsObj[row.slug] = {

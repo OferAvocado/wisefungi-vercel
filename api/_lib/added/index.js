@@ -10,7 +10,7 @@ import { DOSAGE, MUSHROOMS, USAGE } from './text.js';
 // A changed picture needs a new name: browsers keep /assets files for a week.
 const PICTURES = {
   maitake: { card: '/assets/maitake-v2.webp', page: '/assets/maitake_detail_v3.webp' },
-  shiitake: { card: '/assets/shiitake-v2.webp', page: '/assets/shiitake_detail_v2.webp' }
+  shiitake: { card: '/assets/shiitake-v2.webp', page: '/assets/shiitake_detail_v3.webp' }
 };
 
 function build(lang, slug) {
