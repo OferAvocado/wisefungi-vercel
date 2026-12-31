@@ -12,6 +12,7 @@ import { correctAbout, correctBenefits, correctConditions, correctDosage, correc
 import { withFallbackDetails } from '../api/_lib/fallback_content.js';
 import { translateFungi, translateInteractions } from '../api/_lib/i18n/index.js';
 import { applyPages } from '../api/_lib/pages/index.js';
+import { PICTURES } from '../api/_lib/pictures.js';
 import { addInteractions, addMushrooms } from '../api/_lib/added/index.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -94,8 +95,9 @@ for (const lang of DB_LANGS) {
   content.ui[lang] = correctUi(content.ui[lang]);
   for (const m of Object.values(content.fungi[lang])) {
     m.name = correctName(lang, m.name);
-    m.image = webp(m.image);
-    m.detailed_data.detail_image = webp(m.detailed_data.detail_image);
+    // The live site still names the previous deployment's pictures.
+    m.image = PICTURES[m.id]?.card || webp(m.image);
+    m.detailed_data.detail_image = PICTURES[m.id]?.page || webp(m.detailed_data.detail_image);
     m.subtitle = correctSubtitle(lang, m.subtitle);
     m.detailed_data.about = correctAbout(lang, m.detailed_data.about);
     m.detailed_data.benefits = correctBenefits(m.id, m.detailed_data.benefits);

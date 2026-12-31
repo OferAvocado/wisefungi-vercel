@@ -4,6 +4,7 @@ import { correctName, correctSubtitle, correctConditions, correctAbout, correctB
 import { withFallbackDetails } from './_lib/fallback_content.js';
 import { isOverlay, translateFungi } from './_lib/i18n/index.js';
 import { applyPages } from './_lib/pages/index.js';
+import { PICTURES } from './_lib/pictures.js';
 import { addMushrooms } from './_lib/added/index.js';
 import { MUSHROOMS } from './_lib/added/text.js';
 
@@ -255,38 +256,14 @@ export default async function handler(req, res) {
         try { docCons = JSON.parse(docCons); } catch(e) { docCons = [docCons]; }
       }
       
-      const illustrationMap = {
-        'reishi': '/assets/reishi-v4.webp',
-        'lions_mane': '/assets/lions_mane-v4.webp',
-        'lions-mane': '/assets/lions_mane-v4.webp',
-        'cordyceps': '/assets/cordyceps-v4.webp',
-        'chaga': '/assets/chaga-v3.webp',
-        'turkey_tail': '/assets/turkey_tail-v2.webp',
-        'turkey-tail': '/assets/turkey_tail-v2.webp',
-        'tremella': '/assets/tremella-v3.webp',
-        'maitake': '/assets/maitake-v3.webp',
-        'shiitake': '/assets/shiitake-v3.webp'
-      };
-
-      const detailImageMap = {
-        'reishi': '/assets/reishi_detail.webp',
-        'lions_mane': '/assets/lions_mane_detail.webp',
-        'lions-mane': '/assets/lions_mane_detail.webp',
-        'cordyceps': '/assets/cordyceps_detail_v2.webp',
-        'chaga': '/assets/chaga_detail.webp',
-        'turkey_tail': '/assets/turkey_tail_detail.webp',
-        'turkey-tail': '/assets/turkey_tail_detail.webp',
-        'tremella': '/assets/tremella_detail.webp',
-        'maitake': '/assets/maitake_detail_v3.webp',
-        'shiitake': '/assets/shiitake_detail_v3.webp'
-      };
+      const pictures = PICTURES[row.slug.replace('-', '_')];
 
       mushroomsObj[row.slug] = {
         id: row.slug,
         name: correctName(lang, row.name),
         subtitle: correctSubtitle(lang, row.tagline) || row.scientific_name,
         scientific_name: row.scientific_name,
-        image: illustrationMap[row.slug] || row.featured_image,
+        image: pictures?.card || row.featured_image,
         keywords: row.search_keywords || [],
         detailed_data: withFallbackDetails(lang, row.slug, {
           about: correctAbout(lang, row.about),
@@ -296,7 +273,7 @@ export default async function handler(req, res) {
           dosage: correctDosage(row.dosage),
           contraindications: row.contraindications || [],
           doctor_consultation: docCons,
-          detail_image: detailImageMap[row.slug] || row.featured_image
+          detail_image: pictures?.page || row.featured_image
         })
       };
     });

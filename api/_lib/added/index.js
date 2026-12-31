@@ -4,14 +4,9 @@
 // Used by /api/fungi, /api/ui and scripts/prerender.mjs.
 import { isOverlay } from '../i18n/index.js';
 import { pageText } from '../pages/index.js';
+import { PICTURES } from '../pictures.js';
 import { INTERACTIONS } from './interactions.js';
 import { DOSAGE, MUSHROOMS, USAGE } from './text.js';
-
-// A changed picture needs a new name: browsers keep /assets files for a week.
-const PICTURES = {
-  maitake: { card: '/assets/maitake-v3.webp', page: '/assets/maitake_detail_v3.webp' },
-  shiitake: { card: '/assets/shiitake-v3.webp', page: '/assets/shiitake_detail_v3.webp' }
-};
 
 function build(lang, slug) {
   const m = MUSHROOMS[slug];
