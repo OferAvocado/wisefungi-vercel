@@ -264,8 +264,8 @@ export default async function handler(req, res) {
         'turkey_tail': '/assets/turkey_tail-v2.webp',
         'turkey-tail': '/assets/turkey_tail-v2.webp',
         'tremella': '/assets/tremella-v3.webp',
-        'maitake': '/assets/maitake-v2.webp',
-        'shiitake': '/assets/shiitake-v2.webp'
+        'maitake': '/assets/maitake-v3.webp',
+        'shiitake': '/assets/shiitake-v3.webp'
       };
 
       const detailImageMap = {
