@@ -277,7 +277,7 @@ export default async function handler(req, res) {
         'turkey_tail': '/assets/turkey_tail_detail.webp',
         'turkey-tail': '/assets/turkey_tail_detail.webp',
         'tremella': '/assets/tremella_detail.webp',
-        'maitake': '/assets/maitake_detail_v2.webp',
+        'maitake': '/assets/maitake_detail_v3.webp',
         'shiitake': '/assets/shiitake_detail_v2.webp'
       };
 

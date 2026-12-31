@@ -7,6 +7,12 @@ import { pageText } from '../pages/index.js';
 import { INTERACTIONS } from './interactions.js';
 import { DOSAGE, MUSHROOMS, USAGE } from './text.js';
 
+// A changed picture needs a new name: browsers keep /assets files for a week.
+const PICTURES = {
+  maitake: { card: '/assets/maitake-v2.webp', page: '/assets/maitake_detail_v3.webp' },
+  shiitake: { card: '/assets/shiitake-v2.webp', page: '/assets/shiitake_detail_v2.webp' }
+};
+
 function build(lang, slug) {
   const m = MUSHROOMS[slug];
   const words = [m.keywords[lang], m.keywords.en, isOverlay(lang) ? [] : m.keywords.he].flat();
@@ -15,9 +21,9 @@ function build(lang, slug) {
     name: m.name[lang],
     subtitle: m.subtitle[lang],
     scientific_name: m.scientific_name,
-    image: `/assets/${slug}-v2.webp`,
+    image: PICTURES[slug].card,
     keywords: [...new Set(words)],
-    detailed_data: { ...pageText(lang, slug), usage: USAGE[lang], dosage: DOSAGE[lang], detail_image: `/assets/${slug}_detail_v2.webp` }
+    detailed_data: { ...pageText(lang, slug), usage: USAGE[lang], dosage: DOSAGE[lang], detail_image: PICTURES[slug].page }
   };
 }
 
