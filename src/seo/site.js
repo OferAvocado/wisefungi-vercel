@@ -108,6 +108,8 @@ export const guidePath = (lang, slug) => `/${lang}/guides/${slug}`;
 
 // Long German compounds may break here (soft hyphen), so they can stay large on phones.
 export const hyphenate = (name) => (name || '').replace('Schmetterlingstramete', 'Schmetterlings\u00ADtramete').replace('Igelstachelbart', 'Igelstachel\u00ADbart');
+// Approximate width, in em, of the longest unbreakable part of a name. Cyrillic letters are wider.
+export const nameWidth = (name) => Math.max(1, ...hyphenate(name).split(/[\s\u00AD]+/).map((part) => part.length * (/[\u0400-\u04FF]/.test(part) ? 0.7 : 0.6)));
 export const nameOf = (lang, id, fallback) => (NAMES[lang] && NAMES[lang][id]) || fallback || id;
 
 // Google cuts long titles, so the site name is added only where it fits.

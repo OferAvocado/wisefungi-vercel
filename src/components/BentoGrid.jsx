@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { mushroomPath, hyphenate, LANGS, isRtl } from '../seo/site';
+import { mushroomPath, hyphenate, nameWidth, LANGS, isRtl } from '../seo/site';
 import { Brain, HeartPulse, Zap, Shield, Sparkles, Droplets, Trash2, Plus, Image as ImageIcon, Bold, Underline } from 'lucide-react';
 
 const BentoGrid = React.memo(function BentoGrid({ mushrooms, onSelect, isGlobalEditing, setMushroomsData }) {
@@ -158,7 +158,7 @@ const BentoGrid = React.memo(function BentoGrid({ mushrooms, onSelect, isGlobalE
                 </div>
               ) : (
                 <>
-                  <h2 className="card-title">
+                  <h2 className="card-title" style={{ '--name-width': nameWidth(m.name) }}>
                     <a
                       href={mushroomPath(lang, m.id)}
                       onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) e.preventDefault(); else e.stopPropagation(); }}

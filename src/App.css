@@ -769,6 +769,7 @@ to {
   filter:drop-shadow(0 10px 20px rgba(0,0,0,.3))}
 
 .card-content {
+  container-type:inline-size;
   position:relative;
   z-index:2;
   padding:1.5rem 2rem;
@@ -779,12 +780,18 @@ to {
   flex:1;
   justify-content:center}
 
+/* --name-width (set in BentoGrid.jsx) shrinks a name only when its longest word would not fit the card. */
 .card-title {
-  font-size:3rem;
+  --name-size:3rem;
+  --name-fit:.88;
+  font-size:min(var(--name-size),calc(100cqi / (var(--name-width,1) * var(--name-fit))));
   font-weight:800;
   margin:0;
   color:var(--mush-text, #fff);
   line-height:1.2}
+
+html:is([lang=ar],[lang=ru]) .card-title {
+  --name-fit:.95}
 
 .card-subtitle {
   color:var(--mush-subtext, rgba(255,255,255,.7));
@@ -1574,7 +1581,7 @@ to {
   padding:1.25rem 1.5rem}
 
 .card-title {
-  font-size:2.4rem}
+  --name-size:2.4rem}
 
 .card-subtitle {
   font-size:.95rem}

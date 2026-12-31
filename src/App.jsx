@@ -18,7 +18,7 @@ import AccessibilityMenu from './components/AccessibilityMenu';
 import SEO from './components/SEO';
 import StarRating from './components/StarRating';
 import SiteLinks from './components/SiteLinks';
-import { DB_LANGS, EXTRA_LANGS, LANGS, LANG_LABELS, MUSHROOM_IDS, NAMES, homeMeta, homePath, hyphenate, isRtl, mushroomMeta, mushroomPath, rememberLang } from './seo/site';
+import { DB_LANGS, EXTRA_LANGS, LANGS, LANG_LABELS, MUSHROOM_IDS, NAMES, homeMeta, homePath, hyphenate, isRtl, mushroomMeta, mushroomPath, nameWidth, rememberLang } from './seo/site';
 import './App.css';
 
 // Admin tools: visitors never download them.
@@ -193,9 +193,6 @@ const intTrans = {
     insufficient: 'Недостаточно исследований',
   }
 };
-
-// Approximate width, in em, of the longest unbreakable part of a name. Cyrillic letters are wider.
-const nameWidth = (name) => Math.max(1, ...hyphenate(name).split(/[\s\u00AD]+/).map((part) => part.length * (/[\u0400-\u04FF]/.test(part) ? 0.7 : 0.6)));
 
 function App() {
   const { i18n, t } = useTranslation();
