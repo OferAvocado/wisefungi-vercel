@@ -106,6 +106,8 @@ export const aboutPath = (lang) => `/${lang}/about`;
 export const ABOUT_LABEL = { he: 'אודות', en: 'About', es: 'Acerca de', ru: 'О сайте', ...extra('about') };
 export const guidePath = (lang, slug) => `/${lang}/guides/${slug}`;
 
+// Long German compounds may break here (soft hyphen), so they can stay large on phones.
+export const hyphenate = (name) => (name || '').replace('Schmetterlingstramete', 'Schmetterlings\u00ADtramete').replace('Igelstachelbart', 'Igelstachel\u00ADbart');
 export const nameOf = (lang, id, fallback) => (NAMES[lang] && NAMES[lang][id]) || fallback || id;
 
 // Google cuts long titles, so the site name is added only where it fits.

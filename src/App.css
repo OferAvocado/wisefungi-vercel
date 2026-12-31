@@ -2488,7 +2488,7 @@ html.acc-stop-animations,html.acc-stop-animations *,html.acc-stop-animations *:b
 body.acc-high-contrast .modal-overlay {
   background:#000!important}
 
-body.acc-high-contrast .modal-content>div[style*="z-index: -"] {
+body.acc-high-contrast .modal-content>div[style*="z-index: -"],body.acc-high-contrast .name-backdrop:before {
   display:none!important}
 
 body.acc-high-contrast .modal-overlay :is(div,p,i,b,em) {
@@ -2998,7 +2998,8 @@ html.acc-text-spacing:not([lang=ar]) body * {
   background:#0000000d!important;
   border-color:#1a1a1a33!important}
 
-body.acc-high-contrast .maitake .modal-title,body.acc-high-contrast .bento-card.maitake .card-subtitle :is(b,strong,span) {
+/* These two have dark text on a light card: white again on the black high contrast background. */
+body.acc-high-contrast :is(.lions_mane,.maitake) .modal-title,body.acc-high-contrast .bento-card:is(.lions_mane,.maitake) .card-subtitle :is(b,strong,span) {
   color:#fff!important}
 
 /* Shiitake: brown and gold */
