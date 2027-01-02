@@ -13,6 +13,8 @@ import { withFallbackDetails } from '../api/_lib/fallback_content.js';
 import { translateFungi, translateInteractions } from '../api/_lib/i18n/index.js';
 import { applyPages } from '../api/_lib/pages/index.js';
 import { PICTURES } from '../api/_lib/pictures.js';
+import { withKeywords } from '../api/_lib/keywords.js';
+import { applySavedTranslations } from '../api/_lib/saved_translations.js';
 import { addInteractions, addMushrooms } from '../api/_lib/added/index.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -118,9 +120,11 @@ const interactions = Object.fromEntries(MUSHROOM_IDS.map((id) => {
 // The other languages are the English text, translated by the same code as the API.
 const original = { ...interactions };
 const database = { ...content.fungi };
-for (const lang of DB_LANGS) content.fungi[lang] = applyPages(lang, database[lang]);
+for (const lang of DB_LANGS) content.fungi[lang] = withKeywords(lang, applyPages(lang, database[lang]));
 for (const lang of EXTRA_LANGS) {
-  content.fungi[lang] = addMushrooms(lang, applyPages(lang, translateFungi(lang, database.en), database.en, 'en'), database.en);
+  content.fungi[lang] = applySavedTranslations(
+    lang, withKeywords(lang, addMushrooms(lang, applyPages(lang, translateFungi(lang, database.en), database.en, 'en'), database.en), 'en'), content.fungi.en, content.ui.he
+  );
   content.ui[lang] = {};
   for (const id of MUSHROOM_IDS) {
     interactions[id] = translateInteractions(lang, interactions[id]);
@@ -316,7 +320,7 @@ function guidePage(lang, slug, meta, g = GUIDE_CONTENT[slug][lang]) {
 
 // ---------- pages of the app ----------
 function appPage(meta, body, id, preloadImage) {
-  const uiData = Object.fromEntries(Object.entries(content.ui[meta.lang]).filter(([k]) => !k.startsWith('int_') || k === `int_${id}`));
+  const uiData = Object.fromEntries(Object.entries(content.ui[meta.lang]).filter(([k]) => !k.startsWith('tr_') && (!k.startsWith('int_') || k === `int_${id}`)));
   const preload = JSON.stringify({ lang: meta.lang, fungi: content.fungi[meta.lang], ui: uiData }).replace(/</g, '\\u003c');
   return shell
     .replace(/<html[^>]*>/, `<html lang="${meta.lang}" dir="${dirOf(meta.lang)}">`)

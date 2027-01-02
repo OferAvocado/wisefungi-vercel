@@ -4,7 +4,7 @@ import { Search } from 'lucide-react';
 import ClearSearchButton from './ClearSearchButton';
 import { scrollBehavior } from '../motion';
 
-export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestions, uiContent, setUiContent, isGlobalEditing }) {
+export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestions, uiContent, editor }) {
   const { t } = useTranslation();
   const inputRef = useRef(null);
 
@@ -25,25 +25,10 @@ export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestion
   return (
     <section className="hero" data-editable="hero-section">
       <div className="hero-content" data-editable="hero-content">
-        {isGlobalEditing ? (
-          <>
-            <input 
-              className="admin-edit-input hero-title title-glow"
-              style={{ textAlign: 'center', width: '100%', maxWidth: '800px', marginBottom: '1rem', background: 'rgba(255,255,255,0.1)' }}
-              value={uiContent?.hero_title || t('hero_title') || ''}
-              onChange={(e) => setUiContent({ ...uiContent, hero_title: e.target.value })}
-            />
-            <textarea 
-              className="admin-edit-textarea hero-subtitle"
-              style={{ textAlign: 'center', width: '100%', maxWidth: '800px', minHeight: '80px', background: 'rgba(255,255,255,0.05)' }}
-              value={uiContent?.hero_subtitle || t('subtitle') || ''}
-              onChange={(e) => setUiContent({ ...uiContent, hero_subtitle: e.target.value })}
-            />
-          </>
-        ) : (
+        {editor || (
           <>
             <h1 className="hero-title title-glow" data-editable="hero-title">{getT('hero_title')}</h1>
-            <p className="hero-subtitle" data-editable="hero-subtitle">{getT('hero_subtitle') === getT('hero_subtitle') /* wait wait, fallback is subtitle */ ? (uiContent?.hero_subtitle || t('subtitle')) : ''}</p>
+            <p className="hero-subtitle" data-editable="hero-subtitle">{uiContent?.hero_subtitle || t('subtitle')}</p>
           </>
         )}
       </div>
@@ -75,15 +60,6 @@ export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestion
             <Search size={22} className="search-icon" />
           </button>
           <div className="input-wrapper">
-            {isGlobalEditing ? (
-              <input 
-                type="text" 
-                className="search-input"
-                style={{ background: 'rgba(255,255,255,0.1)', borderRadius: '12px' }}
-                value={uiContent?.search_placeholder || t('labels.search_placeholder') || ''}
-                onChange={(e) => setUiContent({ ...uiContent, search_placeholder: e.target.value })}
-              />
-            ) : (
               <input 
                 ref={inputRef}
                 type="text" 
@@ -94,21 +70,20 @@ export default function Hero({ searchQuery, setSearchQuery, isSticky, suggestion
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
               />
-            )}
-            {!isGlobalEditing && ghostText && (
+            {ghostText && (
               <span className="ghost-text" aria-hidden="true">
                 <span className="query-part">{searchQuery}</span>
                 <span className="complete-part">{ghostText}</span>
               </span>
             )}
           </div>
-          {!isGlobalEditing && searchQuery.length > 0 && (
+          {searchQuery.length > 0 && (
             <ClearSearchButton inputRef={inputRef} onClear={() => setSearchQuery('')} />
           )}
         </div>
 
         <div className="completions-container">
-          {!isGlobalEditing && suggestions.length > 0 && searchQuery.length > 0 && (
+          {suggestions.length > 0 && searchQuery.length > 0 && (
             <div className="suggestions-row">
               {suggestions.map((s, idx) => (
                 <button 

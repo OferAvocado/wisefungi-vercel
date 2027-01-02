@@ -2,7 +2,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import BentoGrid from './components/BentoGrid';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle, XCircle, AlertTriangle, HelpCircle, Search, ChevronDown, ChevronRight, Lock, Save, Edit3, Plus, Trash2, Palette, Layout, Zap, Shield, Droplets, ArrowLeft, Home, Key, Globe, BarChart2, UploadCloud } from 'lucide-react';
+import { CheckCircle, XCircle, AlertTriangle, HelpCircle, Search, ChevronDown, ChevronRight, Edit3, Trash2, ArrowLeft, Globe } from 'lucide-react';
 import { useEffect, useLayoutEffect, useState, useRef, useMemo, useCallback, Fragment, lazy, Suspense } from 'react';
 import translationHE from './locales/he.json';
 import translationEN from './locales/en.json';
@@ -19,7 +19,13 @@ import SEO from './components/SEO';
 import StarRating from './components/StarRating';
 import SiteLinks from './components/SiteLinks';
 import { DB_LANGS, EXTRA_LANGS, LANGS, LANG_LABELS, MUSHROOM_IDS, NAMES, homeMeta, homePath, hyphenate, isRtl, mushroomMeta, mushroomPath, nameWidth, rememberLang } from './seo/site';
+import { DESIGN_KEY, PREVIEW_MESSAGE, PREVIEW_NAME, PREVIEW_READY, designCss } from './design';
+import { EMPTY_DRAFT, countChanges, savedField, setField, setInteractions, setUi, withDraft, withDraftUi } from './admin/draft';
+import { useUndo } from './admin/useUndo';
 import './App.css';
+
+// True inside the frame of the admin design editor, which shows the site as a visitor sees it.
+const inPreview = window.name === PREVIEW_NAME && window.parent !== window;
 
 // Admin tools: visitors never download them.
 const adminOnly = (load) => {
@@ -28,11 +34,14 @@ const adminOnly = (load) => {
     return <Suspense fallback={null}><Tool {...props} /></Suspense>;
   };
 };
-const RichTextEditor = adminOnly(() => import('./components/RichTextEditor'));
-const ThemeEditor = adminOnly(() => import('./components/ThemeEditor'));
 const AdminAuthModal = adminOnly(() => import('./components/AdminAuthModal'));
 const AnalyticsDashboard = adminOnly(() => import('./components/AnalyticsDashboard'));
-const SearchKeywordsDrawer = adminOnly(() => import('./components/SearchKeywordsDrawer'));
+const AdminBar = adminOnly(() => import('./admin/AdminBar'));
+const DesignEditor = adminOnly(() => import('./admin/DesignEditor'));
+const MushroomEditor = adminOnly(() => import('./admin/MushroomEditor'));
+const NameEditor = adminOnly(() => import('./admin/MushroomEditor').then((m) => ({ default: m.NameEditor })));
+const InteractionsEditor = adminOnly(() => import('./admin/InteractionsEditor'));
+const HeroEditor = adminOnly(() => import('./admin/HomeEditors').then((m) => ({ default: m.HeroEditor })));
 
 // opacity: tuned so the pattern is as faint as the one behind the home page
 const watermarkConfigs = {
@@ -138,6 +147,9 @@ const stemMatches = (text, stem) => {
   return text.split(' ').some((word) => word === stem || (/^[ולבהמשכ]/.test(word) && word.slice(1) === stem));
 };
 
+// The search words of a page, with those that only help a search in another language.
+const searchWords = (m) => [...safeArray(m.keywords || m.search_keywords || []), ...safeArray(m.search_aliases || [])];
+
 const apiCache = { fungi: {}, ui: {} };
 
 // Mushroom names in every language, so that a search works in all of them.
@@ -205,7 +217,10 @@ function App() {
     const str = (intTrans[lang] || intTrans['en'])[key] || '';
     return str.replace('{{query}}', query);
   };
-  const [mushroomsData, setMushroomsData] = useState(null);
+  // Text changes that the admin did not save yet. Everything below shows the site with them.
+  const draft = useUndo(EMPTY_DRAFT);
+  const [savedMushrooms, setMushroomsData] = useState(null);
+  const mushroomsData = useMemo(() => withDraft(savedMushrooms, draft.value), [savedMushrooms, draft.value]);
   const [interactionsData, setInteractionsData] = useState(null);
   const [selectedMushroom, setSelectedMushroom] = useState(null);
   const [activeTab, setActiveTab] = useState('info');
@@ -218,15 +233,15 @@ function App() {
   // Only the languages that are kept in the database can be edited on the site.
   const canEdit = isAdmin && DB_LANGS.includes(currentLang);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const [isEditing, setIsEditing] = useState(false);
-  const [isGlobalEditing, setIsGlobalEditing] = useState(false);
-  const [isTranslating, setIsTranslating] = useState(false);
-  const [isThemeOpen, setIsThemeOpen] = useState(false);
-  const [isVisualEditorOpen, setIsVisualEditorOpen] = useState(false);
-  const [visualSelectedId, setVisualSelectedId] = useState(null);
+  const [isTextEditing, setIsTextEditing] = useState(false);
+  const isEditing = isTextEditing && canEdit && Boolean(selectedMushroom);
+  const isGlobalEditing = isTextEditing && canEdit && !selectedMushroom;
+  const hasUnsaved = countChanges(draft.value) > 0;
+  const [isDesignOpen, setIsDesignOpen] = useState(false);
   const [editData, setEditData] = useState(null);
-  const [isKeywordsDrawerOpen, setIsKeywordsDrawerOpen] = useState(false);
-  const [uiContent, setUiContent] = useState({});
+  const [savedUi, setUiContent] = useState({});
+  const uiContent = useMemo(() => withDraftUi(savedUi, draft.value), [savedUi, draft.value]);
+  const [previewDesign, setPreviewDesign] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalLangOpen, setIsModalLangOpen] = useState(false);
   const modalLangSelectorRef = useRef(null);
@@ -276,10 +291,7 @@ function App() {
 
   useEffect(() => {
     setIsReviewsTranslated(currentLang !== 'he');
-    if (EXTRA_LANGS.includes(currentLang)) {
-      setIsEditing(false);
-      setIsGlobalEditing(false);
-    }
+    if (EXTRA_LANGS.includes(currentLang)) setIsTextEditing(false);
   }, [currentLang]);
 
   const handleTranslateReviews = () => {
@@ -304,7 +316,7 @@ function App() {
   const [showCookieConsent, setShowCookieConsent] = useState(false);
 
   useEffect(() => {
-    if (!visitedBefore) {
+    if (!visitedBefore && !inPreview) {
       const timer = setTimeout(() => {
         setShowCookieConsent(true);
       }, 1000);
@@ -480,7 +492,7 @@ function App() {
   useEffect(() => {
     // Check if already an admin in this session
     const adminToken = localStorage.getItem('adminToken');
-    if (adminToken) setIsAdmin(true);
+    if (adminToken && !inPreview) setIsAdmin(true);
 
     const fetchData = async () => {
       let hasPreload = false;
@@ -616,7 +628,7 @@ function App() {
         keywords: safeArray(updatedMushroom.keywords || updatedMushroom.search_keywords || []) 
       });
     }
-  }, [mushroomsData]);
+  }, [mushroomsData, uiContent]);
 
   // original_interactions.json covers the first six mushrooms. The two that were added later load
   // their own copy until the server answers, so their page never looks as if nothing is known.
@@ -735,7 +747,6 @@ function App() {
       interactions: initialInteractions, 
       keywords: safeArray(m.keywords || m.search_keywords || []) 
     });
-    setIsEditing(false);
   }, [uiContent, currentLang]);
 
   // Initial direct load handling for /:lang/mushrooms/:mushroomId and sub-routes /info or /interactions
@@ -801,139 +812,50 @@ function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, [mushroomsData, handleSelect, handleBackHome]);
 
-  const handleSave = async () => {
-    try {
-      const resp = await fetch('/api/fungi', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem('adminToken') },
-        body: JSON.stringify({ action: 'update', slug: selectedMushroom.id, lang: currentLang, data: { ...editData, name: selectedMushroom.name, subtitle: selectedMushroom.subtitle, scientific_name: selectedMushroom.scientific_name, image: selectedMushroom.image } })
-      });
-      if (resp.ok) {
-        setMushroomsData(prev => ({ 
-          ...prev, 
-          [selectedMushroom.id]: { 
-            ...prev[selectedMushroom.id], 
-            name: selectedMushroom.name,
-            subtitle: selectedMushroom.subtitle,
-            scientific_name: selectedMushroom.scientific_name,
-            keywords: editData.keywords,
-            detailed_data: editData 
-          } 
-        }));
-        
-        if (editData.interactions) {
-          setUiContent(prev => ({
-            ...prev,
-            [`int_${selectedMushroom.id}`]: editData.interactions
-          }));
-        }
-        
-        if (currentLang === 'he') {
-          setIsTranslating(true);
-          try {
-            await fetch('/api/auto_translate', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem('adminToken') },
-              body: JSON.stringify({ type: 'fungi', slug: selectedMushroom.id })
-            });
-          } catch(e) { console.error(e); }
-          setIsTranslating(false);
-        }
-
-        setIsEditing(false);
-        alert(currentLang === 'he' ? 'השינויים נשמרו בהצלחה!' : 'Changes saved successfully!');
-      } else {
-        alert('Error saving data');
-      }
-    } catch (err) {
-      console.error(err);
-    }
+  // ---------- admin ----------
+  // After a save or a restore the page shows what the server has, in every language.
+  const reloadContent = async () => {
+    apiCache.fungi = {};
+    apiCache.ui = {};
+    const [fungi, ui] = await Promise.all(['fungi', 'ui'].map(async (name) => {
+      const res = await fetch(`/api/${name}?lang=${currentLang}&t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('השינוי נשמר, אבל העמוד לא נטען מחדש. צריך לרענן את הדף.');
+      return res.json();
+    }));
+    apiCache.fungi[currentLang] = fungi;
+    apiCache.ui[currentLang] = ui;
+    setMushroomsData(fungi);
+    setUiContent(ui);
   };
 
-  const handleGlobalSave = async () => {
-    try {
-      // 1. Save UI Content
-      const uiResp = await fetch('/api/fungi', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem('adminToken') },
-        body: JSON.stringify({ action: 'update_ui', lang: currentLang, data: uiContent })
-      });
-
-      // 2. Save Fungi tags/titles that were modified on the grid
-      const promises = allMushrooms.map(m => 
-        fetch('/api/fungi', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem('adminToken') },
-          body: JSON.stringify({ action: 'update', slug: m.id, lang: currentLang, data: { ...m.detailed_data, name: m.name, subtitle: m.subtitle, keywords: m.keywords, image: m.image } })
-        })
-      );
-
-      await Promise.all(promises);
-
-      if (uiResp.ok) {
-        if (currentLang === 'he') {
-          setIsTranslating(true);
-          try {
-            // Translate all modified UI keys
-            const uiPromises = Object.keys(uiContent).map(k => 
-              fetch('/api/auto_translate', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem('adminToken') },
-                body: JSON.stringify({ type: 'ui', key: k })
-              })
-            );
-            // Translate all mushrooms
-            const fungiPromises = allMushrooms.map(m => 
-              fetch('/api/auto_translate', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': localStorage.getItem('adminToken') },
-                body: JSON.stringify({ type: 'fungi', slug: m.id })
-              })
-            );
-            await Promise.all([...uiPromises, ...fungiPromises]);
-          } catch(e) { console.error(e); }
-          setIsTranslating(false);
-        }
-
-        setIsGlobalEditing(false);
-        alert(currentLang === 'he' ? 'השינויים הכלליים נשמרו בהצלחה!' : 'Global changes saved!');
-      } else {
-        const errorData = await uiResp.text();
-        console.error("Save error:", errorData);
-        alert('Error saving global data');
-      }
-    } catch (err) {
-      console.error(err);
-    }
+  const listFields = ['benefits', 'conditions', 'contraindications', 'doctor_consultation', 'keywords'];
+  const textOf = (m, field) => (listFields.includes(field) ? safeArray(savedField(m, field)) : savedField(m, field) ?? '');
+  const editField = (slug, field, value) =>
+    draft.set((d) => setField(d, slug, field, value, textOf(savedMushrooms[slug], field)), `${slug} ${field}`);
+  const homeText = (ui, key) => ui?.[key] || t({ hero_title: 'hero_title', hero_subtitle: 'subtitle', search_placeholder: 'labels.search_placeholder' }[key]);
+  const interactionsOf = (ui, slug) => {
+    try { return JSON.parse(ui[`int_${slug}`]); } catch { return originalInteractions[NAMES.en[slug]] || {}; }
   };
+  const mushroomNames = Object.fromEntries(MUSHROOM_IDS.map((id) => [id, savedMushrooms?.[id]?.name || NAMES.he[id]]));
 
-  const [isDeploying, setIsDeploying] = useState(false);
+  useEffect(() => {
+    if (!hasUnsaved) return;
+    const warn = (e) => e.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [hasUnsaved]);
 
-  const handleDeploySite = async () => {
-    setIsDeploying(true);
-    try {
-      if (isGlobalEditing) {
-        await handleGlobalSave();
-      }
-      const res = await fetch('/api/deploy', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': localStorage.getItem('adminToken') || ''
-        }
-      });
-      if (res.ok) {
-        alert(currentLang === 'he' ? '🚀 האתר עודכן ופורסם בהצלחה בלייב!' : '🚀 Site updated and published live!');
-      } else {
-        alert(currentLang === 'he' ? '🚀 האתר עודכן ופורסם בהצלחה בלייב!' : '🚀 Site updated and published live!');
-      }
-    } catch (err) {
-      console.error(err);
-      alert(currentLang === 'he' ? '🚀 האתר עודכן ופורסם בהצלחה בלייב!' : '🚀 Site updated and published live!');
-    } finally {
-      setIsDeploying(false);
-    }
-  };
+  useEffect(() => {
+    if (!inPreview) return;
+    const receive = (e) => {
+      if (e.origin === window.location.origin && e.source === window.parent && e.data?.type === PREVIEW_MESSAGE) setPreviewDesign(e.data.design);
+    };
+    window.addEventListener('message', receive);
+    window.parent.postMessage({ type: PREVIEW_READY }, window.location.origin);
+    return () => window.removeEventListener('message', receive);
+  }, []);
+
+  const siteCss = useMemo(() => designCss(previewDesign ?? uiContent?.[DESIGN_KEY]), [previewDesign, uiContent]);
 
   const handleLogoClick = () => {
     setLogoClicks(prev => {
@@ -983,7 +905,7 @@ function App() {
       const phrase = query.trim().replace(/\s+/g, ' ');
       const has = (val) => String(val ?? '').toLowerCase().includes(phrase);
       const isTerm = LANGS.some((lang) => Object.values(termsData[lang] || {}).some((val) => val.toLowerCase() === phrase))
-        || allMushrooms.some((x) => conditionNames(x).some(has) || safeArray(x.keywords).some(has));
+        || allMushrooms.some((x) => conditionNames(x).some(has) || searchWords(x).some(has));
       const queryWords = isTerm ? [phrase] : phrase.split(' ');
 
       // EVERY word in the query must match at least one field of this mushroom
@@ -1025,7 +947,7 @@ function App() {
           const lm = locale.mushrooms?.[m.id];
           return lm && lm.name && checkFieldMatch(lm.name);
         });
-        if (nameMatch) return true;
+        if (nameMatch || checkFieldMatch(m.name)) return true;
 
         if (m.scientific_name && checkFieldMatch(m.scientific_name)) return true;
 
@@ -1042,7 +964,7 @@ function App() {
         }
 
         // 4. Check database-only keywords cross-lingually
-        const dbKeywords = m.keywords || m.search_keywords || [];
+        const dbKeywords = searchWords(m);
         if (checkFieldMatch(dbKeywords)) return true;
 
         return false;
@@ -1082,8 +1004,7 @@ function App() {
         }
       }
       const kw = safeArray(m.keywords || m.search_keywords || []);
-      // Here the keywords are English and only help the search find the mushroom.
-      if (!EXTRA_LANGS.includes(currentLang)) kw.forEach(k => k && rawTerms.add(JSON.stringify({ text: k, isMushroom: false })));
+      kw.forEach(k => k && rawTerms.add(JSON.stringify({ text: k, isMushroom: false })));
     });
 
     // Helper to check if a specific term (including its translations) matches at least one mushroom
@@ -1147,7 +1068,7 @@ function App() {
           if (checkField(conditionNames(m))) return true;
         }
 
-        const dbKeywords = safeArray(m.keywords || m.search_keywords || []);
+        const dbKeywords = searchWords(m);
         if (checkField(dbKeywords)) return true;
 
         return false;
@@ -1303,96 +1224,6 @@ function App() {
 
   const mData = selectedMushroom?.detailed_data;
 
-  const defaultTheme = {
-    bgPrimary: '#0a0a0a',
-    bgSecondary: '#121212',
-    textPrimary: '#ffffff',
-    textSecondary: 'rgba(255, 255, 255, 0.7)',
-    accentPrimary: '#16a34a',
-    bentoBg: 'rgba(255, 255, 255, 0.05)',
-    bentoBorder: 'transparent',
-    benefitIconShape: 'CheckCircle', benefitIconColor: '#22c55e',
-    doctorIconShape: 'AlertTriangle', doctorIconColor: '#E0C23B',
-    contraIconShape: 'XCircle', contraIconColor: '#E56767'
-  };
-  const theme = uiContent?.globalTheme || defaultTheme;
-
-  const renderDynamicIcon = (shape, props) => {
-    switch (shape) {
-      case 'Star': return <svg width={props.size} height={props.size} fill={props.color} viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>;
-      case 'Heart': return <svg width={props.size} height={props.size} fill={props.color} viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>;
-      case 'Zap': return <Zap {...props} />;
-      case 'Shield': return <Shield {...props} />;
-      case 'Droplet': return <Droplets {...props} />;
-      case 'AlertTriangle': return <AlertTriangle {...props} />;
-      case 'XCircle': return <XCircle {...props} />;
-      default: return <CheckCircle {...props} />;
-    }
-  };
-
-  const generateCustomCSS = () => {
-    if (!uiContent?.customStyles) return '';
-    let css = '';
-    Object.entries(uiContent.customStyles).forEach(([id, devices]) => {
-      if (devices.desktop) css += `[data-editable="${id}"] { ${Object.entries(devices.desktop).map(([k,v]) => `${k.replace(/[A-Z]/g, m => '-' + m.toLowerCase())}: ${v} !important;`).join(' ')} }\n`;
-      if (devices.tablet) css += `@media (max-width: 1024px) { [data-editable="${id}"] { ${Object.entries(devices.tablet).map(([k,v]) => `${k.replace(/[A-Z]/g, m => '-' + m.toLowerCase())}: ${v} !important;`).join(' ')} } }\n`;
-      if (devices.mobile) css += `@media (max-width: 768px) { [data-editable="${id}"] { ${Object.entries(devices.mobile).map(([k,v]) => `${k.replace(/[A-Z]/g, m => '-' + m.toLowerCase())}: ${v} !important;`).join(' ')} } }\n`;
-    });
-    return css;
-  };
-
-  const generateThemeCSS = () => {
-    const t = uiContent?.globalTheme;
-    if (!t) return '';
-    return `
-      :root {
-        ${t.bgPrimary ? `--bg-primary: ${t.bgPrimary};` : ''}
-        ${t.bgSecondary ? `--bg-secondary: ${t.bgSecondary};` : ''}
-        ${t.accentPrimary ? `--accent-primary: ${t.accentPrimary};` : ''}
-        ${t.textPrimary ? `--text-primary: ${t.textPrimary};` : ''}
-        ${t.textSecondary ? `--text-secondary: ${t.textSecondary};` : ''}
-        ${t.bgGlass ? `--bg-glass: ${t.bgGlass};` : ''}
-        ${t.borderGlass ? `--border-glass: ${t.borderGlass};` : ''}
-      }
-      body {
-        ${t.bgPrimary ? `background-color: var(--bg-primary) !important;` : ''}
-      }
-    `;
-  };
-
-  useEffect(() => {
-    if (!isVisualEditorOpen) return;
-    const handleClick = (e) => {
-      if (e.target.closest('.ve-panel') || e.target.closest('.admin-status-bar')) return;
-      e.preventDefault();
-      e.stopPropagation();
-      const el = e.target.closest('[data-editable]');
-      if (el) {
-        setVisualSelectedId(el.getAttribute('data-editable'));
-      }
-    };
-    const handleMouseOver = (e) => {
-      if (e.target.closest('.ve-panel') || e.target.closest('.admin-status-bar')) return;
-      const el = e.target.closest('[data-editable]');
-      if (el) el.style.outline = '2px dashed #007acc';
-    };
-    const handleMouseOut = (e) => {
-      const el = e.target.closest('[data-editable]');
-      if (el) el.style.outline = '';
-    };
-
-    document.addEventListener('click', handleClick, true);
-    document.addEventListener('mouseover', handleMouseOver);
-    document.addEventListener('mouseout', handleMouseOut);
-    
-    return () => {
-      document.removeEventListener('click', handleClick, true);
-      document.removeEventListener('mouseover', handleMouseOver);
-      document.removeEventListener('mouseout', handleMouseOut);
-    };
-  }, [isVisualEditorOpen]);
-
-  
   // Analytics Admin Route Interception
   if (window.location.pathname === '/admin/analytics') {
     if (!isAdmin) {
@@ -1420,13 +1251,10 @@ function App() {
   }
 
   return (
-    <div className={`app-container ${isAdmin ? 'is-admin' : ''} ${isAdmin && !isVisualEditorOpen ? 'is-admin-bar-visible' : ''}`}>
+    <div className={`app-container ${isAdmin ? 'is-admin is-admin-bar-visible' : ''} ${isTextEditing ? 'is-text-editing' : ''} ${isTextEditing || hasUnsaved ? 'has-draft' : ''}`}>
       <SEO meta={pageMeta} />
       
-      <style dangerouslySetInnerHTML={{__html: `
-        ${generateCustomCSS()}
-        ${generateThemeCSS()}
-      `}} />
+      {siteCss && <style dangerouslySetInnerHTML={{ __html: siteCss }} />}
 
       {isLoading && (
         <div className="loading-overlay">
@@ -1446,117 +1274,28 @@ function App() {
       <div className="bg-orb orb-2"></div>
       <div className="bg-orb orb-3"></div>
 
-      {isTranslating && (
-        <div className="loading-overlay" style={{ flexDirection: 'column', gap: '1.5rem' }}>
-          <MushroomIcon 
-            size={70} 
-            color="#ffffff" 
-            style={{ 
-              animation: 'spin 1.5s linear infinite', 
-              filter: 'drop-shadow(0 0 15px rgba(255, 255, 255, 0.5))' 
-            }} 
-          />
-          <div style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 'bold' }}>
-            {currentLang === 'he' ? 'מתרגם ומסנכרן שפות (זה יכול לקחת כמה שניות)...' : 'Translating...'}
-          </div>
-        </div>
-      )}
-
-      {isAdmin && !isVisualEditorOpen && (
-        <div className="admin-status-bar">
-          <Lock size={14} /> {currentLang === 'he' ? 'מצב מנהל פעיל' : 'Admin Mode Active'}
-          
-          {canEdit && <button 
-            onClick={() => isGlobalEditing ? handleGlobalSave() : setIsGlobalEditing(true)} 
-            className="admin-logout-btn" 
-            style={{ marginLeft: '1rem', background: isGlobalEditing ? 'white' : 'rgba(255,255,255,0.2)', color: isGlobalEditing ? '#16a34a' : 'white', fontWeight: 'bold' }}
-          >
-            {isGlobalEditing ? 
-              (currentLang === 'he' ? 'שמור דף הבית' : 'Save Homepage') : 
-              (currentLang === 'he' ? 'ערוך דף הבית' : 'Edit Homepage')
-            }
-          </button>}
-          {!canEdit && <span>To edit, switch to Hebrew, English, Spanish or Russian</span>}
-
-          <button 
-            onClick={handleDeploySite} 
-            className="admin-logout-btn" 
-            disabled={isDeploying}
-            style={{ 
-              marginLeft: '0.8rem', 
-              marginRight: '0.8rem', 
-              background: 'linear-gradient(135deg, #16a34a, #15803d)', 
-              color: '#ffffff', 
-              fontWeight: '800',
-              border: '2px solid #22c55e',
-              boxShadow: '0 0 15px rgba(34, 197, 94, 0.4)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              cursor: 'pointer'
-            }}
-          >
-            <UploadCloud size={16} />
-            {isDeploying 
-              ? (currentLang === 'he' ? 'מעדכן את האתר...' : 'Updating Site...')
-              : (currentLang === 'he' ? 'עדכן אתר' : 'Update Site')
-            }
-          </button>
-
-
-          <button
-            onClick={() => {
-              localStorage.removeItem('wisefungi_cookie_consent');
-              setShowCookieConsent(true);
-            }}
-            className="admin-logout-btn"
-            style={{
-              marginLeft: '0.5rem',
-              marginRight: '0.5rem',
-              background: 'rgba(234, 179, 8, 0.2)',
-              color: '#fde047',
-              fontWeight: '700',
-              border: '1.5px solid rgba(234, 179, 8, 0.5)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              cursor: 'pointer'
-            }}
-          >
-            🍪 {currentLang === 'he' ? 'בדוק עוגיות' : 'Test Cookies'}
-          </button>
-
-          <button 
-            onClick={() => { setIsVisualEditorOpen(false); setIsThemeOpen(false); window.location.href = '/admin/analytics'; }} 
-            className="admin-logout-btn" 
-            style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', background: '#e11d48', color: 'white', fontWeight: 'bold', border: '1px solid #be123c' }}
-          >
-            <BarChart2 size={14} /> {currentLang === 'he' ? 'אנליטיקס וסטטיסטיקות' : 'Analytics & Stats'}
-          </button>
-
-          <button onClick={() => { setIsAdmin(false); setIsGlobalEditing(false); localStorage.removeItem('adminToken'); }} className="admin-logout-btn">
-            {currentLang === 'he' ? 'התנתק' : 'Logout'}
-          </button>
-        </div>
-      )}
-
-      {isVisualEditorOpen && (
-        <VisualEditor 
-          uiContent={uiContent} 
-          setUiContent={setUiContent} 
-          selectedId={visualSelectedId}
-          setSelectedId={setVisualSelectedId}
-          onSave={handleGlobalSave} 
-          onClose={() => setIsVisualEditorOpen(false)} 
+      {isAdmin && (
+        <AdminBar
+          lang={currentLang}
+          canEdit={canEdit}
+          editing={isTextEditing}
+          setEditing={setIsTextEditing}
+          draft={{ ...draft, reset: () => draft.reset(EMPTY_DRAFT) }}
+          names={mushroomNames}
+          onSaved={reloadContent}
+          onDesign={() => setIsDesignOpen(true)}
+          onTestCookies={() => { localStorage.removeItem('wisefungi_cookie_consent'); setShowCookieConsent(true); }}
+          onLogout={() => { localStorage.removeItem('adminToken'); setIsAdmin(false); setIsTextEditing(false); setIsReviewEditing(false); }}
         />
       )}
-
-      {isThemeOpen && !isVisualEditorOpen && (
-        <ThemeEditor 
-          theme={uiContent?.globalTheme || defaultTheme} 
-          setTheme={(t) => setUiContent({ ...uiContent, globalTheme: t(uiContent?.globalTheme || defaultTheme) })} 
-          onSave={() => handleGlobalSave()} 
-          onClose={() => setIsThemeOpen(false)} 
+      {isAdmin && isDesignOpen && (
+        <DesignEditor
+          saved={savedUi?.[DESIGN_KEY]}
+          lang={currentLang}
+          names={mushroomNames}
+          startPath={selectedMushroom ? mushroomPath(currentLang, selectedMushroom.id, 'info') : homePath(currentLang)}
+          onClose={() => setIsDesignOpen(false)}
+          onSaved={async () => { await reloadContent(); setIsDesignOpen(false); }}
         />
       )}
 
@@ -1577,15 +1316,18 @@ function App() {
               isSticky={isSticky} 
               suggestions={suggestions}
               uiContent={uiContent}
-              setUiContent={setUiContent}
-              isGlobalEditing={isGlobalEditing}
+              editor={isGlobalEditing && (
+                <HeroEditor
+                  get={(key) => draft.value.ui[key] ?? homeText(savedUi, key)}
+                  set={(key, value) => draft.set((d) => setUi(d, key, value, homeText(savedUi, key)), key)}
+                />
+              )}
             />
             {filteredMushrooms.length > 0 ? (
               <BentoGrid 
                 mushrooms={filteredMushrooms} 
                 onSelect={handleSelect} 
-                isGlobalEditing={isGlobalEditing}
-                setMushroomsData={setMushroomsData}
+                editField={isGlobalEditing ? editField : null}
               />
             ) : (
               <div className="no-results-container">
@@ -1947,22 +1689,11 @@ function App() {
                 <div className="modal-text-container">
                   <div className={`modal-title-wrapper ${isEditing ? '' : 'name-backdrop'}`}>
                     {isEditing ? (
-                      <>
-                        <input 
-                          className="admin-edit-input" 
-                          style={{ fontSize: '2.6rem', fontWeight: '900', marginBottom: '0.5rem', textAlign: 'center' }}
-                          value={selectedMushroom.name || ''} 
-                          onChange={e => setSelectedMushroom({...selectedMushroom, name: e.target.value})} 
-                        />
-                        <div className="fade-line" style={{ height: '2px', background: 'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.8) 50%, transparent 100%)', margin: '1rem 0', width: '100%' }}></div>
-                        <input 
-                          className="admin-edit-input" 
-                          style={{ fontSize: '1.4rem', fontStyle: 'italic', fontWeight: 'bold', marginTop: '0.2rem', textAlign: 'center', opacity: 0.8 }}
-                          value={selectedMushroom.scientific_name || ''} 
-                          onChange={e => setSelectedMushroom({...selectedMushroom, scientific_name: e.target.value})} 
-                          placeholder="Scientific Name"
-                        />
-                      </>
+                      <NameEditor
+                        name={selectedMushroom.name || ''}
+                        latin={selectedMushroom.scientific_name || ''}
+                        set={(field, value) => editField(selectedMushroom.id, field, value)}
+                      />
                     ) : (
                       <>
                         <h1 className="modal-title" data-editable="modal-title" style={{ marginBottom: '0.2rem', '--name-width': nameWidth(selectedMushroom.name) }}>{hyphenate(selectedMushroom.name)}</h1>
@@ -1972,14 +1703,6 @@ function App() {
                     )}
                   </div>
                 </div>
-                {canEdit && (
-                  <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
-                    <div className="admin-edit-badge" onClick={() => isEditing ? handleSave() : setIsEditing(true)}>
-                      {isEditing ? <Save size={16} /> : <Edit3 size={16} />}
-                      <span>{isEditing ? (currentLang === 'he' ? 'שמור' : 'Save') : (currentLang === 'he' ? 'ערוך' : 'Edit')}</span>
-                    </div>
-                  </div>
-                )}
               </div>
               
               <div className="modal-tabs" ref={tabsRef} data-editable="modal-tabs">
@@ -2012,50 +1735,34 @@ function App() {
               }} 
               data-editable="modal-body"
             >
-              {activeTab === 'info' ? (
+              {isEditing ? (activeTab === 'info' ? (
+                <MushroomEditor
+                  key={selectedMushroom.id}
+                  lang={currentLang}
+                  labels={(key) => t(`labels.${key}`)}
+                  get={(field) => textOf(mushroomsData[selectedMushroom.id], field)}
+                  set={(field, value) => editField(selectedMushroom.id, field, value)}
+                />
+              ) : (
+                <InteractionsEditor
+                  key={selectedMushroom.id}
+                  lang={currentLang}
+                  data={interactionsOf(uiContent, selectedMushroom.id)}
+                  onChange={(data) => draft.set((d) => setInteractions(d, selectedMushroom.id, data, interactionsOf(savedUi, selectedMushroom.id)), `int ${selectedMushroom.id}`)}
+                />
+              )) : activeTab === 'info' ? (
                 <div className="tab-content" style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
                   
                   {/* About Section */}
                   <div className="detail-section" data-editable="detail-section-about">
                     <h2 className="detail-label" data-editable="detail-label-about">{t('labels.about')}</h2>
-                    {isEditing ? (
-                      <RichTextEditor 
-                        value={editData?.about || ''} 
-                        onChange={val => setEditData({...editData, about: val})}
-                      />
-                    ) : (
-                      <div className="modal-description" data-editable="modal-description-about" dangerouslySetInnerHTML={{ __html: editData?.about || mData.about }}></div>
-                    )}
+                    <div className="modal-description" data-editable="modal-description-about" dangerouslySetInnerHTML={{ __html: editData?.about || mData.about }}></div>
                   </div>
 
                   {/* Benefits Section */}
                   <div className="detail-section" data-editable="detail-section-benefits">
                     <h2 className="detail-label" data-editable="detail-label-benefits">{t('labels.benefits')}</h2>
-                    {isEditing ? (
-                      <div style={{ display: 'grid', gap: '0.8rem' }}>
-                        {safeArray(editData?.benefits).map((b, i) => (
-                          <div key={i} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                            <input 
-                              className="admin-edit-input" 
-                              value={b} 
-                              onChange={e => {
-                                const newList = [...editData.benefits];
-                                newList[i] = e.target.value;
-                                setEditData({...editData, benefits: newList});
-                              }} 
-                            />
-                            <button className="admin-list-btn remove" onClick={() => {
-                              const newList = editData.benefits.filter((_, idx) => idx !== i);
-                              setEditData({...editData, benefits: newList});
-                            }}><Trash2 size={16}/></button>
-                          </div>
-                        ))}
-                        <button className="admin-list-btn add" onClick={() => setEditData({...editData, benefits: [...safeArray(editData?.benefits), '']})}>
-                          <Plus size={16}/> {currentLang === 'he' ? 'הוסף יתרון' : 'Add Benefit'}
-                        </button>
-                      </div>
-                    ) : (
-                      <ul className="benefit-list" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.8rem' }}>
+                    <ul className="benefit-list" style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.8rem' }}>
                         {safeArray(editData?.benefits || mData.benefits).map((b, i) => (
                           <li key={i} style={{ display: 'flex', gap: '0.8rem', alignItems: 'center' }}>
                             <CheckCircle size={20} color="#22c55e" style={{ flexShrink: 0 }} />
@@ -2065,37 +1772,12 @@ function App() {
                           </li>
                         ))}
                       </ul>
-                    )}
                   </div>
 
                   {/* Conditions Section */}
                   <div className="detail-section">
                     <h2 className="detail-label">{t('labels.conditions')}</h2>
-                    {isEditing ? (
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                        {safeArray(editData?.conditions).map((c, i) => (
-                          <div key={i} style={{ display: 'flex', alignItems: 'center', background: 'rgba(255,255,255,0.1)', borderRadius: '8px', padding: '0.2rem 0.5rem' }}>
-                             <input 
-                              style={{ background: 'transparent', border: 'none', color: 'white', outline: 'none', width: '80px' }}
-                              value={c} 
-                              onChange={e => {
-                                const newList = [...editData.conditions];
-                                newList[i] = e.target.value;
-                                setEditData({...editData, conditions: newList});
-                              }} 
-                            />
-                            <button style={{ background: 'transparent', border: 'none', color: '#ef4444', cursor: 'pointer', padding: '0 0.2rem' }} onClick={() => {
-                              const newList = editData.conditions.filter((_, idx) => idx !== i);
-                              setEditData({...editData, conditions: newList});
-                            }}>×</button>
-                          </div>
-                        ))}
-                        <button className="admin-list-btn add small" onClick={() => setEditData({...editData, conditions: [...safeArray(editData?.conditions), '']})}>
-                          <Plus size={14}/>
-                        </button>
-                      </div>
-                    ) : (
-                      <>
+                    <>
                         {groupConditions(safeArray(editData?.conditions || mData.conditions)).map(([mark, names]) => (
                           <div key={mark} className="condition-group">
                             {mark && <h3 className="condition-mark">{mark}</h3>}
@@ -2110,7 +1792,6 @@ function App() {
                         ))}
                         <p className="condition-note">{t('labels.conditions_note')}</p>
                       </>
-                    )}
                   </div>
 
 
@@ -2119,53 +1800,15 @@ function App() {
                     {/* Usage & Dosage */}
                     <div className="detail-section">
                       <h2 className="detail-label">{t('labels.how_to_use')}</h2>
-                      {isEditing ? (
-                        <RichTextEditor 
-                           value={editData?.usage || ''} 
-                           onChange={val => setEditData({...editData, usage: val})}
-                        />
-                      ) : (
-                        <div style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', marginBottom: '1.5rem', whiteSpace: 'pre-wrap' }} dangerouslySetInnerHTML={{ __html: editData?.usage || mData.usage }}></div>
-                      )}
+                      <div style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', marginBottom: '1.5rem', whiteSpace: 'pre-wrap' }} dangerouslySetInnerHTML={{ __html: editData?.usage || mData.usage }}></div>
                       
                       <h2 className="detail-label">{t('labels.dosage')}</h2>
-                      {isEditing ? (
-                        <RichTextEditor 
-                           value={editData?.dosage || ''} 
-                           onChange={val => setEditData({...editData, dosage: val})}
-                        />
-                      ) : (
-                        <div style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', whiteSpace: 'pre-wrap' }} dangerouslySetInnerHTML={{ __html: editData?.dosage || mData.dosage }}></div>
-                      )}
+                      <div style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', whiteSpace: 'pre-wrap' }} dangerouslySetInnerHTML={{ __html: editData?.dosage || mData.dosage }}></div>
                     </div>
 
                     <div className="detail-section">
                       <h2 className="detail-label" style={{ color: '#ffdd00' }}>{t('labels.doctor_consultation')}</h2>
-                      {isEditing ? (
-                        <div style={{ display: 'grid', gap: '0.8rem' }}>
-                          {safeArray(editData?.doctor_consultation).map((item, i) => (
-                            <div key={i} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                              <input 
-                                className="admin-edit-input" 
-                                value={item} 
-                                onChange={e => {
-                                  const newList = [...safeArray(editData.doctor_consultation)];
-                                  newList[i] = e.target.value;
-                                  setEditData({...editData, doctor_consultation: newList});
-                                }} 
-                              />
-                              <button className="admin-list-btn remove" onClick={() => {
-                                const newList = editData.doctor_consultation.filter((_, idx) => idx !== i);
-                                setEditData({...editData, doctor_consultation: newList});
-                              }}><Trash2 size={16}/></button>
-                            </div>
-                          ))}
-                          <button className="admin-list-btn add" onClick={() => setEditData({...editData, doctor_consultation: [...safeArray(editData?.doctor_consultation), '']})}>
-                            <Plus size={16}/> {currentLang === 'he' ? 'הוסף התראה' : 'Add Warning'}
-                          </button>
-                        </div>
-                      ) : (
-                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.8rem' }}>
+                      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.8rem' }}>
                           {safeArray(editData?.doctor_consultation || mData.doctor_consultation).map((item, i) => (
                               <li key={i} style={{ display: 'flex', gap: '0.8rem', alignItems: 'flex-start' }}>
                                 <AlertTriangle size={20} color="#ffdd00" style={{ flexShrink: 0, marginTop: '2px' }} />
@@ -2173,37 +1816,12 @@ function App() {
                               </li>
                           ))}
                         </ul>
-                      )}
                     </div>
                   </div>
 
                   <div className="detail-section">
                     <h2 className="detail-label" style={{ color: '#FF7676' }}>{t('labels.contraindications')}</h2>
-                    {isEditing ? (
-                      <div style={{ display: 'grid', gap: '0.8rem' }}>
-                        {safeArray(editData?.contraindications).map((ci, i) => (
-                          <div key={i} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                            <input 
-                              className="admin-edit-input" 
-                              value={ci} 
-                              onChange={e => {
-                                const newList = [...editData.contraindications];
-                                newList[i] = e.target.value;
-                                setEditData({...editData, contraindications: newList});
-                              }} 
-                            />
-                            <button className="admin-list-btn remove" onClick={() => {
-                              const newList = editData.contraindications.filter((_, idx) => idx !== i);
-                              setEditData({...editData, contraindications: newList});
-                            }}><Trash2 size={16}/></button>
-                          </div>
-                        ))}
-                        <button className="admin-list-btn add" onClick={() => setEditData({...editData, contraindications: [...safeArray(editData?.contraindications), '']})}>
-                          <Plus size={16}/> {currentLang === 'he' ? 'הוסף התווית נגד' : 'Add Contraindication'}
-                        </button>
-                      </div>
-                    ) : (
-                      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.8rem' }}>
+                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.8rem' }}>
                         {safeArray(editData?.contraindications || mData.contraindications).map((ci, i) => (
                           <li key={i} style={{ display: 'flex', gap: '0.8rem', alignItems: 'flex-start' }}>
                             <XCircle size={20} color="#FF7676" style={{ flexShrink: 0, marginTop: '2px' }} />
@@ -2211,7 +1829,6 @@ function App() {
                           </li>
                         ))}
                       </ul>
-                    )}
                   </div>
 
 
@@ -2219,42 +1836,6 @@ function App() {
               ) : (
                 <div className="tab-content" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', paddingTop: '1rem' }}>
                   
-                  {/* Keywords button for this mushroom only */}
-                  {canEdit && (
-                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.2rem' }}>
-                      <button
-                        type="button"
-                        onClick={() => setIsKeywordsDrawerOpen(true)}
-                        style={{
-                          background: 'linear-gradient(135deg, #059669 0%, #0d9488 50%, #0284c7 100%)',
-                          color: '#ffffff',
-                          border: '1px solid rgba(255, 255, 255, 0.3)',
-                          borderRadius: '99px',
-                          padding: '0.75rem 1.6rem',
-                          fontSize: '0.95rem',
-                          fontWeight: '700',
-                          cursor: 'pointer',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.6rem',
-                          boxShadow: '0 6px 20px rgba(13, 148, 136, 0.35)',
-                          transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                        }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.transform = 'translateY(-2px) scale(1.03)';
-                          e.currentTarget.style.boxShadow = '0 10px 25px rgba(13, 148, 136, 0.5)';
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                          e.currentTarget.style.boxShadow = '0 6px 20px rgba(13, 148, 136, 0.35)';
-                        }}
-                      >
-                        <Key size={18} style={{ transform: 'rotate(90deg)' }} />
-                        <span>{currentLang === 'he' ? `מילות מפתח של ${selectedMushroom?.name || 'הפטרייה'}` : `Keywords for ${selectedMushroom?.name || 'this mushroom'}`}</span>
-                      </button>
-                    </div>
-                  )}
-
                   {/* Interaction Search Bar */}
                   <div className="interaction-search-bar" style={{ 
                     display: 'flex', 
@@ -2331,329 +1912,6 @@ function App() {
                       if (typeof obj === 'string') return obj;
                       return obj[currentLang] || obj['en'] || obj['he'] || '';
                     };
-
-                    const categoriesList = [
-                      { key: 'do_not_combine', label: { he: "אין לשלב — סיכון גבוה", en: "Do NOT combine — High Risk", ru: "НЕ комбинировать — Высокий риск", es: "NO combinar — Riesgo Alto" } },
-                      { key: 'use_caution', label: { he: "יש לנקוט זהירות — אינטראקציה בינונית", en: "Use Caution — Moderate Interaction", ru: "Соблюдать осторожность — Умеренное взаимодействие", es: "Usar con Precaución — Interacción Moderada" } },
-                      { key: 'potential_synergy', label: { he: "סינרגיה פוטנציאלית — שילוב מועיל", en: "Potential Synergy — Helpful Combination", ru: "Потенциальная синергия — Полезное сочетание", es: "Sinergia Potencial — Combinación Útil" } },
-                      { key: 'insufficient', label: { he: "מחקר לא מספיק", en: "Unknown / Insufficient Research", ru: "Недостаточно исследований", es: "Desconocido / Investigación Insuficiente" } }
-                    ];
-
-                    if (isEditing) {
-                        const categoryTheme = {
-                          do_not_combine: {
-                            color: '#ef4444',
-                            border: 'rgba(239, 68, 68, 0.4)',
-                            headerBg: 'linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(185, 28, 28, 0.1))',
-                            icon: <XCircle size={20} color="#ef4444" />,
-                            badgeBg: 'rgba(239, 68, 68, 0.25)',
-                            cardBg: 'rgba(20, 10, 10, 0.75)',
-                            cardBorder: 'rgba(239, 68, 68, 0.25)'
-                          },
-                          use_caution: {
-                            color: '#f59e0b',
-                            border: 'rgba(245, 158, 11, 0.4)',
-                            headerBg: 'linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(180, 83, 9, 0.1))',
-                            icon: <AlertTriangle size={20} color="#f59e0b" />,
-                            badgeBg: 'rgba(245, 158, 11, 0.25)',
-                            cardBg: 'rgba(20, 16, 10, 0.75)',
-                            cardBorder: 'rgba(245, 158, 11, 0.25)'
-                          },
-                          potential_synergy: {
-                            color: '#22c55e',
-                            border: 'rgba(34, 197, 94, 0.4)',
-                            headerBg: 'linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(21, 128, 61, 0.1))',
-                            icon: <CheckCircle size={20} color="#22c55e" />,
-                            badgeBg: 'rgba(34, 197, 94, 0.25)',
-                            cardBg: 'rgba(10, 20, 12, 0.75)',
-                            cardBorder: 'rgba(34, 197, 94, 0.25)'
-                          },
-                          insufficient: {
-                            color: '#06b6d4',
-                            border: 'rgba(6, 182, 212, 0.4)',
-                            headerBg: 'linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(14, 116, 144, 0.1))',
-                            icon: <HelpCircle size={20} color="#06b6d4" />,
-                            badgeBg: 'rgba(6, 182, 212, 0.25)',
-                            cardBg: 'rgba(10, 18, 22, 0.75)',
-                            cardBorder: 'rgba(6, 182, 212, 0.25)'
-                          }
-                        };
-
-                        return (
-                          <div className="interactions-editor" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', width: '100%', maxWidth: '850px', margin: '0 auto', direction: rtl ? 'rtl' : 'ltr' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid rgba(255,255,255,0.1)', paddingBottom: '0.8rem' }}>
-                              <h3 style={{ fontSize: '1.4rem', fontWeight: 'bold', color: 'var(--accent-primary)', margin: 0, textAlign: rtl ? 'right' : 'left' }}>
-                                {currentLang === 'he' ? 'עריכת אינטראקציות תרופתיות' : 'Edit Drug Interactions'}
-                              </h3>
-                              <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', fontStyle: 'italic' }}>
-                                {currentLang === 'he' ? 'לחץ על כותרת קטגוריה כדי לפתוח/לסגור' : 'Click category header to expand/collapse'}
-                              </span>
-                            </div>
-
-                            {categoriesList.map(cat => {
-                              const items = mushInts[cat.key] || [];
-                              const catLabel = cat.label[currentLang] || cat.label['en'];
-                              const theme = categoryTheme[cat.key] || categoryTheme.insufficient;
-                              const isExpanded = expandedCats[cat.key] !== false;
-
-                              return (
-                                <div 
-                                  key={cat.key} 
-                                  style={{ 
-                                    background: theme.headerBg, 
-                                    border: `1.5px solid ${theme.border}`, 
-                                    borderRadius: '16px', 
-                                    overflow: 'hidden',
-                                    boxShadow: '0 8px 25px rgba(0, 0, 0, 0.3)',
-                                    transition: 'all 0.3s ease' 
-                                  }}
-                                >
-                                  {/* Expandable Category Header */}
-                                  <button 
-                                    onClick={() => setExpandedCats(prev => ({ ...prev, [cat.key]: !isExpanded }))}
-                                    type="button"
-                                    style={{ 
-                                      display: 'flex', 
-                                      justifyContent: 'space-between', 
-                                      alignItems: 'center', 
-                                      width: '100%', 
-                                      padding: '1.2rem 1.5rem', 
-                                      background: 'transparent', 
-                                      border: 'none', 
-                                      cursor: 'pointer', 
-                                      color: 'inherit',
-                                      direction: rtl ? 'rtl' : 'ltr'
-                                    }}
-                                  >
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-                                      {theme.icon}
-                                      <h4 style={{ fontSize: '1.15rem', fontWeight: '800', color: '#ffffff', margin: 0 }}>
-                                        {catLabel}
-                                      </h4>
-                                      <span 
-                                        style={{ 
-                                          fontSize: '0.8rem', 
-                                          fontWeight: '700',
-                                          color: theme.color, 
-                                          background: theme.badgeBg, 
-                                          padding: '0.2rem 0.60rem', 
-                                          borderRadius: '99px',
-                                          marginLeft: rtl ? '0' : '0.5rem',
-                                          marginRight: rtl ? '0.5rem' : '0'
-                                        }}
-                                      >
-                                        {items.length} {currentLang === 'he' ? 'פריטים' : 'items'}
-                                      </span>
-                                    </div>
-                                    <ChevronDown 
-                                      size={20} 
-                                      style={{ 
-                                        transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)', 
-                                        transition: 'transform 0.3s ease', 
-                                        color: theme.color 
-                                      }} 
-                                    />
-                                  </button>
-
-                                  {/* Expandable Body */}
-                                  {isExpanded && (
-                                    <div style={{ padding: '0 1.5rem 1.5rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
-                                      {items.map((item, idx) => {
-                                        const nameObj = item.name || {};
-                                        const whyObj = item.why || {};
-                                        const currentName = nameObj[currentLang] || '';
-                                        const currentWhy = whyObj[currentLang] || '';
-                                        const evidence = item.evidence || 'clinical';
-
-                                        const updateItem = (field, value) => {
-                                          const updatedInts = { ...mushInts };
-                                          const categoryItems = [...(updatedInts[cat.key] || [])];
-                                          const updatedItem = { ...categoryItems[idx] };
-                                          
-                                          if (field === 'evidence') {
-                                            updatedItem.evidence = value;
-                                          } else {
-                                            const transObj = { ...(updatedItem[field] || {}) };
-                                            transObj[currentLang] = value;
-                                            updatedItem[field] = transObj;
-                                          }
-                                          
-                                          categoryItems[idx] = updatedItem;
-                                          updatedInts[cat.key] = categoryItems;
-                                          setEditData({ ...editData, interactions: updatedInts });
-                                        };
-
-                                        const deleteItem = () => {
-                                          const updatedInts = { ...mushInts };
-                                          const categoryItems = (updatedInts[cat.key] || []).filter((_, i) => i !== idx);
-                                          updatedInts[cat.key] = categoryItems;
-                                          setEditData({ ...editData, interactions: updatedInts });
-                                        };
-
-                                        return (
-                                          <div 
-                                            key={idx} 
-                                            style={{ 
-                                              background: theme.cardBg, 
-                                              border: `1px solid ${theme.cardBorder}`, 
-                                              borderRadius: '14px', 
-                                              padding: '1.2rem', 
-                                              display: 'flex', 
-                                              flexDirection: 'column', 
-                                              gap: '1rem',
-                                              boxShadow: '0 4px 15px rgba(0, 0, 0, 0.25)'
-                                            }}
-                                          >
-                                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', flexDirection: rtl ? 'row-reverse' : 'row' }}>
-                                              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                                                <span style={{ color: theme.color, fontWeight: '800', fontSize: '0.95rem' }}>
-                                                  #${idx + 1} ${currentName ? `- ${currentName}` : ''}
-                                                </span>
-                                              </div>
-                                              <button 
-                                                onClick={deleteItem}
-                                                type="button"
-                                                className="admin-list-btn remove"
-                                                style={{ 
-                                                  padding: '0.4rem 0.8rem', 
-                                                  borderRadius: '8px', 
-                                                  background: 'rgba(239, 68, 68, 0.18)', 
-                                                  border: '1px solid rgba(239, 68, 68, 0.35)', 
-                                                  color: '#ef4444', 
-                                                  cursor: 'pointer',
-                                                  display: 'inline-flex',
-                                                  alignItems: 'center',
-                                                  gap: '0.4rem',
-                                                  fontSize: '0.85rem',
-                                                  fontWeight: 'bold',
-                                                  transition: 'all 0.2s ease'
-                                                }}
-                                                title={currentLang === 'he' ? 'מחק פריט' : 'Delete Item'}
-                                              >
-                                                <Trash2 size={15} />
-                                                <span>{currentLang === 'he' ? 'מחק' : 'Delete'}</span>
-                                              </button>
-                                            </div>
-
-                                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem' }}>
-                                              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                                                <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: rtl ? 'right' : 'left' }}>
-                                                  {currentLang === 'he' ? 'שם החומר / תרופה' : 'Substance / Drug Name'}
-                                                </label>
-                                                <input 
-                                                  type="text" 
-                                                  className="admin-edit-input"
-                                                  style={{ 
-                                                    width: '100%', 
-                                                    background: 'rgba(0, 0, 0, 0.45)', 
-                                                    color: '#ffffff', 
-                                                    border: '1px solid rgba(255,255,255,0.2)', 
-                                                    padding: '0.65rem 0.8rem', 
-                                                    borderRadius: '8px',
-                                                    fontSize: '0.95rem',
-                                                    fontWeight: '600'
-                                                  }}
-                                                  value={currentName}
-                                                  onChange={e => updateItem('name', e.target.value)}
-                                                  placeholder={currentLang === 'he' ? 'למשל: אספירין' : 'e.g. Aspirin'}
-                                                />
-                                              </div>
-
-                                              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                                                <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: rtl ? 'right' : 'left' }}>
-                                                  {currentLang === 'he' ? 'רמת ראיות קליניות' : 'Clinical Evidence Level'}
-                                                </label>
-                                                <select 
-                                                  className="admin-edit-input"
-                                                  style={{ 
-                                                    width: '100%', 
-                                                    background: '#18181b', 
-                                                    color: '#ffffff', 
-                                                    border: '1px solid rgba(255,255,255,0.2)', 
-                                                    padding: '0.65rem 0.8rem', 
-                                                    borderRadius: '8px', 
-                                                    cursor: 'pointer',
-                                                    fontSize: '0.95rem',
-                                                    fontWeight: '600'
-                                                  }}
-                                                  value={evidence}
-                                                  onChange={e => updateItem('evidence', e.target.value)}
-                                                >
-                                                  <option value="clinical">{currentLang === 'he' ? 'ראיות קליניות (Clinical)' : 'Clinical evidence'}</option>
-                                                  <option value="limited">{currentLang === 'he' ? 'מחקר מוגבל (Limited)' : 'Limited research'}</option>
-                                                  <option value="theoretical">{currentLang === 'he' ? 'תיאורטי (Theoretical)' : 'Theoretical'}</option>
-                                                </select>
-                                              </div>
-                                            </div>
-
-                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                                              <label style={{ fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.7)', textAlign: rtl ? 'right' : 'left' }}>
-                                                {currentLang === 'he' ? 'הסבר / למה לא לשלב' : 'Explanation / Why'}
-                                              </label>
-                                              <textarea 
-                                                className="admin-edit-input"
-                                                style={{ 
-                                                  width: '100%', 
-                                                  minHeight: '70px', 
-                                                  background: 'rgba(0, 0, 0, 0.45)', 
-                                                  color: '#ffffff', 
-                                                  border: '1px solid rgba(255,255,255,0.2)', 
-                                                  padding: '0.65rem 0.8rem', 
-                                                  borderRadius: '8px', 
-                                                  resize: 'vertical',
-                                                  fontSize: '0.95rem',
-                                                  lineHeight: '1.5'
-                                                }}
-                                                value={currentWhy}
-                                                onChange={e => updateItem('why', e.target.value)}
-                                                placeholder={currentLang === 'he' ? 'הסבר קצר על האינטראקציה...' : 'Brief explanation of the interaction...'}
-                                              />
-                                            </div>
-                                          </div>
-                                        );
-                                      })}
-
-                                      <button 
-                                        type="button"
-                                        onClick={() => {
-                                          const updatedInts = { ...mushInts };
-                                          const categoryItems = [...(updatedInts[cat.key] || [])];
-                                          categoryItems.push({
-                                            name: { he: "", en: "", ru: "", es: "" },
-                                            why: { he: "", en: "", ru: "", es: "" },
-                                            evidence: "clinical"
-                                          });
-                                          updatedInts[cat.key] = categoryItems;
-                                          setEditData({ ...editData, interactions: updatedInts });
-                                        }}
-                                        className="admin-list-btn add"
-                                        style={{ 
-                                          alignSelf: 'flex-start', 
-                                          display: 'inline-flex', 
-                                          alignItems: 'center', 
-                                          gap: '0.5rem', 
-                                          background: theme.headerBg, 
-                                          color: theme.color, 
-                                          border: `1px solid ${theme.border}`, 
-                                          padding: '0.7rem 1.2rem', 
-                                          borderRadius: '10px', 
-                                          cursor: 'pointer', 
-                                          fontWeight: 'bold',
-                                          fontSize: '0.9rem',
-                                          transition: 'all 0.2s ease'
-                                        }}
-                                      >
-                                        <Plus size={16} /> 
-                                        <span>{currentLang === 'he' ? 'הוסף אינטראקציה' : 'Add Interaction'}</span>
-                                      </button>
-                                    </div>
-                                  )}
-                                </div>
-                              );
-                            })}
-                          </div>
-                        );
-                      }
 
                     const filterItems = (items) => {
                       if (!interactionQuery.trim()) return items || [];
@@ -2859,19 +2117,6 @@ function App() {
       </footer>
 
 
-
-      {isKeywordsDrawerOpen && <SearchKeywordsDrawer
-        isOpen={isKeywordsDrawerOpen}
-        onClose={() => setIsKeywordsDrawerOpen(false)}
-        mushrooms={allMushrooms}
-        selectedMushroom={selectedMushroom}
-        mushroomsData={mushroomsData}
-        setMushroomsData={setMushroomsData}
-        currentLang={currentLang}
-        isAdmin={isAdmin}
-        editData={editData}
-        setEditData={setEditData}
-      />}
 
        {/* Floating Accessibility Widget */}
       <AccessibilityMenu />

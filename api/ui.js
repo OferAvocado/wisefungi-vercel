@@ -18,10 +18,11 @@ export default async function handler(req, res) {
   try {
     if (isOverlay(lang)) {
       // Interactions hold every language in one value, so any row will do. The rest
-      // of the 'all' rows are the site's design; other texts come from src/locales.
+      // of the 'all' rows are the site's design. Texts of the home page come from src/locales,
+      // unless a translation was saved from the admin panel.
       const { rows } = await sql`
         SELECT key, value FROM ui_translations
-        WHERE lang = 'all' OR (lang = 'he' AND LEFT(key, 4) = 'int_')
+        WHERE LEFT(key, 3) <> 'tr_' AND (lang IN ('all', ${lang}) OR (lang = 'he' AND LEFT(key, 4) = 'int_'))
         ORDER BY (lang = 'all');
       `;
       return res.status(200).json(addInteractions(translateUi(lang, correctUi(Object.fromEntries(rows.map((r) => [r.key, r.value]))))));
@@ -33,12 +34,14 @@ export default async function handler(req, res) {
     
     // Convert to a neat dictionary object for the frontend
     const dict = {};
+    const fromDb = req.query.source === 'db';
     rows.forEach(r => {
-      dict[r.key] = r.value;
+      // Saved translations are applied by /api/fungi; only the build reads them here.
+      if (fromDb || !r.key.startsWith('tr_')) dict[r.key] = r.value;
     });
 
     // The build reads the database text and adds the text that lives in code itself.
-    res.status(200).json(req.query.source === 'db' ? correctUi(dict) : addInteractions(correctUi(dict)));
+    res.status(200).json(fromDb ? correctUi(dict) : addInteractions(correctUi(dict)));
   } catch (err) {
     console.error('API Error:', err);
     res.status(500).json({ error: 'Internal Database Error' });

@@ -15,6 +15,8 @@ import pt from './pt.js';
 import ru from './ru.js';
 
 const TEXT = { ar, de, en, es, fr, he, it, pt, ru };
+// What a condition is based on: "name · mark", the same three marks in every language.
+export const MARKS = Object.fromEntries(Object.entries(TEXT).map(([lang, t]) => [lang, t.marks]));
 const FIELDS = ['about', 'benefits', 'conditions', 'contraindications', 'doctor_consultation', 'keywords'];
 // A short fingerprint of each replaced database text, in the order of FIELDS.
 const REPLACES = {

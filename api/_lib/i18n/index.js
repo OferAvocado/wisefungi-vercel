@@ -12,7 +12,6 @@ import pt from './pt.js';
 const DICTIONARIES = { ar, fr, de, pt, it };
 export const isOverlay = (lang) => Object.hasOwn(DICTIONARIES, lang);
 
-const hebrew = /[\u0590-\u05FF]/;
 const clean = (html) => String(html ?? '')
   .replace(/<br\s*\/?>|<\/(p|div|li)>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\u200b/g, '')
   .replace(/([.!?])(?=[*A-Z])/g, '$1\n').split('\n').map((x) => x.trim()).filter(Boolean);
@@ -29,12 +28,10 @@ export function translateFungi(lang, fungi) {
   const list = (v) => (Array.isArray(v) ? v.map(one) : typeof v === 'string' ? text(v) : v);
   return Object.fromEntries(Object.entries(fungi).map(([slug, m]) => {
     const d = m.detailed_data;
-    const keywords = Array.isArray(m.keywords) ? m.keywords.filter((k) => !hebrew.test(k)) : m.keywords;
     return [slug, {
       ...m,
       name: one(m.name),
       subtitle: text(m.subtitle)?.replace(/\n/g, '<br>'),
-      keywords,
       detailed_data: {
         ...d, about: text(d.about), usage: text(d.usage), dosage: text(d.dosage), benefits: list(d.benefits),
         conditions: list(d.conditions), contraindications: list(d.contraindications), doctor_consultation: list(d.doctor_consultation)
