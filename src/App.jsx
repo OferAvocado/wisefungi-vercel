@@ -36,14 +36,14 @@ const SearchKeywordsDrawer = adminOnly(() => import('./components/SearchKeywords
 
 // opacity: tuned so the pattern is as faint as the one behind the home page
 const watermarkConfigs = {
-  reishi: { tileHeight: 147, minHeight: 1572, opacity: 0.09 },
+  reishi: { tileHeight: 147, minHeight: 1572, opacity: 0.06 },
   lions_mane: { tileHeight: 157, minHeight: 1572 },
-  cordyceps: { tileHeight: 156, minHeight: 1348, opacity: 0.06 },
-  chaga: { tileHeight: 156, minHeight: 1148, opacity: 0.09 },
-  turkey_tail: { tileHeight: 145, minHeight: 1092, opacity: 0.09 },
-  tremella: { tileHeight: 141, minHeight: 1044, opacity: 0.06 },
+  cordyceps: { tileHeight: 156, minHeight: 1348, opacity: 0.04 },
+  chaga: { tileHeight: 156, minHeight: 1148, opacity: 0.06 },
+  turkey_tail: { tileHeight: 145, minHeight: 1092, opacity: 0.06 },
+  tremella: { tileHeight: 141, minHeight: 1044, opacity: 0.04 },
   maitake: { tileHeight: 154 },
-  shiitake: { tileHeight: 162, opacity: 0.06 }
+  shiitake: { tileHeight: 162, opacity: 0.04 }
 };
 
 const defaultLocalReviews = [
@@ -1917,7 +1917,7 @@ function App() {
                         backgroundSize: `auto ${config.tileHeight}px`, 
                         backgroundPosition: 'center top',
                         backgroundRepeat: 'repeat', 
-                        opacity: config.opacity ?? 0.05, 
+                        opacity: config.opacity ?? 0.033, 
                         pointerEvents: 'none', 
                         zIndex: -1 
                       }} 
