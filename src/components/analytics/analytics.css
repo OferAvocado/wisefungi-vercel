@@ -15,7 +15,7 @@ html.an-page, html.an-page body { overflow: visible !important; }
   padding: 1.25rem max(1rem, calc((100vw - 1240px) / 2)) 3rem;
   background: #09120c;
   color: var(--an-ink);
-  font-family: 'Assistant', system-ui, sans-serif;
+  font-family: var(--font-site);
   font-size: 1rem;
   text-align: right;
 }

@@ -7,7 +7,7 @@
   --text-secondary: #d1d5db;
   --accent-primary: #22c55e;
   --accent-glow: rgba(34, 197, 94, .5);
-  font-family:Assistant,Inter,Cairo,system-ui,-apple-system,sans-serif;
+  font-family:var(--font-site);
   color-scheme:dark;
   color:var(--text-primary);
   background-color:var(--bg-primary);
@@ -147,7 +147,7 @@ to {
 .logo {
   font-size:1.65rem;
   font-weight:800;
-  letter-spacing:-.06em;
+  letter-spacing:-.03em;
   color:#fff;
   cursor:var(--cursor-pointer,pointer)}
 
@@ -211,16 +211,16 @@ to {
   font-weight:600;
   transition:all .2s ease;
   font-size:.95rem;
-  font-family:'Inter', 'Assistant', system-ui, -apple-system, sans-serif;
+  font-family:var(--font-site);
   line-height:1.3}
 
 .lang-option-he {
   font-size:1.08rem!important;
   font-weight:700!important;
-  font-family:'Assistant', 'Inter', system-ui, sans-serif!important}
+  font-family:var(--font-site)!important}
 
 .lang-option-ar {
-  font-family:'Cairo', system-ui, sans-serif!important}
+  font-family:var(--font-site)!important}
 
 .lang-option-en, .lang-option-es {
   font-size:.95rem!important}
@@ -1799,7 +1799,7 @@ html,body {
   bottom:var(--acc-edge);
   left:var(--acc-edge);
   z-index:100000;
-  font-family:Assistant,Inter,Cairo,system-ui,-apple-system,sans-serif}
+  font-family:var(--font-site)}
 
 .accessibility-widget :focus-visible {
   outline:3px solid #ffdd00!important;

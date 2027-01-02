@@ -1,3 +1,15 @@
+/* Taftir: the site's own typeface, one small file per script; only the ones a page needs are loaded.
+   The page's language comes first, because its figures and punctuation are drawn to match.
+   Assistant and Cairo cover the rare signs Taftir does not have. */
+@font-face{font-family:'Taftir Hebrew';src:url('/fonts/taftir-he.woff2') format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:'Taftir Latin';src:url('/fonts/taftir-latin.woff2') format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:'Taftir Cyrillic';src:url('/fonts/taftir-cyrillic.woff2') format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:'Taftir Arabic';src:url('/fonts/taftir-arabic.woff2') format('woff2');font-weight:300 800;size-adjust:107%;font-display:swap}
+:root{--font-site:'Taftir Latin','Taftir Cyrillic','Taftir Arabic','Taftir Hebrew','Assistant','Cairo',system-ui,sans-serif}
+:root:lang(he){--font-site:'Taftir Hebrew','Taftir Latin','Taftir Cyrillic','Taftir Arabic','Assistant','Cairo',system-ui,sans-serif}
+:root:lang(ru){--font-site:'Taftir Cyrillic','Taftir Latin','Taftir Arabic','Taftir Hebrew','Assistant','Cairo',system-ui,sans-serif}
+:root:lang(ar){--font-site:'Taftir Arabic','Taftir Latin','Taftir Cyrillic','Taftir Hebrew','Assistant','Cairo',system-ui,sans-serif}
+
 :root {
   /* Wise Fungi Original Palette - Refined for 2026 */
   --bg-primary: #09140c;
@@ -12,7 +24,7 @@
   --accent-glow: rgba(34, 197, 94, 0.5);
 
   /* Font settings - Premium Typography */
-  font-family: 'Assistant', 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-site);
   color-scheme: dark;
   color: var(--text-primary);
   background-color: var(--bg-primary);
