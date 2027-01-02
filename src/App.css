@@ -2147,6 +2147,16 @@ html.acc-large-text .cookie-consent-banner {
 html.acc-large-text .cookie-consent-img {
   width:64px;
   height:64px}
+/* Disclaimer at the bottom of a mushroom page, in that page's own colours */
+.modal-disclaimer {
+  padding: 1.2rem;
+  text-align: center;
+  color: var(--mush-text, #fff);
+  background: color-mix(in srgb, var(--mush-top, #22c55e) 45%, var(--mush-bottom, #0a140c));
+  border: 1px solid var(--mush-border, rgba(255, 255, 255, .2));
+  border-radius: 0 0 16px 16px;
+}
+
 
 body.acc-high-contrast {
   background-color:#000!important;
@@ -2156,7 +2166,7 @@ body.acc-high-contrast {
 body.acc-high-contrast p,body.acc-high-contrast span:not(.accessibility-widget *),body.acc-high-contrast li,body.acc-high-contrast label,body.acc-high-contrast h1,body.acc-high-contrast h2,body.acc-high-contrast h3,body.acc-high-contrast h4,body.acc-high-contrast h5,body.acc-high-contrast h6,body.acc-high-contrast td,body.acc-high-contrast th,body.acc-high-contrast small,body.acc-high-contrast strong,body.acc-high-contrast figcaption {
   color:#fff!important}
 
-body.acc-high-contrast .glass-panel,body.acc-high-contrast .bento-item,body.acc-high-contrast .bento-card,body.acc-high-contrast .card-thumb-wrapper,body.acc-high-contrast .card-content,body.acc-high-contrast .mushroom-card,body.acc-high-contrast .interaction-category,body.acc-high-contrast .interaction-card,body.acc-high-contrast .interaction-search-bar,body.acc-high-contrast .modal-content,body.acc-high-contrast .acc-statement-modal,body.acc-high-contrast .suggestions-container,body.acc-high-contrast .search-container,body.acc-high-contrast .visual-editor,body.acc-high-contrast .theme-editor,body.acc-high-contrast .lang-btn,body.acc-high-contrast .lang-dropdown,body.acc-high-contrast header,body.acc-high-contrast footer {
+body.acc-high-contrast .modal-disclaimer,body.acc-high-contrast .glass-panel,body.acc-high-contrast .bento-item,body.acc-high-contrast .bento-card,body.acc-high-contrast .card-thumb-wrapper,body.acc-high-contrast .card-content,body.acc-high-contrast .mushroom-card,body.acc-high-contrast .interaction-category,body.acc-high-contrast .interaction-card,body.acc-high-contrast .interaction-search-bar,body.acc-high-contrast .modal-content,body.acc-high-contrast .acc-statement-modal,body.acc-high-contrast .suggestions-container,body.acc-high-contrast .search-container,body.acc-high-contrast .visual-editor,body.acc-high-contrast .theme-editor,body.acc-high-contrast .lang-btn,body.acc-high-contrast .lang-dropdown,body.acc-high-contrast header,body.acc-high-contrast footer {
   background-color:#000!important;
   background:#000!important;
   background-image:none!important;

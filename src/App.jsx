@@ -2084,8 +2084,8 @@ function App() {
             
               {/* Modal Disclaimer Footer */}
               <div style={{ padding: '0 3rem 1.5rem 3rem' }}>
-                <div ref={footerLineRef} style={{ padding: '1.2rem', borderTop: '1px solid rgba(255,255,255,0.2)', textAlign: 'center', background: 'rgba(10, 20, 15, 0.7)', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)', borderRadius: '0 0 16px 16px' }}>
-                  <p style={{ fontSize: '0.9rem', color: '#ffffff', opacity: 0.85, maxWidth: '800px', margin: '0 auto', lineHeight: '1.5', fontWeight: 'bold' }}>
+                <div ref={footerLineRef} className="modal-disclaimer">
+                  <p style={{ fontSize: '0.9rem', maxWidth: '800px', margin: '0 auto', lineHeight: '1.5', fontWeight: 'bold' }}>
                     {t('labels.footer_disclaimer') || 'Educational information only about medicinal mushrooms, and does not replace or claim to replace medical advice.'}
                   </p>
                 </div>
