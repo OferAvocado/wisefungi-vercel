@@ -131,7 +131,7 @@ HPV / וירוס הפפילומה / פפילומה|HPV|VPH / papiloma / ~hpv|В�
 כולסטרול|cholesterol|colesterol|холестерин|الكوليسترول|cholestérol|Cholesterin|colesterol|colesterolo
 טריגליצרידים / שומנים בדם|triglycerides / blood fats|triglicéridos / grasas en sangre|триглицериды / жиры в крови|الدهون الثلاثية / دهون الدم|triglycérides / graisses dans le sang|Triglyceride / Blutfette|triglicerídeos / gorduras no sangue|trigliceridi / grassi nel sangue
 השמנה|obesity|obesidad / sobrepeso|ожирение / лишний вес|السمنة|obésité / surpoids|Übergewicht|obesidade / sobrepeso|obesità / sovrappeso
-כבד שומני|fatty liver|hígado graso|жировая болезнь печени / ~жировая печень|الكبد الدهني|foie gras (stéatose) / stéatose hépatique|Fettleber|gordura no fígado|fegato grasso
+כבד שומני|fatty liver|hígado graso|жировая болезнь печени / ~жировая печень|الكبد الدهني|maladie du foie gras / stéatose hépatique|Fettleber|gordura no fígado|fegato grasso
 אנזימי כבד|liver enzymes|enzimas hepáticas|ферменты печени|إنزيمات الكبد|enzymes du foie|Leberwerte|enzimas do fígado|enzimi del fegato
 מעיים|gut|intestino|кишечник|الأمعاء|intestin|Darm|intestino|intestino
 בריאות המעי|gut health|salud intestinal|здоровье кишечника|صحة الأمعاء|santé intestinale|Darmgesundheit|saúde intestinal|salute intestinale
