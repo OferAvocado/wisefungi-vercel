@@ -42,8 +42,8 @@ const watermarkConfigs = {
   chaga: { tileHeight: 156, minHeight: 1148, opacity: 0.06 },
   turkey_tail: { tileHeight: 145, minHeight: 1092, opacity: 0.06 },
   tremella: { tileHeight: 141, minHeight: 1044, opacity: 0.04 },
-  maitake: { tileHeight: 154, opacity: 0.09, icon: 'maitake_icon_v2' },
-  shiitake: { tileHeight: 162, opacity: 0.04, icon: 'shiitake_icon_v2' }
+  maitake: { tileHeight: 154, opacity: 0.055, icon: 'maitake_icon_v3' },
+  shiitake: { tileHeight: 162, opacity: 0.028, icon: 'shiitake_icon_v2' }
 };
 
 const defaultLocalReviews = [
