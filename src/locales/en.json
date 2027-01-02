@@ -236,7 +236,7 @@
     "maitake": {
       "name": "Maitake",
       "subtitle": "Grifola frondosa - The Dancing Mushroom",
-      "image": "/assets/maitake-v3.webp",
+      "image": "/assets/maitake-v4.webp",
       "detailed_data": {
         "about": "Maitake is an edible and medicinal mushroom that grows as a large cluster of wavy brown and gray caps, overlapping like feathers. Its Japanese name means \"dancing mushroom\": the story says that people who found it in the forest danced for joy. In English it is also called \"hen of the woods\".",
         "benefits": [
@@ -276,7 +276,7 @@
     "shiitake": {
       "name": "Shiitake",
       "subtitle": "Lentinula edodes - The Fragrant Mushroom",
-      "image": "/assets/shiitake-v3.webp",
+      "image": "/assets/shiitake-v4.webp",
       "detailed_data": {
         "about": "Shiitake is an edible and medicinal mushroom with a rounded brown cap, pale scales near the edge and a deep aroma. The name is Japanese: shii is the tree it grows on, and take means mushroom. In China it is called xianggu, \"the fragrant mushroom\". It is one of the most widely eaten mushrooms in the world.",
         "benefits": [
