@@ -37,13 +37,13 @@ const SearchKeywordsDrawer = adminOnly(() => import('./components/SearchKeywords
 // opacity: tuned so the pattern is as faint as the one behind the home page
 const watermarkConfigs = {
   reishi: { tileHeight: 147, minHeight: 1572, opacity: 0.06 },
-  lions_mane: { tileHeight: 157, minHeight: 1572 },
+  lions_mane: { tileHeight: 157, minHeight: 1572, opacity: 0.09 },
   cordyceps: { tileHeight: 156, minHeight: 1348, opacity: 0.04 },
   chaga: { tileHeight: 156, minHeight: 1148, opacity: 0.06 },
   turkey_tail: { tileHeight: 145, minHeight: 1092, opacity: 0.06 },
   tremella: { tileHeight: 141, minHeight: 1044, opacity: 0.04 },
-  maitake: { tileHeight: 154 },
-  shiitake: { tileHeight: 162, opacity: 0.04 }
+  maitake: { tileHeight: 154, opacity: 0.09, icon: 'maitake_icon_v2' },
+  shiitake: { tileHeight: 162, opacity: 0.04, icon: 'shiitake_icon_v2' }
 };
 
 const defaultLocalReviews = [
@@ -1913,7 +1913,7 @@ function App() {
                         bottom: 0, 
                         left: 0, 
                         right: 0, 
-                        backgroundImage: `url(/assets/${normId}_icon.png)`, 
+                        backgroundImage: `url(/assets/${config.icon ?? `${normId}_icon`}.png)`, 
                         backgroundSize: `auto ${config.tileHeight}px`, 
                         backgroundPosition: 'center top',
                         backgroundRepeat: 'repeat', 
